@@ -18,7 +18,7 @@ return function(M: any)
         dim = { 128, 138, 104, 1 }, cyan = { 255, 190, 84, 1 }, green = { 172, 214, 98, 1 }, amber = { 255, 190, 84, 1 },
     }
     local categories = {
-        central = "CENTRAL ET MISSIONS", citizen = "INTERACTION CITOYEN",
+        custom = "EXTENSIONS", central = "CENTRAL ET MISSIONS", citizen = "INTERACTION CITOYEN",
         support = "RENFORTS ET SECOURS", duty = "SERVICE ET EQUIPEMENT",
         vehicle = "VEHICULE", settings = "PARAMETRES", bindings = "RACCOURCIS CLAVIER", pads = "RACCOURCI MANETTE",
         missions = "CHOISIR UNE MISSION", codes = "CODES RADIO", orders = "ORDRES AU SUSPECT", languages = "LANGUES", voices = "LANGUE DES VOIX", transmissions = "TRANSMISSIONS RADIO",
@@ -206,7 +206,11 @@ return function(M: any)
 
     -- the pages above, with the services of radio/central.luau at their end (the advice on top of the first page)
     local function rows_for(category: string, s: any): { any }
+        if category == "custom" then return V.custom_rows(s, row) end
         local list = own_rows(category, s)
+        if category == "root" and list ~= nil and V.custom_rows ~= nil and #V.custom_rows(s, row) > 0 then
+            table.insert(list, row("Extensions", "page", "Actions de vos propres modules et d'autres mods.", true, "custom"))
+        end
         if list == nil and V.mil_rows ~= nil then
             local mine = V.mil_rows(category, s, row)
             if mine ~= nil then return mine end

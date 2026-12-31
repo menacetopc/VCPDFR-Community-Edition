@@ -260,7 +260,8 @@ return function(M: any)
             local f = V.shootout
             if f.phase == "search" then
                 set("10-97", "SUR PLACE", "blue", 5)
-                h.tx, h.ty = f.search_point.x, f.search_point.y
+                local at = (if f.traces and V.crime_scene ~= nil then V.crime_scene.nearest else nil) or f.search_point or f.place
+                h.tx, h.ty = at.x, at.y
             else
                 set("10-32", if f.phase == "fight" then "COUPS DE FEU" else "ARMES A FEU", "red", if f.phase == "fight" then 4 else 3)
                 h.tx, h.ty = f.place.x, f.place.y

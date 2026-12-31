@@ -1,10 +1,11 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-55 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+57 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
+| `vcpdfr.action` | `technique/api.luau` | other mods |
 | `vcpdfr.arrest` | `technique/api.luau` | other mods |
 | `vcpdfr.call` | `technique/api.luau` | other mods |
 | `vcpdfr.core.backup.drop` | `renforts/backup.luau` | `vcpdfr_core/backup.rs` |
@@ -45,6 +46,7 @@
 | `vcpdfr.core.yield.step` | `gyrophares/yield.luau` | `vcpdfr_core/yield.rs` |
 | `vcpdfr.custody` | `technique/api.luau` | other mods |
 | `vcpdfr.duty` | `technique/api.luau` | other mods |
+| `vcpdfr.evidence` | `controles/evidence.luau` | other mods |
 | `vcpdfr.gear.acquire` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.acquire.done` | `vcpdfr_gear/main.cpp` | `technique/native.luau` |
 | `vcpdfr.gear.pong` | `vcpdfr_gear/main.cpp` | `technique/api.luau` |

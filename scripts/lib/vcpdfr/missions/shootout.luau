@@ -74,17 +74,28 @@ return function(M: any)
         end
     end
 
+    -- lies there, dead or not
+    local function fallen(actor: any): boolean
+        return valid(actor.ped) and (is_dead(actor.ped) or (actor.neutralized == true and V.ped_down ~= nil and V.ped_down(actor.ped)))
+    end
+
     local function retire(actor: any)
         unmark(actor)
         if actor.retired then return end
         if actor.old_group ~= nil and valid(actor.ped) then
             call("PED::SET_PED_RELATIONSHIP_GROUP_HASH", "h,u32->", actor.ped, actor.old_group)
         end
-        if valid(actor.ped) and not is_dead(actor.ped) then
+        local stays = fallen(actor)
+        if valid(actor.ped) and not stays then
             call("TASK::CLEAR_PED_TASKS_IMMEDIATELY", "h,b,b->", actor.ped, false, false)
         end
         if V.scene_friendly ~= nil then V.scene_friendly[actor.ped] = nil end
-        erase(actor.ped)
+        if stays and V.keep_driver ~= nil then
+            V.keep_driver(actor.ped, false) -- stays where it fell: it can be searched, the game clears it away later
+            M.no_longer_needed(actor.ped)
+        else
+            erase(actor.ped)
+        end
         actor.neutralized, actor.retired = true, true
     end
 
@@ -139,6 +150,7 @@ return function(M: any)
         if V.finish_incident_backups ~= nil then V.finish_incident_backups(s) end
         if V.cancel_park_support~=nil then V.cancel_park_support(s,me,unloading) end
         V.shootout = nil
+        if s.traces and V.crime_scene ~= nil then V.leave_crime_scene() end
         discard_pending(s, me, unloading)
         if s.phase == "search" then
             M.remove_blip(s.search_blip)
@@ -591,6 +603,10 @@ return function(M: any)
         if s == nil or s.phase ~= "search" then
             return false
         end
+        if s.traces then
+            hint("DISPATCH", "Relevez les traces numerotees, a pied.", 4)
+            return true
+        end
         local point = s.search_point
         local _, _, z = pos(me)
         if is_dead(me) or M.vehicle_of(me) ~= nil or z == nil or math.abs(z - point.z) > 3
@@ -610,6 +626,17 @@ return function(M: any)
         V.note("secured")
         V.clear_shootout(me, "Armes saisies. Code 4, le secteur est securise.")
         return true
+    end
+
+    -- the traces are secured, or left to forensics (crime_scene.luau)
+    function V.end_shootout(done: boolean)
+        local s = V.shootout
+        if s == nil or not s.traces then return end
+        if done then
+            M.add_xp(if s.swat then 130 else 80, "intervention terminee")
+            V.note("secured")
+        end
+        V.clear_shootout(nil, if done then "Code 4. Le secteur est securise." else "La police scientifique prend le relais.")
     end
 
     function V.update_shootout(me: string, dt: number)
@@ -732,6 +759,22 @@ return function(M: any)
                 s.no_spot, s.no_hostiles = 0, 0
                 hint("DISPATCH", "De nouveaux suspects armes approchent. Restez attentif.", 6)
             elseif s.left == 0 then
+                if V.start_crime_scene ~= nil then
+                    local peds = {}
+                    for _, actor in s.actors do
+                        if actor.team ~= 3 and not actor.retired and fallen(actor) then table.insert(peds, actor.ped) end
+                    end
+                    V.start_crime_scene(peds)
+                    if V.crime_scene ~= nil then -- its traces take the place of the two points to check
+                        for _, actor in s.actors do
+                            if actor.team == 3 and valid(actor.ped) and not is_dead(actor.ped) then
+                                call("TASK::CLEAR_PED_TASKS", "h,b->", actor.ped, true)
+                            end
+                        end
+                        s.phase, s.elapsed, s.traces = "search", 0, true
+                        return
+                    end
+                end
                 if s.search_point ~= nil then
                     for _, actor in s.actors do
                         if actor.team == 3 and valid(actor.ped) and not is_dead(actor.ped) then

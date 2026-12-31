@@ -34,6 +34,8 @@ try {
     [IO.File]::WriteAllText("$deja\vise.ini", "[vise]`r`n$accent`r`n", (New-Object Text.UTF8Encoding $false))
     New-Item -ItemType Directory "$deja\scripts\.data" | Out-Null
     [IO.File]::WriteAllText("$deja\scripts\.data\vcpdfr.json", '{"xp":1234,"keyboard_layout":"qwerty"}')
+    New-Item -ItemType Directory "$deja\scripts\lib\vcpdfr_custom" -Force | Out-Null
+    [IO.File]::WriteAllText("$deja\scripts\lib\vcpdfr_custom\settings.luau", "-- a moi")
     $lock = [IO.File]::Open("$deja\vise_core.dll", "Open", "Read", "Read")
 
     # 3. la copie du mod s'arrete en route : lib refuse les nouveaux dossiers
@@ -68,6 +70,8 @@ try {
     Is "Leonida Dispatch : carriere reprise" ([IO.File]::ReadAllText("$ancien\scripts\.data\vcpdfr.json") -match '"xp":\s*4321') $true
     Is "Leonida Dispatch : ancien script parti" ((Test-Path "$ancien\scripts\leonida_dispatch.luau") -or (Test-Path "$ancien\scripts\lib\leonida_dispatch")) $false
     Is "Leonida Dispatch : anciens plugins partis" (@(Get-ChildItem "$ancien\plugins\leonida_*.asi").Count) 0
+    Is "reglages personnels crees" (Test-Path "$ancien\scripts\lib\vcpdfr_custom\settings.luau") $true
+    Is "reglages personnels gardes" ([IO.File]::ReadAllText("$deja\scripts\lib\vcpdfr_custom\settings.luau")) "-- a moi"
     Is "nouveaux plugins" (@(Get-ChildItem "$ancien\plugins\vcpdfr_*.asi").Count) 3
     Is "plugin d'un autre mod garde" (Test-Path "$ancien\plugins\autre_mod.asi") $true
     if ($script:bad) { foreach ($r in $a, $b, $c, $d) { "--- $($r.Target)"; Get-Content $r.Log -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 15 } }

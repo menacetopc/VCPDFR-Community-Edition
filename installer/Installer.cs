@@ -2049,6 +2049,20 @@ class MainForm : Form
         }
     }
 
+    // The player's own settings and modules: a folder no installation touches. It gets the template once.
+    static void CustomFolder(string scripts)
+    {
+        try
+        {
+            string own = Path.Combine(scripts, "lib", "vcpdfr_custom", "settings.luau"), template = Path.Combine(scripts, ModName, "custom", "settings.luau");
+            if (File.Exists(own) || !File.Exists(template)) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(own));
+            File.Copy(template, own);
+        }
+        catch (IOException) { } // the mod runs without it
+        catch (UnauthorizedAccessException) { }
+    }
+
     // Career and settings: VISE names the file after the script. An existing new file always wins.
     // The untouched original stays beside it, so a problem can never cost the career.
     static void MoveStore(string target)
@@ -2152,6 +2166,7 @@ class MainForm : Form
             }
             Retry(() => SwapModFiles(fresh, scripts));
             Unfrozen(() => DeleteModFiles(scripts, true));
+            CustomFolder(scripts);
             Say(count + LauncherLocale.T(" fichiers installés dans ") + scripts);
             if (SetPlugins(target, true))
                 Say(LauncherLocale.T("Plugins installés. Redémarrez GTA VI si nécessaire."));

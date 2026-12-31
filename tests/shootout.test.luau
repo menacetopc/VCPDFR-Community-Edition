@@ -24,7 +24,7 @@ local function fixture()
         table.insert(tasks, { name, ped, target }); return true
     end
     local marked, xp = 0, 0
-    install({ V = V, log = function() end, hint = function(_, body) table.insert(messages, body) end,
+    install({ no_longer_needed = function() end, V = V, log = function() end, hint = function(_, body) table.insert(messages, body) end,
         call = function(name)
             if name == "PED::GET_PED_RELATIONSHIP_GROUP_HASH" then return true, 12 end
             if name == "PED::ADD_RELATIONSHIP_GROUP" then return true, true end
@@ -95,6 +95,30 @@ T.test("shootout: VISE donne lui-meme le suspect cree, meme s'il n'est pas retro
     answer = { "suspect", true }
     V.update_shootout("player", 0.2)
     T.equal({ pending.phase, pending.ped, pending.req == nil }, { "arm", "suspect", true })
+end)
+
+T.test("shootout: les traces numerotees remplacent les deux points, la derniere clot l'intervention", function()
+    for _, done in { true, false } do
+        local V, _, dead, positions, result = fixture()
+        dead.suspect = true
+        positions.player = { 0, 0, 0 }
+        local peds
+        V.note = function() end
+        V.start_crime_scene = function(list) peds, V.crime_scene = list, {} end
+        V.leave_crime_scene = function() V.crime_scene = nil end
+        V.shootout = { phase = "fight", elapsed = 0, check = 0, prep_done = true, place = { x = 0, y = 0, z = 0 },
+            actors = { { ped = "suspect", team = 1, released = true } }, kind = {}, reserve = 0, spots = {}, swat = false,
+            search_point = { x = 0, y = 0, z = 0 }, first_search_point = { x = 0, y = 0, z = 0 } }
+        V.update_shootout("player", 0.1)
+        T.equal({ V.shootout.phase, V.shootout.traces, peds }, { "search", true, { "suspect" } } :: any)
+        T.equal((result()), 0, "pas de repere en plus")
+        T.equal(V.check_shootout_scene("player"), true)
+        T.truthy(V.shootout ~= nil, "le bouton seul ne clot rien")
+        V.crime_scene = nil
+        V.end_shootout(done)
+        local _, xp = result()
+        T.equal({ V.shootout == nil, xp }, { true, if done then 80 else 0 } :: any)
+    end
 end)
 
 T.test("shootout: an invisible unrecoverable actor is removed instead of blocking the objective", function()

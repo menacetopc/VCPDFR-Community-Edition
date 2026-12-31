@@ -35,6 +35,21 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The prisoner transport refuses, the ambulance comes to the person and takes them along
 - [ ] After a shootout the person is not removed when the call ends
 
+## Evidence and crime scene
+
+- [ ] The backpack sits on the back, the right way round, and moves with the body
+- [ ] At the trunk: it opens, the backpack lies in it, it closes again
+- [ ] At the station: take it out, hand it in, experience and verdict follow
+- [ ] No new call while evidence is not handed in, one again afterwards
+- [ ] Weapon found and nothing else: no charges, no experience. With casings and photo: charges and bonus
+- [ ] After a restart the evidence is still there
+- [ ] After a shootout: numbered markers at the weapons, the cartridge cases and the photo
+- [ ] Taking the photo: viewfinder and flash
+
+## Your own settings
+
+- [ ] A changed value in `settings.luau` works and survives an update
+
 ## Other mods
 
 - [ ] `examples/harbor_calls.luau` adds its two calls

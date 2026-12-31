@@ -66,6 +66,19 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - What is found appears one after the other as 3D pictures in a menu at the bottom: green is legal, red is illegal
 - 38 objects, from keys to cocaine
 
+### Evidence
+
+- Illegal finds go into the backpack on your back, with the name of the person they belong to
+- Put them into the trunk of your patrol car and hand them in at the station. Only that closes the call: until then there is no new one. Everything is saved
+- The prosecution weighs each case. All the evidence: a bonus on experience and pay that grows with the crime. Something missing: half of it
+- Too little evidence for the crime: no charges and no reward, not even for the arrest. The same when the car burns with the evidence
+- After a shooting: secure weapons and cartridge cases at numbered markers and take a photo of the scene
+
+### Make it your own
+
+- All settings of all scripts can be changed in one file that no update touches
+- Modules of your own can hook into every function, add rows to the radio and calls of their own: [how it works](docs/CUSTOMIZE.md)
+
 ### Built from source
 
 - `leonida_native.asi`, a compiled file without its source, is gone. VISE gives weapons and items now.

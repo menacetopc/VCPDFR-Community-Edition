@@ -723,6 +723,51 @@ def evidence():  # anything without a picture of its own
         box((w, 0.03, 0.006), mat((0.2, 0.2, 0.25), 0.8), (-0.38 + w / 2, 0.38 - i * 0.11, 0.2), (-6, 0, 0), 0.001)
 
 
+# ---------------------------------------------------------------- crime scene
+@item((0, 0, 0), (22, 38))
+def casings():
+    brass, rim, primer = mat((0.86, 0.6, 0.2), 0.2, 1.0), mat((0.7, 0.45, 0.13), 0.25, 1.0), mat((0.55, 0.5, 0.42), 0.35, 1.0)
+    for x, y, a, up in ((-0.75, -0.2, 24, False), (0.45, -0.45, -38, False), (0.1, 0.5, 75, False), (0.85, 0.35, 0, True), (-0.35, 0.15, 0, True)):
+        turn, z = ((0, 0, 0), 0.0) if up else ((0, 90, a), 0.17)
+        shape = [(0, 0), (0.15, 0), (0.17, 0.02), (0.17, 0.07), (0.14, 0.09), (0.165, 0.13), (0.16, 0.78), (0.135, 0.78), (0.135, 0.2), (0, 0.2)]
+        o = Matrix.Translation((x, y, z)) @ Euler([math.radians(k) for k in turn]).to_matrix().to_4x4()
+        for ob in (lathe(shape, brass), lathe([(0.151, -0.003), (0.172, 0.018), (0.172, 0.072)], rim), cyl(0.06, 0.012, primer, (0, 0, -0.001))):
+            ob.matrix_world = o @ ob.matrix_basis
+
+
+@item((0, 0, 0), (12, 52))
+def photo():  # the print of a crime scene photo
+    white = mat((0.93, 0.93, 0.91), 0.45, 0, 0.3)
+    for i, a in enumerate((14, -7)):
+        o = Matrix.Translation((i * 0.16 - 0.1, 0.1 - i * 0.12, i * 0.04)) @ Matrix.Rotation(math.radians(a), 4, "Z")
+        parts = [box((1.35, 1.6, 0.025), white, bevel=0.006), box((1.15, 1.12, 0.006), mat((0.16, 0.17, 0.2), 0.25, 0, 0.8), (0, 0.13, 0.013), bevel=0.001),
+                 box((1.15, 0.42, 0.006), mat((0.42, 0.3, 0.38), 0.3, 0, 0.8), (0, 0.48, 0.016), bevel=0.001),
+                 plate(ring(0.3, 40), 0.004, mat((0.9, 0.9, 0.9), 0.5), (0, 0.0, 0.02), (0, 0, 0), 0.001, holes=[ring(0.27, 40)]),
+                 plate([(-0.17, -0.28), (0.17, -0.28), (0.02, 0.05), (-0.02, 0.05)], 0.006, mat((0.98, 0.78, 0.05), 0.4), (0.3, -0.02, 0.02), bevel=0.001)]
+        for ob in parts:
+            ob.matrix_world = o @ ob.matrix_basis
+
+
+@item((0, 0, 0), (24, 24))
+def bag():  # the evidence bag the officer carries to the trunk
+    cloth, strap, red = mat((0.045, 0.05, 0.06), 0.9), mat((0.02, 0.02, 0.025), 0.8), mat((0.85, 0.07, 0.07), 0.5)
+    cushion(2.3, 1.1, 1.1, cloth, (0, 0, 0.5), wild=0.015, seed=8).rotation_euler = (math.radians(90), 0, 0)
+    for x in (-0.5, 0.5):
+        tube([(x, -0.4, 0.1), (x, -0.6, 0.48), (x, -0.48, 0.92), (x, -0.2, 1.06)], 0.045, strap)
+    tube([(-0.5, -0.3, 0.98), (-0.46, -0.34, 1.32), (0, -0.38, 1.46), (0.46, -0.34, 1.32), (0.5, -0.3, 0.98)], 0.045, strap)
+    box((1.7, 0.03, 0.03), steel(0.7), (0, 0, 1.045), bevel=0.01)
+    box((0.86, 0.02, 0.34), red, (0, -0.585, 0.5), (-4, 0, 0), 0.01)
+    words("EVIDENCE", 0.155, mat((0.97, 0.97, 0.97), 0.5), (0, -0.605, 0.5), (86, 0, 0))
+
+
+@item((0, 0, 0), (24, 20))
+def marker():  # the numbered tent beside a trace; the mod writes the number on it
+    yellow = mat((1.0, 0.72, 0.02), 0.4, 0, 0.4)
+    for s in (-1, 1):
+        box((1.3, 0.035, 1.35), yellow, (0, s * 0.3, 0.63), (s * 25, 0, 0), 0.01)
+    box((1.3, 0.09, 0.05), yellow, (0, 0, 1.23), bevel=0.02)
+
+
 # ---------------------------------------------------------------- light, camera, picture
 def light(at, size, power, color=(1, 1, 1)):
     data = bpy.data.lights.new("l", "AREA")

@@ -30,6 +30,8 @@
 local C: any = {}
 -- mutable state of the newer features, for the same reason
 local V: any = {}
+-- your own settings and modules (scripts/lib/vcpdfr_custom/): before anything puts a value into C
+require("vcpdfr/technique/custom")({ C = C, V = V, log = function(text: string) vise.log("vcpdfr: " .. text) end })
 -- The profile name VEHICLE::IS_VEHICLE_SEAT_FREE points at a different native (docs/natives-verified: "mislabeled",
 -- the real one is 0x355B131B1FAD3E4E, h,i32->b). Called by hash, because by name it gave nonsense and the partner
 -- took the player's seat (2026-12-12).
@@ -1285,7 +1287,9 @@ local function book_prisoner(p: any, by_transport: boolean, keep: boolean?, by_a
     end
     arrests += 1
     V.store.set("arrests", arrests)
-    if by_ambulance then
+    if p.case ~= nil and p.case.pay ~= nil then
+        p.case.pay += if by_ambulance or by_transport then 40 else C.BOOKED_XP
+    elseif by_ambulance then
         add_xp(40, p.name .. " pris en charge par l'ambulance")
     elseif by_transport then
         add_xp(40, p.name .. " recupere par le transport des prisonniers")
@@ -1330,10 +1334,14 @@ local function judge_arrest(s: any): any
     local case = nil
     if arrest_justified(r) then
         local bonus = if r.evaded then 40 else 0
-        add_xp(100 + bonus, "arrestation legale de " .. r.name)
+        case = V.make_case(r)
+        if case.evidence ~= nil or case.scene ~= nil then
+            case.pay = 100 + bonus -- paid by the prosecution, or not at all (carriere/prosecutor.luau)
+        else
+            add_xp(100 + bonus, "arrestation legale de " .. r.name)
+        end
         V.note("arrest", true)
         V.add_prior(s.vehicle, r.warrant_for or "Arrestation")
-        case = V.make_case(r)
     else
         add_xp(-50, "arrestation injustifiee, " .. r.name .. " n'avait rien fait pour le justifier")
         V.note("arrest", false)
@@ -2172,6 +2180,7 @@ require("vcpdfr/missions/shootout")({ V = V, log = log, call = call, hint = hint
         V.set_route(p.x, p.y, p.z)
         return GameUI.blip({ coords = { x = p.x, y = p.y, z = p.z }, style = C.BLIP_STYLE_WAYPOINT, color = C.BLIP_YELLOW })
     end,
+    no_longer_needed = function(ped: string) call("ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED", "buf->", handle_buf(ped)) end,
     remove_blip = function(id: number?)
         remove_blip(id)
         V.clear_route()
@@ -2629,6 +2638,7 @@ local function update_stop(me: string, dt: number)
         else
             add_xp(-25, "le suspect n'a pas survecu")
         end
+        if s.armed ~= nil and s.armed.fight and not s.armed.fists then V.start_crime_scene({ s.driver }) end
         clear_stop(false)
         return
     end
@@ -3067,6 +3077,10 @@ local function update_dispatch(dt: number)
     if (covered and not requested) or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or ((not callouts_enabled or V.radio_hold_dispatch or V.bolo ~= nil) and not requested) then
         return
     end
+    if V.evidence_due() then -- the last call is not over yet
+        if requested then hint("CENTRAL", "Deposez d'abord les preuves au commissariat.", 5) end
+        return
+    end
     next_callout -= dt
     if next_callout <= 0 then
         local me = player_ped()
@@ -3133,6 +3147,17 @@ require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint 
     mark = function(ped: string) return follow_blip(ped, C.COLOR_YELLOW, "prisoner") end, unmark = remove_blip,
     no_longer_needed = function(ped: string) call("ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED", "buf->", handle_buf(ped)) end,
     book = function(e: any) book_prisoner(e, true, true, true) end })
+
+-- The evidence bag and the traces of a shooting: lib/vcpdfr/controles/evidence.luau, lib/vcpdfr/missions/crime_scene.luau
+do
+    local kit = { C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, vehicle_of = vehicle_of, is_dead = is_dead, add_xp = add_xp,
+        custody_open = function(): boolean return #prisoners > 0 or #V.secured > 0 or V.securing ~= nil end,
+        next_call = function() next_callout = rand_int(C.CALLOUT_MIN_S, C.CALLOUT_MAX_S) end,
+        station_distance = function(me: string): number return (select(2, nearest_station(me)) :: any) end }
+    require("vcpdfr/controles/evidence")(kit)
+    require("vcpdfr/missions/crime_scene")(kit)
+    require("vcpdfr/carriere/prosecutor")(kit)
+end
 
 -- Armed drivers who get out after the stop (fists or a run on foot): lib/vcpdfr/suspects/armed.luau
 require("vcpdfr/suspects/armed")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, is_dead = is_dead,
@@ -3220,6 +3245,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
     end,
     action = function(id: string, value: any, me: string): string?
         if string.sub(id, 1, 4) == "mil_" then return V.mil_action(id, value, me) end
+        if id == "custom" then return V.custom_action(value, me) end
         local mine, note = V.central_action(id, value, me)
         if mine then return note end
         if id=="roadblock" or id=="roadblock_clear" or id=="air" or id=="dismiss_units" or id=="availability" or id=="read_transmission" then return V.extra_radio_action(id,value,me)
@@ -3380,7 +3406,9 @@ local function update_hud(me: string)
                 else string.format("Suspects actifs : %d", fight.left)
             h.alert, h.alert_text = true, if fight.phase == "fight" then "COUPS DE FEU" else "SUSPECTS ARMES"
             h.prompt = { key = "finish", label = "Quitter l'intervention" }
-            if fight.phase == "search" then
+            if fight.phase == "search" and fight.traces then
+                h.status, h.alert_text = "Relevez les traces numerotees", "RELEVE DES TRACES"
+            elseif fight.phase == "search" then
                 h.status = "Rejoignez le repere a pied"
                 h.dist = V.fmt_dist(V.place_dist(me, fight.search_point))
                 h.alert_text = if fight.search_stage == 2 then "VERIFICATION DU PERIMETRE" else "SAISIE DES ARMES"
@@ -3414,6 +3442,13 @@ local function update_hud(me: string)
             h.alert = true
             h.alert_text = string.format("APPEL EN ATTENTE  %d S", math.ceil(offer_timer))
             h.prompt, h.prompt2 = V.offer_prompts()
+        elseif V.evidence_due() then
+            h.head = "DOSSIER EN COURS"
+            h.status = if V.crime_scene ~= nil then "Relevez les traces numerotees" else "Deposez les preuves au commissariat"
+            local _, far = nearest_station(me)
+            if V.crime_scene == nil and far < 100000 then h.dist = V.fmt_dist(far) end
+            h.prompt = { key = "finish", label = "Abandonner le dossier" }
+            table.insert(lines, h.status)
         else
             table.insert(lines, "Patrouille. " .. ctl("stop") .. " arrete la voiture devant vous.")
             h.head = if V.duty_mode == "swat" then "PATROUILLE SWAT" else "EN PATROUILLE"
@@ -3638,7 +3673,7 @@ V.tick_body = function(dt: number)
         if V.up_held(on_duty) then V.want_backup = true end
         if key_stop() or pad_chord("DPAD_UP") or (on_duty and V.pad_plain("DPAD_LEFT")) then want_stop = true end
         if on_duty and V.pad_plain("Y") then
-            if V.search_near ~= nil or V.arrest_near ~= nil then V.want_search = true else V.want_talk_y = true end
+            if V.action_near ~= nil then V.want_search = true else V.want_talk_y = true end
         end
         if key_end() or (offer == nil and pad_chord("DPAD_LEFT")) then want_end = true end
         -- RB + right also opens ViceHook's menu: without a prisoner the chord stays silent
@@ -3930,9 +3965,9 @@ V.tick_body = function(dt: number)
             call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, 0xCEFD9220, false)
         end
         V.update_search(me, step)
-        if V.want_search or (want_stop and (V.search_near ~= nil or V.arrest_near ~= nil)) then
+        if V.want_search or (want_stop and V.action_near ~= nil) then
             V.want_search, want_stop = false, false
-            V.body_button(me)
+            V.do_action(me)
         end
         if V.want_talk_y then
             V.want_talk_y = false
@@ -4017,6 +4052,8 @@ V.tick_body = function(dt: number)
                 hint("CENTRAL", "Recherche annulee.", 4)
             elseif V.bolo ~= nil then
                 V.clear_bolo("Recherche abandonnee.")
+            elseif V.evidence_due() then
+                V.drop_evidence()
             end
         end
         if want_transport then
@@ -4035,6 +4072,7 @@ V.tick_body = function(dt: number)
         local ok_sh, shooting = call("PED::IS_PED_SHOOTING", "h->b", me)
         if ok_sh and shooting == true then
             V.last_shot = clock_s
+            V.note_shot(me)
         end
         if V.want_suspend then
             V.want_suspend = false
@@ -4168,10 +4206,15 @@ end
 vise.on_tick(MT.watch("military", function(dt: number)
     V.mil_tick(dt)
 end))
--- other mods: their orders in, our news out
+-- other mods: their orders in, our news out; modules of the player
 vise.on_tick(MT.watch("api", function(dt: number)
     V.update_api(dt)
 end))
+vise.on_tick(MT.watch("custom", function(dt: number)
+    V.custom_tick(V.tick_me, dt)
+end))
+V.custom_ready({ hint = hint, call = call, valid = valid, pos = pos, dist_between = dist_between, vehicle_of = vehicle_of, is_dead = is_dead,
+    add_callout = V.add_callout, add_xp = add_xp, on_duty = function() return on_duty end, stop = function() return stop end, store = V.store })
 -- the save file: one write at a time, and as few as possible while shots are fired or a car is chased
 vise.on_tick(MT.watch("save", function(dt: number)
     local fight = V.shootout ~= nil and V.shootout.phase == "fight"
@@ -4360,6 +4403,7 @@ local function cleanup(reason: string?)
     end
     if me ~= nil and not on_duty then V.leave_station_protection(me) end
     V.leave_downed(me)
+    V.hide_evidence()
     on_duty = false
 end
 

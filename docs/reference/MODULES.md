@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-78 modules, 484 shared functions.
+82 modules, 508 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -239,6 +239,15 @@ VCPDFR: "Modify Weapon" (design by ChatGPT, 2560 x 1440). Parts are bought once 
 
 Becoming a police officer who stands at the station (experimental, off by default) and the way back to the story character; also the search for officers on foot that the prisoner transport uses. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
+## `carriere/prosecutor.luau`
+
+VCPDFR: the prosecution. When the evidence of a call reaches the station, each case is weighed: how serious is the crime, how much speaks against the person? Enough: charges, and a bonus on experience and pay that grows with the crime, in full only when everything was secured. Too little: no charges, and nothing at all, not even for the arrest (case.pay, kept back until now). Cases without evidence to hand in (a breath test, a warrant) go to court at once, as before (career.luau). Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `case_severity(case: any): number` |  |
+| `prosecute(case: any, pieces: number, scene: any)` | pieces: what arrived for this person; scene: { secured, total } of the shooting, or nil |
+
 ## `carriere/uniform.luau`
 
 VCPDFR: uniform on duty and the police relationship group. Part of vcpdfr.luau (moved out to stay under the script size limit). The main script calls the returned function once, at the place the code used to stand, with the helpers it needs.
@@ -371,6 +380,23 @@ VCPDFR: securing somebody who is down after a fight, dead or knocked out, as the
 | `update_downed(me: string, dt: number)` | every tick on duty |
 | `leave_downed(me: string?)` | off duty, or the script unloads |
 
+## `controles/evidence.luau`
+
+VCPDFR: evidence. Illegal finds and the traces of a crime scene go into the backpack the game itself gives the player for loot, worn on the back. From there into the trunk of the patrol car, and from the trunk into the station, to the prosecution (carriere/prosecutor.luau). Only that ends the call: until then dispatch sends no new one. Every piece keeps the name of the person it was found on. Backpack, trunk and waiting cases are saved, a restart loses nothing. hand    what is in the backpack trunk   what lies in the trunk of V.evidence.car; without a car (restart, car gone) in the next patrol car Everything is one press on the context button: V.action_near, shared with bodies (search.luau) and traces (crime_scene.luau). Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `seize(entries: { any }, r: any, scene: string?)` | entries: { id, name }; r: the record they belong to (nil: a crime scene); scene: its number |
+| `open_scene(total: number): string` | a shooting with this many traces; returns its number |
+| `claim_scene(): string?` | somebody who fired there is under arrest: its traces are for that case (career.luau, make_case) |
+| `evidence_due(): boolean` | the call is not over yet: no new one until the evidence is handed in |
+| `evidence_holds(case: any): boolean` | true: a matter for the prosecution, now or when the evidence arrives (career.luau, court) |
+| `drop_evidence()` | the player gives the case up |
+| `choose_action(me: string): any` | a trace at the officer's feet, a body, the bag, a trace a step away |
+| `do_action(me: string): boolean` |  |
+| `update_evidence(me: string, dt: number)` | every tick on duty |
+| `hide_evidence()` | off duty, or the script unloads: nothing is lost, only not shown |
+
 ## `controles/interactions.luau`
 
 Citizen movement, removal of restraints, physical vehicle search, and towing.
@@ -398,7 +424,7 @@ VCPDFR: what a search looks like, and the search of bodies. Every search shows i
 | Function | What it does |
 | --- | --- |
 | `car_finds(r: any, area: string): { any }` |  |
-| `show_finds(o: any)` | --------------------------------------------------------------------- The finds on the screen. This only shows: whatever the search means is decided by the caller. --------------------------------------------------------------------- o: title, name, items; work = seconds until everything is shown; s = its stop; after() when everything is shown |
+| `show_finds(o: any)` |  |
 | `hide_finds()` |  |
 | `frisk(r: any)` | the radio's line "Palper": the check itself is done at once, as it always was |
 | `body_button(me: string): boolean` | Y next to a body: search it, the second time arrest |
@@ -558,6 +584,20 @@ VCPDFR, service militaire : pilote a la base Mile Zero Air Station. Un service a
 
 VCPDFR: the dispatch calls, as data. Loaded by vcpdfr.luau with require(); add a call here, no code needed.  Fields of a call: id            unique word; the radio plays "kind_<id>" if that clip exists title, brief  what dispatch says (brief ending " near you." / " in your area." is rewritten to name the place when the call is across the map) weight        how often it comes up compared to the others (default 1) flee          chance the driver does not simply comply (see moods) moods         optional exact chances { flee_early, flee_late, stall }; the rest complies. Without it the moods come from flee. warrant, contraband   chances for the driver's record stolen, dui, violation  flags the record and the citation checks use start_pursuit the chase starts as soon as the suspect is found record        fixed record fields, e.g. { license = "Suspended" } far           false = always near the player (default: a place 300 m - 1.5 km away) places        kinds of place the call happens at: gas, shop, bank, bar, auto, gym require_place do not offer the call without finding a matching point of interest shootout      { team one, team two }; zero in team two means hostility toward the officer high_risk     reported armed threat eligible for SWAT; shootouts are always eligible weapons       repeating list of native weapon IDs for the scripted actors day, night    weight factor by the game clock (night = 21:00 - 5:00) twists        { { chance, after, text, record, mood } }: dispatch passes on a new report while you look for the suspect (one per call) scene        "accident": no suspect; two traffic cars are staged as a crash (lib/vcpdfr/missions/scene.luau) Calls on foot (lib/vcpdfr/suspects/foot.luau): on_foot       the suspect is a pedestrian; walk up and talk crime         "theft" \| "drunk" \| "disturbance" \| "suspicious" drunk         the person has been drinking (like dui, without the car) carry_item    { text, arrest, theft, chance }: what a frisk finds arrest_chance chance the crime alone justifies an arrest (e.g. threats)
 
+## `missions/crime_scene.luau`
+
+VCPDFR: the traces of a shooting. When the shots are over, numbered markers show what is to be secured: the weapons of the suspects, cartridge cases where shots were fired, and a photo of the scene. Each one goes into the evidence bag (controles/evidence.luau). Nobody has to: whoever drives away leaves it to forensics. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `note_shot(me: string)` | from the main script while the officer shoots |
+| `start_crime_scene(peds: { string })` | peds: the suspects who lie there |
+| `trace_in_reach(me: string): (any, number)` |  |
+| `take_trace(me: string): boolean` |  |
+| `update_crime_scene(me: string, dt: number)` | every tick on duty |
+| `leave_crime_scene()` |  |
+| `draw_crime_scene()` | the numbered markers, and the camera while a photo is taken |
+
 ## `missions/dispatch_rotation.luau`
 
 Dedicated, persistent randomness for the dispatch catalogue. It never changes the RNG used for suspect behaviour, evidence, spawning or the equipment menus.
@@ -604,6 +644,7 @@ Multi-suspect dispatch calls. Queue one spawn and one weapon request at a time. 
 | `clear_shootout(me: string?, reason: string?, unloading: boolean?)` |  |
 | `begin_shootout(me: string, kind: any, place: any): boolean` |  |
 | `check_shootout_scene(me: string): boolean` |  |
+| `end_shootout(done: boolean)` | the traces are secured, or left to forensics (crime_scene.luau) |
 | `update_shootout(me: string, dt: number)` |  |
 
 ## `radio/central.luau`
@@ -907,11 +948,22 @@ VCPDFR: driver types on top of the mood (V.roll_mood) and the persona (talk.luau
 
 ## `technique/api.luau`
 
-VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, register_callout, remove_callout, request_callout vise.events   vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
+VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
 
 | Function | What it does |
 | --- | --- |
 | `update_api(dt: number)` |  |
+
+## `technique/custom.luau`
+
+VCPDFR: your own settings and modules. They live in scripts/lib/vcpdfr_custom/, which no update touches. settings.luau      other values for anything in the shared table C, and the list of your modules <module>.luau      code of your own, called with a kit: hooks into every function, radio rows, calls, ticks Described in docs/CUSTOMIZE.md; every setting with its default is in docs/reference/SETTINGS.md. Nothing here may stop the mod: a wrong value is left out, a hook that fails is taken out, both are written to vise.log.
+
+| Function | What it does |
+| --- | --- |
+| `custom_rows(s: any, row: any): { any }` |  |
+| `custom_action(i: any, me: string): string?` |  |
+| `custom_ready(kit: any)` | --------------------------------------------------------------------- Start: called once when every module of the mod is loaded --------------------------------------------------------------------- |
+| `custom_tick(me: string?, dt: number)` |  |
 
 ## `technique/measure.luau`
 

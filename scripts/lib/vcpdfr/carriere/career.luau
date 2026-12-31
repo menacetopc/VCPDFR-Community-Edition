@@ -114,8 +114,8 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     local function charges_of(r: any): { any }
         local list: { any } = {}
-        local function add(text: string, proof: string?, how: string?)
-            table.insert(list, { text = text, proven = proof == nil or r[proof] == true, how = how })
+        local function add(text: string, proof: string?, how: string?, bag: boolean?) -- bag: the thing itself has to reach the station
+            table.insert(list, { text = text, proven = proof == nil or r[proof] == true, how = how, bag = bag })
         end
         if r.warrant then
             add("Outstanding warrant" .. (if r.warrant_for then " (" .. string.lower(r.warrant_for) .. ")" else ""),
@@ -137,10 +137,10 @@ return function(M: any)
             add("Fleeing a police officer", nil, nil) -- the officer saw it
         end
         if r.contraband ~= nil and r.contraband.arrest then
-            add("Possession: " .. string.lower(r.contraband.text), "searched", "vehicle search")
+            add("Possession: " .. string.lower(r.contraband.text), "searched", "vehicle search", true)
         end
         if r.carry ~= nil and r.carry.arrest then
-            add("Possession: " .. string.lower(r.carry.text), "frisked", "frisk")
+            add("Possession: " .. string.lower(r.carry.text), "frisked", "frisk", true)
         end
         if r.crime_arrest == true and r.crime ~= nil then
             add(if r.crime == "theft" then "Theft" else "Crime reported by a witness: " .. r.crime, nil, nil)
@@ -153,12 +153,16 @@ return function(M: any)
 
     -- the case goes with the prisoner; decided at booking
     function V.make_case(r: any): any
-        return { name = r.name, charges = charges_of(r) }
+        return { name = r.name, charges = charges_of(r), evidence = r.evidence,
+            scene = if r.attacked == true and V.claim_scene ~= nil then V.claim_scene() else nil }
     end
 
     local function court(case: any)
         if case == nil or #case.charges == 0 then
             return
+        end
+        if V.evidence_holds ~= nil and V.evidence_holds(case) then
+            return -- decided by the prosecution when the evidence arrives (controles/evidence.luau, carriere/prosecutor.luau)
         end
         local filed, dropped, missing = {}, {}, {}
         local tr = if V.locale ~= nil then V.locale.text else function(text) return text end -- a joined list cannot be looked up
@@ -264,6 +268,9 @@ return function(M: any)
             else
                 V.change_rep(C.REP.release_clean, "arret poli")
             end
+        elseif event == "case" then -- the prosecution: a = charges, b = everything was secured
+            if a then sh.cases_ok += 1 else sh.cases_lost += 1 end
+            if a then V.change_rep(if b then C.REP.case_solid else C.REP.case_part, "dossier au parquet") end
         elseif event == "pursuit" then
             sh.pursuits += 1
             V.change_rep(C.REP.pursuit, "poursuite terminee")

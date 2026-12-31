@@ -13,7 +13,7 @@ I.NAMES = {
     lighter = "Briquet", gum = "Chewing-gum", sunglasses = "Lunettes de soleil", earbuds = "Ecouteurs", medicine = "Medicaments sur ordonnance",
     fast_food = "Restes de fast-food", sandwich = "Sandwich entame", flamingo = "Flamant rose gonflable", laundry = "Sac de linge sale",
     tickets = "Amendes impayees", flip_flop = "Une seule tong", gator = "Alligator en caoutchouc", fishing_rod = "Canne a peche cassee",
-    evidence = "Objet suspect",
+    evidence = "Objet suspect", casings = "Douilles", photo = "Photo de la scene", bag = "Sac de preuves", marker = "Repere de trace",
 }
 
 -- what everybody carries, and what lies around in a car

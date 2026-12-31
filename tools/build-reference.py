@@ -128,7 +128,46 @@ def modules():
     return text.replace("# Modules\n", f"# Modules\n\n{len(LUAU)} modules, {total} shared functions.\n", 1)
 
 
-pages = {"NATIVES.md": natives(), "EVENTS.md": events(), "STORAGE.md": storage(), "MODULES.md": modules()}
+def settings():
+    text, total = "", 0
+    for path in LUAU:
+        lines = path.read_text(encoding="utf-8").split("\n")
+        rows, i = [], 0
+        while i < len(lines):
+            m = re.match(r"\s*(C\.[A-Z]\w*(?:, C\.[A-Z]\w*)*) = (.*)$", lines[i])
+            if not m:
+                i += 1
+                continue
+            at, value = i, m[2]
+            depth = lambda t: sum(t.count(c) for c in "{(") - sum(t.count(c) for c in "})")
+            code = lambda t: re.sub(r"\s*--(?!\[).*$", "", t)
+            whole = code(value)
+            while depth(whole) > 0 and i + 1 < len(lines):
+                i += 1
+                whole += " " + code(lines[i]).strip()
+            i += 1
+            if whole.startswith(("function", "if ", "(")) or "require(" in whole:
+                continue
+            note = re.search(r"--\s*(.+)$", value)
+            names = m[1].replace("C.", "").split(", ")
+            parts = whole.split(", ") if len(names) > 1 else [whole]
+            if len(names) > 1 and len(parts) != len(names):
+                parts = [whole] * len(names)
+            for n, name_ in enumerate(names):
+                shown = parts[n].strip()
+                shown = shown if len(shown) <= 70 else shown[:67] + "..."
+                what = (note[1] if note else "") or (above(lines, at) if n == 0 else "")
+                what = what if len(what) <= 220 else what[:217] + "..."
+                rows.append(f"| `{name_}` | `{cell(shown)}` | {cell(what)} |")
+        total += len(rows)
+        if rows:
+            text += f"\n## `{name(path)}`\n\n| Setting | Default | Meaning |\n| --- | --- | --- |\n" + "\n".join(rows) + "\n"
+    return NOTE + f"# Settings\n\n{total} values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). " \
+        "Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. " \
+        "The descriptions are the comments of the code, partly in French.\n" + text
+
+
+pages = {"SETTINGS.md": settings(), "NATIVES.md": natives(), "EVENTS.md": events(), "STORAGE.md": storage(), "MODULES.md": modules()}
 stale = [p for p, text in pages.items() if not (OUT / p).exists() or (OUT / p).read_text(encoding="utf-8") != text]
 if "--check" in sys.argv:
     if stale:

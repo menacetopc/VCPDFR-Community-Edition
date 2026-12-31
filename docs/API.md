@@ -1,6 +1,8 @@
 # API for other mods
 
-Version 1.0. Your mod can add its own calls to VCPDFR, ask what the officer is doing, and hear about it. You need nothing but VISE: write a normal Luau script. A complete example is in [examples/harbor_calls.luau](../examples/harbor_calls.luau).
+Version 1.1. Your mod can add its own calls to VCPDFR, ask what the officer is doing, and hear about it. You need nothing but VISE: write a normal Luau script. A complete example is in [examples/harbor_calls.luau](../examples/harbor_calls.luau).
+
+To change VCPDFR itself, see [CUSTOMIZE.md](CUSTOMIZE.md).
 
 The first number of the version grows only when something old stops working.
 
@@ -23,12 +25,14 @@ Call them with `vise.exports.call(name, ...)`.
 
 | Name | Arguments | Returns |
 | --- | --- | --- |
-| `vcpdfr.version` | - | version of this API as text, `"1.0"` |
+| `vcpdfr.version` | - | version of this API as text, `"1.1"` |
 | `vcpdfr.state` | - | table, see below |
 | `vcpdfr.health` | - | table, see below |
 | `vcpdfr.register_callout` | id, call | `true`, or `false` and the reason |
 | `vcpdfr.remove_callout` | id | `true` when it was yours to remove |
 | `vcpdfr.request_callout` | id | `true` when the call starts. Needs an officer on duty without a call |
+| `vcpdfr.register_action` | id, title, text | `true`. Adds a row to the radio page "Extensions"; choosing it sends the event `vcpdfr.action` |
+| `vcpdfr.setting` | name | a [setting](reference/SETTINGS.md): number, text or yes/no |
 | `vcpdfr.notify` | title, text, seconds (2 to 15) | `false` when four messages are already waiting |
 
 ### `vcpdfr.state`
@@ -106,6 +110,8 @@ Listen with `vise.events.on(name, function(p) ... end)`. The state is compared f
 | `vcpdfr.stop` | `stage`, `before`, `name` | a stop moves on; `stage` is `"over"` at the end |
 | `vcpdfr.arrest` | `name`, `call` | somebody is put in handcuffs |
 | `vcpdfr.search` | `name`, `items`, `result` | a search is finished. `items` are the names of the pictures, separated by spaces, `result` is `"legal"` or `"illegal"` |
+| `vcpdfr.evidence` | `items`, `count` | evidence was handed in at the station |
+| `vcpdfr.action` | `id` | the player chose your row in the radio |
 | `vcpdfr.custody` | `prisoners`, `before` | a prisoner comes or goes |
 
 `name` is the name on the papers of the person. Stages of a stop include `locate`, `halting`, `stopped`, `pursuit`, `foot_chase` and `armed_fight`.

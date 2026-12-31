@@ -51,6 +51,9 @@ local function world()
         judge = function(s) table.insert(w.judged, s); return { name = s.record.name } end, mark = function() return 7 end, unmark = function(b) w.unmarked = b end,
         no_longer_needed = function(h) table.insert(w.freed, h) end, book = function(e) table.insert(w.booked, e) end,
         rand = function() w.seed = (w.seed * 16807) % 2147483647; return (w.seed - 1) / 2147483646 end }
+    V.seize = function(list, r) w.bag = w.bag or {}; for _, e in list do table.insert(w.bag, e.id) end; r.evidence = 1 end
+    V.choose_action = function() return if V.search_near ~= nil or V.arrest_near ~= nil then { what = "body" } else nil end
+    V.update_crime_scene, V.update_evidence, V.leave_crime_scene, V.hide_evidence = function() end, function() end, function() end, function() end
     require("vcpdfr/controles/downed")(M)
     require("vcpdfr/controles/search")(M)
     function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do V.update_search("me", 0.05) end end

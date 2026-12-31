@@ -1,13 +1,13 @@
 -- VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own.
---   vise.exports  vcpdfr.version, state, health, notify, register_callout, remove_callout, request_callout
---   vise.events   vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready
+--   vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action
+--   vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready
 -- Everything is described with examples in docs/API.md; change both together. The number below grows when something is
 -- added, its first part when something old stops working.
 -- Functions called by another mod only note what to do: V.update_api does it on our own tick.
 return function(M: any)
     local C: any, V: any, log = M.C, M.V, M.log
 
-    C.API_VERSION = "1.0"
+    C.API_VERSION = "1.1"
     C.API_LOOK_S = 0.25 -- how often the state is compared for the events
     C.API_CALLOUTS = 64 -- of other mods together
     C.API_NOTICES = 4 -- waiting at the same time
@@ -122,6 +122,8 @@ return function(M: any)
         return true, nil
     end
 
+    V.add_callout = register -- modules of the player (technique/custom.luau)
+
     local function remove(id: any): boolean
         if type(id) ~= "string" or not mine[id] then return false end
         mine[id], count = nil, count - 1
@@ -190,11 +192,22 @@ return function(M: any)
     -- Functions for other mods
     -- ---------------------------------------------------------------------
     local notices = 0
+    local actions: { [string]: boolean } = {}
     local functions: { [string]: (...any) -> ...any } = {
         version = function() return C.API_VERSION end,
         state = state,
         health = health,
         register_callout = register,
+        -- a row on the radio page "Extensions"; choosing it sends vcpdfr.action { id }
+        register_action = function(id: any, title: any, text: any)
+            if type(id) ~= "string" or string.match(id, "^[a-z0-9_]+%.[a-z0-9_]+$") == nil or type(title) ~= "string" or actions[id] then return false end
+            actions[id] = V.add_action({ title = title, text = text, action = function() vise.events.emit("vcpdfr.action", { id = id }) end })
+            return actions[id]
+        end,
+        setting = function(name: any) -- numbers, words and yes/no only
+            local value = if type(name) == "string" then C[name] else nil
+            return if type(value) == "table" or type(value) == "function" then nil else value
+        end,
         remove_callout = remove,
         -- the call starts as if the player had picked it in the radio; false when that is not possible now
         request_callout = function(id: any)

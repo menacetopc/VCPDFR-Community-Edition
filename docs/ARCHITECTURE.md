@@ -56,6 +56,22 @@ Four times a second the script looks for a body in reach; Y searches it. Living 
 
 The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing. Beside the open radio there may be no room left for them in one frame; the text message is shown then.
 
+## Settings and hooks
+
+Every value of every script stands in the shared table `C`, every function other modules use in `V`. `technique/custom.luau` is loaded before anything else and uses that: a value of the player replaces the default in the moment a module sets it, and hooks wrap the functions of `V` once all modules are there. So a new script is customizable without doing anything for it, as long as it puts its values into `C` and its functions into `V`.
+
+## Evidence
+
+`controles/evidence.luau`. What is illegal in a search goes into the backpack the game itself gives the player for loot (`prop_am_con_bag_player_rucksack_01a`), worn on the back. Each piece keeps the name of the person. From the backpack it goes into the trunk of the patrol car and from there into the station, each time with the context button (`V.action_near`): one button, one thing at a time, chosen by where the officer stands.
+
+Backpack, trunk and waiting cases are saved (`evidence`). When the game removes the car, the next patrol car has the evidence; only a burnt car loses it.
+
+`carriere/prosecutor.luau` weighs a case when its evidence has arrived. The seriousness comes from the thing or the charge (`CASE_SEVERITY`), the pieces needed from `CASE_NEED`, the bonus from `CASE_BONUS`. The experience for the arrest itself waits in `case.pay`: without charges nobody gets it. Things that are lost prove nothing. Cases without evidence to hand in, such as a breath test or a warrant, go to court at once (`career.luau`).
+
+While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a new call. The player can give the case up with the key that ends a call.
+
+`missions/crime_scene.luau` adds what a shooting leaves behind: the weapons of the suspects, cartridge cases where the officer fired, and a photo.
+
 ## Handcuffing somebody who is down
 
 `controles/downed.luau`. "Down" is dead or knocked out: `IS_PED_DEAD_OR_DYING`, `IS_PED_INCAPACITATED`, `IS_PED_FATALLY_INJURED`, or `WAS_PED_KNOCKED_OUT` while limp. As the police does for its own safety, everybody is handcuffed. Nobody gets up.

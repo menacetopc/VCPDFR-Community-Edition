@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Saved values
 
-79 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
+80 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
 
 | Value | Read in | Written in |
 | --- | --- | --- |
@@ -19,6 +19,7 @@
 | `duty_max_wanted` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `duty_mode` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `duty_pay` | `carriere/locker.luau` | `carriere/locker.luau`, `carriere/modify.luau`, `vcpdfr.luau` |
+| `evidence` | `controles/evidence.luau` | `controles/evidence.luau` |
 | `fav_police_model` | `garage/showroom.luau` | `garage/showroom.luau` |
 | `fix_stray_station_1` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `garage_issued_variants` | `garage/showroom.luau` | `garage/showroom.luau` |

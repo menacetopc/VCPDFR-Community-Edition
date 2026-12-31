@@ -24,6 +24,9 @@ local function world()
         taken = function() return false end,
         rand = function() w.seed = (w.seed * 16807) % 2147483647; return (w.seed - 1) / 2147483646 end }
     M.custody = function() end
+    V.seize = function(list, r) w.bag = w.bag or {}; for _, e in list do table.insert(w.bag, e.id) end; r.evidence = 1 end
+    V.choose_action = function() return if V.search_near ~= nil or V.arrest_near ~= nil then { what = "body" } else nil end
+    V.update_crime_scene, V.update_evidence, V.leave_crime_scene, V.hide_evidence = function() end, function() end, function() end, function() end
     require("vcpdfr/controles/downed")(M)
     require("vcpdfr/controles/search")(M)
     function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do V.update_search("me", 0.05) end end
@@ -53,6 +56,7 @@ T.test("fouille: Y fouille un corps, une fois, avec ses objets et leur statut", 
     w.run(0.4)
     T.equal({ f.done, V.finds_verdict(f) }, { true, "Objet illegal trouve", true })
     T.equal({ told.name, told.result, string.find(told.items, "cocaine", 1, true) ~= nil }, { "Ana Ray", "illegal", true })
+    T.equal(w.bag, { "cocaine" }, "mis sous scelles")
     w.run(C.FINDS_KEEP_S + 0.5)
     T.equal({ V.finds == nil, V.search_near == nil, V.arrest_near }, { true, true, "ped" }, "une seule fouille, ensuite l'arrestation")
 end)
@@ -73,6 +77,7 @@ T.test("fouille: la palpation fait ce qu'elle a toujours fait, seules les images
     for _, e in V.finds.items do first[e.id] = true end
     V.frisk(r)
     for _, e in V.finds.items do T.truthy(first[e.id], "les memes objets la deuxieme fois") end
+    T.equal(w.bag, nil, "rien d'illegal, rien au sac")
     V.frisk({ name = "Cy" })
     T.equal(#w.results, 2, "une image remplacee donne quand meme son message")
     w.run(V.finds.work + 0.1)

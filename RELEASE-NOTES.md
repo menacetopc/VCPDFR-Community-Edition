@@ -11,6 +11,8 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 
 - Searching instead of looting: on duty, Y searches a body. In every search, also of people and vehicles, the finds appear as pictures: green is legal, red is illegal.
 - After a fight: once a person on the ground has been searched, Y handcuffs them where they lie. An ambulance takes them away.
+- Evidence: illegal finds go into your backpack, into the trunk and to the station, where the prosecution decides about charges and your bonus. After a shooting there is a crime scene with weapons, cartridge cases and a photo.
+- Your own settings and modules, in a folder no update touches.
 - An API for other mods: own calls, state and events.
 - All plugins are built from open source code. `leonida_native.asi` is no longer needed.
 - A self check in `vise.log` (`health:`) shows which parts are running.

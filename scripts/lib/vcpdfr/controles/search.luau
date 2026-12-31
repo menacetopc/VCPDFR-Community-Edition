@@ -74,11 +74,27 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     -- The finds on the screen. This only shows: whatever the search means is decided by the caller.
     -- ---------------------------------------------------------------------
-    -- o: title, name, items; work = seconds until everything is shown; s = its stop; after() when everything is shown
+    -- o: title, name, items; work = seconds until everything is shown; s = its stop; after() when everything is shown;
+    -- record, key: whose things they are and from where, the illegal ones go into the evidence bag once
+    local function shown(f: any)
+        if f.record ~= nil then
+            local mark = "bagged_" .. tostring(f.key)
+            local take = {}
+            for _, entry in f.items do
+                if entry.illegal and not entry.fine and not f.record[mark] then table.insert(take, entry) end -- for a ticket the ticket is enough
+            end
+            if #take > 0 then
+                f.record[mark] = true
+                V.seize(take, f.record)
+            end
+        end
+        if f.after ~= nil then f.after() end
+    end
+
     function V.show_finds(o: any)
         local before = V.finds
         V.finds = nil
-        if before ~= nil and not before.done and before.after ~= nil then before.after() end -- its message is not lost
+        if before ~= nil and not before.done then shown(before) end -- nothing of it is lost
         local n = #o.items
         o.t, o.done = 0, false
         o.work = o.work or C.FINDS_START_S + math.max(1, n) * C.FINDS_ITEM_S
@@ -93,6 +109,7 @@ return function(M: any)
     end
 
     local function verdict(f: any): (string, boolean)
+        if f.items[1] ~= nil and f.items[1].trace then return "Mis sous scelles", false end
         local fine = false
         for _, entry in f.items do
             if entry.illegal and not entry.fine then return if f.body ~= nil then "Objet illegal trouve" else "Objet illegal trouve : arrestation justifiee", true end
@@ -122,7 +139,8 @@ return function(M: any)
                 table.insert(ids, entry.id)
             end
             log("search done: " .. (if #names > 0 then table.concat(names, ", ") else "nothing"))
-            if f.after ~= nil then f.after() end
+            shown(f)
+            if f.items[1] ~= nil and f.items[1].trace then return end
             vise.events.emit("vcpdfr.search", { name = f.name, items = table.concat(ids, " "), result = if select(2, verdict(f)) then "illegal" else "legal" }) -- docs/API.md
         end
         if f.s ~= nil and M.stop() ~= f.s then f.t = math.max(f.t, f.work + C.FINDS_KEEP_S - 2) end -- the stop is over: two seconds to read
@@ -140,7 +158,7 @@ return function(M: any)
             tell()
             return
         end
-        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, s ~= nil and s.foot == true), s = s, after = tell })
+        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, s ~= nil and s.foot == true), s = s, after = tell, record = r, key = "person" })
     end
 
     -- ---------------------------------------------------------------------
@@ -202,7 +220,7 @@ return function(M: any)
         if body == nil or not valid(body) then return false end
         V.search_near = nil
         local r = people[body] or V.record_for(body, C.BODY, false)
-        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, true), body = body, after = function()
+        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, true), body = body, record = r, key = "person", after = function()
             searched[body], r.frisked = r, true
             call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
         end })
@@ -223,12 +241,13 @@ return function(M: any)
         if wait <= 0 then
             wait = C.SEARCH_LOOK_S
             V.search_near, V.arrest_near = look(me)
+            V.action_near = V.choose_action(me)
         end
         if vehicle_of(me) == nil then
             for _, h in C.LOOT_CONTROLS do -- an officer searches, he does not loot
                 call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
             end
-            if V.pad == true and (V.search_near ~= nil or V.arrest_near ~= nil) then
+            if V.pad == true and V.action_near ~= nil then
                 for _, h in C.LOOT_SHARED do
                     call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
                 end
@@ -236,11 +255,15 @@ return function(M: any)
         end
         update_finds(me, dt)
         V.update_downed(me, dt)
+        V.update_crime_scene(me, dt)
+        V.update_evidence(me, dt)
     end
 
     function V.leave_search() -- off duty
         V.search_near, V.arrest_near = nil, nil
         V.leave_downed(M.player_ped())
+        if V.crime_scene ~= nil then V.leave_crime_scene() end
+        V.hide_evidence()
         V.hide_finds()
     end
 
@@ -250,6 +273,7 @@ return function(M: any)
     local TW, TILE, CHIP, GAP, PAD = 150, 122, 26, 12, 22 -- units of a screen 1080 high
     local PICTURE, POP_S = 108, 0.2
     local RED, GREEN, WHITE = { 214, 40, 52, 1 }, { 34, 140, 84, 1 }, { 255, 255, 255, 1 }
+    local BLUE = { 14, 104, 255, 1 } -- a trace of a crime scene is neither
     local RADIO_W = 436 -- the open radio, bottom right
 
     local function paint(f: any, beside: boolean)
@@ -280,11 +304,11 @@ return function(M: any)
             local tx = left + (i - 1) * (TW + GAP) * k
             local age = f.t - entry.at
             if age >= 0 then
-                local tint = if entry.illegal then RED else GREEN
+                local tint = if entry.trace then BLUE elseif entry.illegal then RED else GREEN
                 Draw.round_rect(tx - 3 * k, top - 3 * k, w + 6 * k, side + 6 * k, 12 * k, tint)
                 Draw.round_rect(tx, top, w, side, 10 * k, { 62, 86, 108, 1 })
                 Draw.round_rect(tx, top - (CHIP + 6) * k, w, CHIP * k, 6 * k, tint)
-                put(if entry.illegal then "ILLEGAL" else "LEGAL", tx + w / 2, top - (CHIP - 2) * k, 12, "bold", WHITE, "center", w - 12 * k)
+                put(if entry.trace then "PREUVE" elseif entry.illegal then "ILLEGAL" else "LEGAL", tx + w / 2, top - (CHIP - 2) * k, 12, "bold", WHITE, "center", w - 12 * k)
                 local text = if V.locale ~= nil then V.locale.text(entry.name) else entry.name
                 for row, words in V.wrap_lines(entry, text, V.cap(11 * k, "plain"), w - 4) do
                     if row <= 2 then
@@ -322,7 +346,7 @@ return function(M: any)
     function V.draw_finds(beside: boolean?): boolean
         local Draw = V.UI.draw
         if V.finds == nil then
-            local label = if V.search_near ~= nil then "Fouiller" elseif V.arrest_near ~= nil then "Arreter" else nil
+            local label = if V.action_near ~= nil then V.action_near.label else nil
             if beside ~= true and label ~= nil and M.show_hud() then paint_prompt(label, Draw.height() * 0.71) end
             return true
         end
@@ -330,7 +354,7 @@ return function(M: any)
         if beside ~= true then
             V.record(paint, V.finds, false)
             Draw.set_alpha(1)
-            if V.arrest_near ~= nil and V.finds.done then paint_prompt("Arreter", Draw.height() - 420) end -- over the finds
+            if V.action_near ~= nil and (V.finds.done or V.finds.body == nil) then paint_prompt(V.action_near.label, Draw.height() - 420) end -- over the finds
         elseif not V.record_beside(paint, V.finds, true) then
             drawn = Draw.count == nil or Draw.count() < 150 -- the game draws ~360 pieces a frame
             if drawn then paint(V.finds, true) end

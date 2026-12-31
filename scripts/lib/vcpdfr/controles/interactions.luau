@@ -108,7 +108,7 @@ function V.begin_vehicle_search(s: Stop, area: string)
     call("VEHICLE::SET_VEHICLE_DOOR_OPEN", "h,i32,b,b->", s.vehicle, door, false, false)
     V.ai("search", "TASK::TASK_START_SCENARIO_IN_PLACE_HASH", "h,u32,i32,b,u32,f32,b->", me, 0xA23C560A, 3000, true, 0, 0.0, false)
     V.searching = { s = s, left = 3, area = area, door = door }
-    V.show_finds({ title = C.SEARCH_AREAS[area], name = r.plate or "", items = V.car_finds(r, area), work = 3, s = s })
+    V.show_finds({ title = C.SEARCH_AREAS[area], name = r.plate or "", items = V.car_finds(r, area), work = 3, s = s, record = r, key = area })
     hint("RECHERCHE", "Fouille en cours...", 3)
 end
 
