@@ -44,7 +44,7 @@ T.test("api: un appel mal ecrit est refuse avec la raison", function()
     end
     bad("theft", {})
     bad("Harbor.Theft", {})
-    for _, change in { { wieght = 1 }, { title = "" }, { weight = "1" }, { weight = 0 / 0 }, { flee = 2 }, { places = { "moon" } }, { places = {} },
+    for _, change in { { wieght = 1 }, { title = "" }, { weight = "1" }, { weight = -1 }, { flee = 2 }, { places = { "moon" } }, { places = {} },
         { crime = "murder" }, { on_foot = false, crime = "theft", shootout = { 9, 0 } }, { shootout = { 2, 0 } }, { weapons = { "rocket" } },
         { scene = "fire" }, { twists = { {} } }, { moods = { flee_early = 3 } }, { carry_item = {} } } do
         bad("harbor.theft", change)

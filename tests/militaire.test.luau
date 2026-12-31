@@ -24,7 +24,7 @@ local function add(w: any, kind: string, model: string, x: number, y: number, z:
 end
 
 local function game(w: any): any
-    local C: any = { CONTROLS = {}, COLOR_RED = 1, BLIP_YELLOW = 2, SEAT_FREE_NATIVE = "seat" }
+    local C: any = { CONTROLS = { accept = { "Alt+Y", "" }, decline = { "Alt+N", "" } }, COLOR_RED = 1, BLIP_YELLOW = 2, SEAT_FREE_NATIVE = "seat" }
     local V: any = { store = { get = function(k) return w.store[k] end, set = function(k, v) w.store[k] = v end, remove = function(k) w.store[k] = nil end } }
     local seed = 7
     local function rand(): number

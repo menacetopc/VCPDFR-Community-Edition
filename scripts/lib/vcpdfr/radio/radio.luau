@@ -314,6 +314,7 @@ return function(M: any)
             else
                 local handoff = r.id == "locker" or r.id == "armory" or r.id == "garage"
                     or r.id == "help" or (r.id == "duty" and p.state.duty)
+                    or (p.answers and (r.id == "accept" or r.id == "decline")) -- answered: the hands are free again
                 pending = { panel = p, row = r, index = p.sel, handoff = handoff }
                 p.waiting, p.notice = true, nil
                 if handoff then
@@ -533,9 +534,10 @@ return function(M: any)
         if not can_open() then return false end
         local state = M.context()
         -- a call is waiting: straight to the page that accepts it (first line) or refuses it (second)
-        local page = category or (if state.duty and state.offer and not state.mil then "central" else "root")
+        local answers = category == nil and state.duty and state.offer and not state.mil
+        local page = category or (if answers then "central" else "root")
         local sel = if page == "root" then first_row(state) else 1
-        return open({ category = page, sel = sel, root_page = if page ~= "root" then page else nil }, state)
+        return open({ category = page, sel = sel, root_page = if page ~= "root" then page else nil, answers = answers }, state)
     end
 
     function V.radio_may_open_dialog(): boolean

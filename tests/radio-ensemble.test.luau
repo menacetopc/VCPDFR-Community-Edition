@@ -3,21 +3,23 @@
 local T = require("vise_test")
 
 local function world()
-    local w: any = { now = {}, before = {}, hits = 0 }
-    vise = { input = { pad_is_down = function(b) return w.now[b] == true end, is_down = function() return false end,
-        just_pressed = function() return false end, pad_just_pressed = function(b) return w.now[b] == true and not w.before[b] end },
-        storage = { get = function() return nil end, set = function() end } }
+    local w: any = { hits = 0 }
     local C: any = { CONTROLS = { radio = { "F6", "" }, duty = { "", "" }, accept = { "", "" }, decline = { "", "" }, backup = { "", "" }, hud = { "", "" },
         mil_accept = { "", "D-pad Right" } } }
     local V: any = {}
     require("vcpdfr/commandes/controls")({ C = C, V = V, now_s = function() return 0 end })
     w.V, w.C = V, C
+    T.pad_release("LB")
+    T.pad_release("DPAD_DOWN")
+    T.wait(0)
     function w.tick(n, lb, down) -- n ticks with these buttons held
         for _ = 1, n do
-            w.now = { LB = lb, DPAD_DOWN = down }
+            for button, on in { LB = lb, DPAD_DOWN = down } do
+                (if on then T.pad_hold else T.pad_release)(button)
+            end
+            T.wait(0)
             if V.radio_pad_hit(w.strict) then w.hits += 1 end
             V.radio_pad_tick(0.02)
-            w.before = w.now
         end
     end
     return w

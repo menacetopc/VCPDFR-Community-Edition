@@ -17,8 +17,21 @@ local function fixture()
         current = function() return "de" end,
         characters = function(t) local out = {}; for _, c in utf8.codes(t) do table.insert(out, { utf8.char(c), c }) end; return out end }
     local V: any = { UI = { draw = Draw, text = Draw.text }, locale = locale, pad = true, cap = function(c) return c end }
-    vise = { input = { pad_is_down = function(b) return b == "LB" and w.lb end, is_down = function(k) return w.keys ~= nil and w.keys[k] == true end },
-        storage = { get = function() return nil end, set = function() end }, native = { call = function() end } }
+    -- les touches de w.lb et w.keys, tenues pour de vrai ; un tick passe quand elles changent
+    local down: { [string]: boolean } = { TAB = true, ALT = true, LB = true }
+    local function buttons()
+        local want = { LB = w.lb == true, TAB = w.keys ~= nil and w.keys.TAB == true, ALT = w.keys ~= nil and w.keys.ALT == true }
+        local changed = false
+        for key, on in want do
+            if down[key] ~= on then
+                changed = true
+                if key == "LB" then (if on then T.pad_hold else T.pad_release)(key) else (if on then T.hold else T.release)(key) end
+            end
+        end
+        down = want
+        if changed then T.wait(0) end
+    end
+    buttons()
     local M = { C = C, V = V, log = function() end, toasts = {}, clock_s = function() return w.clock end,
         show_hud = function() return w.hud end, icon_draws = function() return {} end, stop = function() return nil end,
         offer = function() return w.offer end, offer_timer = function() return 0 end, valid = function() return true end,
@@ -29,6 +42,7 @@ local function fixture()
     function w.frame(dt)
         w.clock += dt or 0.05
         w.images, w.icons = {}, {}
+        buttons()
         V.draw_wheel_hint()
         return #w.images + #w.icons
     end

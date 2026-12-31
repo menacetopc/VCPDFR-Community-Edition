@@ -44,13 +44,16 @@ T.test("radio: prise de service classique et refus effectif d'un appel", functio
     T.wait(2000)
     T.pad_hold("LB")
     T.wait(100)
-    pad("DPAD_LEFT") -- Direct refusal while the radio is still open
+    pad("DPAD_LEFT") -- No direct refusal any more, open radio or not
     T.pad_release("LB")
     T.wait(300)
-    T.equal(T.log_count("10-4, appel reaffecte a une autre unite."), 2)
-    pad("A") -- Request a third call
-    T.wait(2000)
-    pad("DPAD_RIGHT") -- Direct accept while radio is open
+    T.equal(T.log_count("10-4, appel reaffecte a une autre unite."), 1)
+    pad("DPAD_RIGHT") -- No direct accept either
+    T.wait(350)
+    T.equal(T.log_count("call accepted:"), 0)
+    pad("DPAD_UP")
+    pad("DPAD_UP")
+    pad("A") -- Accept: the first line
     T.wait(350)
     T.equal(T.log_count("call accepted:"), 1)
     T.equal(T.log_count("panel: radio open"), 1)
