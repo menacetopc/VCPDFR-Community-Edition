@@ -1,6 +1,5 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
-        ["votre voiture est en route."] = "Votre voiture est en route.",
         ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Votre voiture n'est pas là. Récupérez-en une au garage de police, celles que vous possédez y sont gratuites.",
         ["vous : 10-4, copie."] = "Vous : 10-4, bien reçu.",
         ["vous : 10-8, remise en service."] = "Vous : 10-8, de nouveau disponible.",

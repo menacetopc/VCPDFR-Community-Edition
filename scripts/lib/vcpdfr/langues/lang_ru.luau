@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX, тактический",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Моя дочь... она даже не знает, что я здесь.",
         ["magasin d'uniformes"] = "Магазин формы",
-        ["maintenir : fouiller"] = "Удерживать: обыскать",
         ["maintenir : prendre la radio"] = "Удерживать: взять рацию",
         ["mais la piste va passer sous nous !"] = "Но мы же пролетим мимо полосы!",
         ["mandat"] = "Ордер",

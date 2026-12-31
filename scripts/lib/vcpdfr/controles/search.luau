@@ -1,8 +1,6 @@
 -- VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y.
---   on foot next to a body         Y searches it (keyboard: the stop key)
---   next to a passer-by            Y stops and searches them
---   next to a person we stopped    hold Y; a tap still talks
---   a car                          from the radio, part by part (controles/interactions.luau)
+--   on foot next to a body   Y searches it (keyboard: the stop key)
+--   everything else          from the radio: the person we stopped, and the car part by part (controles/interactions.luau)
 -- The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal.
 -- Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up.
 -- Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
@@ -13,24 +11,21 @@ return function(M: any)
     local call, log, hint, valid, dist_between, vehicle_of, is_dead = M.call, M.log, M.hint, M.valid, M.dist_between, M.vehicle_of, M.is_dead
 
     C.SEARCH_BODY_M = 2.4
-    C.SEARCH_PERSON_M = 1.8 -- a passer-by: only right in front of the officer
     C.SEARCH_STOP_M = 2.6
     C.SEARCH_LEAVE_M = 4.0 -- further away the search ends
-    C.SEARCH_HOLD_S = 0.35 -- Y held this long searches, shorter talks
-    C.SEARCH_LOOK_S = 0.25 -- how often the people around are looked at
+    C.SEARCH_LOOK_S = 0.25 -- how often a body is looked for
     C.SEARCH_START_S, C.SEARCH_ITEM_S = 1.0, 0.8 -- until the first find, then per find
     C.FINDS_KEEP_S = 9 -- the finds stay on the screen after the search
-    C.PERSON_STOP = { id = "self", title = "Controle citoyen", on_foot = true, warrant = 0.06, contraband = 0.2 }
     C.BODY = { id = "self", title = "Fouille", on_foot = true, warrant = 0.15, contraband = 0.35 }
     -- The game's own looting. Its actions are named by joaat like the others we use (INPUT_ENTER is 0xCEFD9220):
     -- INPUT_LOOT, LOOT2, LOOT3, LOOT_ALL, LOOT_AMMO, LOOT_ALIVE_COMPONENT
     C.LOOT_CONTROLS = { 0x41AC83D1, 0x399C6619, 0x27D1C284, 0xB99A093F, 0xC23D7B9E, 0xFF8109D8 }
-    -- What else sits on Y: INPUT_ENTER, INPUT_CONTEXT, INPUT_CONTEXT_Y. Only taken away while Y means "search".
+    -- What else sits on Y: INPUT_ENTER, INPUT_CONTEXT, INPUT_CONTEXT_Y. Only taken away next to a body.
     C.LOOT_SHARED = { 0xCEFD9220, 0xB73BCA77, 0xD51B784F }
     C.SEARCH_SCENARIO = 0xA23C560A -- the officer rummages, as at a car
 
     V.finds = nil -- the search on the screen: { title, name, items, t, work, done, s, target, far, finish }
-    V.search_near = nil -- { kind = "body" | "person" | "stop", ped, s }
+    V.search_near = nil -- the body in reach
 
     -- ---------------------------------------------------------------------
     -- What is found
@@ -191,7 +186,7 @@ return function(M: any)
     end
 
     -- ---------------------------------------------------------------------
-    -- Who is in reach
+    -- A body in reach
     -- ---------------------------------------------------------------------
     local searched: { [string]: boolean } = {} -- bodies, once
     local people: { [string]: any } = {} -- the persons of our stops: a body keeps its record
@@ -202,42 +197,23 @@ return function(M: any)
         return not (ok and type(model) == "string" and C.ANIMAL_MODELS ~= nil and C.ANIMAL_MODELS[string.upper(string.sub(model, 3))])
     end
 
-    local function in_front(me: string, h: string): boolean
-        local x, y = M.pos(me)
-        local hx, hy = M.pos(h)
-        local ok, fx, fy = call("ENTITY::GET_ENTITY_FORWARD_VECTOR", "h->v3", me)
-        if x == nil or hx == nil or not ok or type(fx) ~= "number" then return false end
-        local dx, dy = (hx :: number) - x, (hy :: number) - (y :: number)
-        local d = math.sqrt(dx * dx + dy * dy)
-        return d < 0.3 or (dx * fx + dy * fy) / d > 0.7
-    end
-
-    local function look(me: string): any
+    local function look(me: string): string?
         if vehicle_of(me) ~= nil or V.searching_now() then return nil end
         local s = M.stop()
         if s ~= nil and people[s.driver] == nil then
             if people_n >= 40 then people, people_n = {}, 0 end
             people[s.driver], people_n = s.record, people_n + 1
         end
-        if s ~= nil and s.stage == "stopped" and s.armed == nil and valid(s.driver) and vehicle_of(s.driver) == nil
-            and not s.record.frisked and dist_between(me, s.driver) <= C.SEARCH_STOP_M then
-            return { kind = "stop", ped = s.driver, s = s }
-        end
         if V.talk_ready then return nil end -- Y talks here
         local around = V.nearby_peds(me)
         for h in people do table.insert(around, h) end -- in case the game leaves the dead out
-        local best, best_d = nil, math.huge
+        local best, best_d = nil, C.SEARCH_BODY_M
         for _, h in around do
-            if h ~= me and valid(h) then
+            if h ~= me and not searched[h] and valid(h) and is_dead(h) then
                 local d = dist_between(me, h)
-                if d < best_d and d <= C.SEARCH_BODY_M then
-                    local down = is_dead(h)
-                    local ok = if down then not searched[h]
-                        else s == nil and M.free() and d <= C.SEARCH_PERSON_M and in_front(me, h)
-                    if ok and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
-                        and not (V.car_first ~= nil and V.car_first(me, d)) then
-                        best, best_d = { kind = if down then "body" else "person", ped = h }, d
-                    end
+                if d <= best_d and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
+                    and not (V.car_first ~= nil and V.car_first(me, d)) then
+                    best, best_d = h, d
                 end
             end
         end
@@ -245,61 +221,23 @@ return function(M: any)
     end
 
     function V.search_begin(me: string): boolean
-        local near = V.search_near
-        if near == nil or not valid(near.ped) then return false end
+        local body = V.search_near
+        if body == nil or not valid(body) then return false end
         V.search_near = nil
-        if near.kind == "body" then
-            local r = people[near.ped] or V.record_for(near.ped, C.BODY, false)
-            return V.begin_finds(me, { title = "FOUILLE", name = r.name, items = person_finds(r, true), target = near.ped,
-                far = C.SEARCH_LEAVE_M, finish = function()
-                    searched[near.ped], r.frisked = true, true
-                end })
-        elseif near.kind == "person" then
-            local s = V.stop_person(me, near.ped, C.PERSON_STOP)
-            return s ~= nil and V.search_person(me, s)
-        end
-        return near.s == M.stop() and V.search_person(me, near.s)
-    end
-
-    -- ---------------------------------------------------------------------
-    -- Y: "talk", "search" or nothing. Next to a stopped person the length of the press decides.
-    -- ---------------------------------------------------------------------
-    local clock = 0.0 -- seconds of the ticks on duty
-    local down_at: number? = nil
-    local asked = -math.huge
-    function V.y_button(): string?
-        local now = clock
-        if now - asked > 0.3 then down_at = nil end -- a menu was open in between
-        asked = now
-        if V.pad_plain("Y") then
-            local near = V.search_near
-            if V.searching_now() then return nil end
-            if near == nil then return "talk" end
-            if near.kind ~= "stop" then return "search" end
-            down_at = now
-        elseif down_at ~= nil then
-            if not vise.input.pad_is_down("Y") then
-                down_at = nil
-                return "talk"
-            elseif now - down_at >= C.SEARCH_HOLD_S then
-                down_at = nil
-                return "search"
-            end
-        end
-        return nil
+        local r = people[body] or V.record_for(body, C.BODY, false)
+        return V.begin_finds(me, { title = "FOUILLE", name = r.name, items = person_finds(r, true), target = body, far = C.SEARCH_LEAVE_M,
+            finish = function()
+                searched[body], r.frisked = true, true
+            end })
     end
 
     local wait = 0.0
     -- every tick on duty
     function V.update_search(me: string, dt: number)
-        clock += dt
         wait -= dt
         if wait <= 0 then
             wait = C.SEARCH_LOOK_S
-            local before = V.search_near
-            local near = look(me)
-            if near ~= nil then near.seen = if before ~= nil and before.ped == near.ped then before.seen + C.SEARCH_LOOK_S else 0 end
-            V.search_near = near
+            V.search_near = look(me)
         end
         if vehicle_of(me) == nil then
             for _, h in C.LOOT_CONTROLS do -- an officer searches, he does not loot
@@ -386,10 +324,10 @@ return function(M: any)
         V.put(text, x + W / 2, fy, 14, "bold", if how == "illegal" then { 255, 120, 124, 1 } elseif how == "fine" then C.G_H else { 110, 220, 160, 1 }, "center", W - PAD * 2)
     end
 
-    -- the button beside a body or a person
-    local function paint_prompt(hold: boolean)
+    -- the button beside a body
+    local function paint_prompt()
         local Draw = V.UI.draw
-        local p = { key = "frisk", label = if hold then "Maintenir : fouiller" else "Fouiller" }
+        local p = { key = "frisk", label = "Fouiller" }
         local w = V.draw_prompt(p, 0, 0, 30, true) + 36
         local x, y = (Draw.width() - w) / 2, Draw.height() * 0.71
         Draw.round_rect(x, y, w, 50, 10, { 8, 20, 32, 0.82 })
@@ -400,9 +338,8 @@ return function(M: any)
         if V.finds ~= nil then
             V.record(paint, V.finds)
             V.UI.draw.set_alpha(1)
-        elseif V.search_near ~= nil and M.show_hud() and (V.search_near.kind ~= "stop" or V.pad == true)
-            and (V.search_near.kind ~= "person" or V.search_near.seen >= 0.5) then -- not for everybody who walks by
-            paint_prompt(V.search_near.kind == "stop")
+        elseif V.search_near ~= nil and M.show_hud() then
+            paint_prompt()
         end
     end
 end

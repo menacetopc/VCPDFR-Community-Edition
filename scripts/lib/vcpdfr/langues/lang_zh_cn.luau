@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX 战术警察",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "我女儿……她都不知道我在这儿。",
         ["magasin d'uniformes"] = "制服店",
-        ["maintenir : fouiller"] = "按住：搜查",
         ["maintenir : prendre la radio"] = "按住：使用对讲机",
         ["mais la piste va passer sous nous !"] = "可是我们会飞过跑道的！",
         ["mandat"] = "通缉令",

@@ -59,10 +59,9 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 
 ### Searching instead of looting
 
-- On duty, Y no longer loots. Next to a body or a person it searches them, off duty the game is unchanged
-- Next to a person you have stopped: tap Y to talk, hold Y to search
+- On duty, Y next to a body searches it instead of looting. Off duty the game is unchanged
+- People you have stopped and vehicles are searched from the radio
 - 38 objects as 3D pictures, from keys to cocaine. Above each stands legal, violation or illegal, below what it justifies
-- The same for vehicles, part by part
 - If you walk away, the search breaks off and proves nothing
 
 ### Built from source

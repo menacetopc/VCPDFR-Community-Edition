@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX, тактичний",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Моя донька... вона навіть не знає, що я тут.",
         ["magasin d'uniformes"] = "Магазин форми",
-        ["maintenir : fouiller"] = "Утримувати: обшукати",
         ["maintenir : prendre la radio"] = "Утримувати: взяти рацію",
         ["mais la piste va passer sous nous !"] = "Але ж ми пролетимо повз смугу!",
         ["mandat"] = "Ордер",
@@ -2031,6 +2030,7 @@ return {
         ["retrouver un vehicule recherche"] = "Знайти авто в розшуку",
         ["retrouver un vehicule vole qui circule dans le secteur."] = "Знайти викрадене авто, що їздить у районі.",
         ["revenir"] = "Повернутися",
+        ["revenir a votre place de stationnement, pres de la base."] = "Повернутися на стоянку поруч із базою.",
     },
     prefixes = {
         [" "] = {

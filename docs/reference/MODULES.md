@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-77 modules, 476 shared functions.
+77 modules, 474 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -376,7 +376,7 @@ VCPDFR: the objects a search can find. Every id has a picture, scripts/vcpdfr/it
 
 ## `controles/search.luau`
 
-VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y. on foot next to a body         Y searches it (keyboard: the stop key) next to a passer-by            Y stops and searches them next to a person we stopped    hold Y; a tap still talks a car                          from the radio, part by part (controles/interactions.luau) The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal. Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y. on foot next to a body   Y searches it (keyboard: the stop key) everything else          from the radio: the person we stopped, and the car part by part (controles/interactions.luau) The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal. Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
 | Function | What it does |
 | --- | --- |
@@ -387,7 +387,6 @@ VCPDFR: searching people, bodies and cars. While on duty it takes the place of t
 | `search_person(me: string, s: any): boolean` |  |
 | `frisk(_r: any)` | the radio's line "Palper" |
 | `search_begin(me: string): boolean` |  |
-| `y_button(): string?` |  |
 | `update_search(me: string, dt: number)` | every tick on duty |
 | `leave_search()` |  |
 | `draw_finds()` |  |
@@ -790,7 +789,6 @@ VCPDFR: calls on foot (shoplifting, public intoxication, disturbance, suspicious
 | `foot_found(me: string, kind: any, best: string)` | a person for the call exists (picked from the people around, or made by lib/vcpdfr/suspects/suspect.luau) |
 | `find_foot_suspect(me: string, kind: any, place: any?): boolean` |  |
 | `foot_contact(s: Stop, me: string)` | the person stops when the officer is close and on foot |
-| `stop_person(me: string, ped: string, kind: any): Stop?` | a passer-by the officer picks himself, right next to him: stopped at once. nil = not possible now |
 | `foot_flee_start(s: Stop, me: string): boolean` | first order to run. false = the flee task is not available (the person stays) |
 | `foot_flee_tick(s: Stop, me: string, dt: number)` | every tick while the person runs: watch the speed, speed a walk up, repeat the order |
 | `update_foot_stop(s: Stop, me: string, dt: number, d: number)` |  |

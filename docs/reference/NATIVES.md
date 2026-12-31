@@ -35,7 +35,7 @@
 | `ENTITY::GET_ENTITY_ALPHA` | `h->i32` | `missions/shootout.luau` |
 | `ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME` | `h,u32->i32` | `controles/command.luau` |
 | `ENTITY::GET_ENTITY_COORDS` | `h,b->v3` | `carriere/uniform.luau`, `technique/native.luau`, `vcpdfr.luau`, `vcpdfr_core/backup.rs` and 4 more |
-| `ENTITY::GET_ENTITY_FORWARD_VECTOR` | `h->v3` | `affichage/markers.luau`, `carriere/locker.luau`, `carriere/uniform.luau`, `controles/bord_de_route.luau` and 24 more |
+| `ENTITY::GET_ENTITY_FORWARD_VECTOR` | `h->v3` | `affichage/markers.luau`, `carriere/locker.luau`, `carriere/uniform.luau`, `controles/bord_de_route.luau` and 23 more |
 | `ENTITY::GET_ENTITY_HEADING` | `h->f32` | `carriere/officer.luau`, `controles/command.luau` |
 | `ENTITY::GET_ENTITY_HEALTH` | `h->i32` | `carriere/locker.luau`, `militaire/armement.luau`, `missions/shootout.luau`, `radio/central.luau` and 2 more |
 | `ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND` | `h,b->f32` | `militaire/service.luau` |

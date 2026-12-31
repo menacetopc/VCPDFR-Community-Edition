@@ -3100,13 +3100,10 @@ C.STAGE_NEXT = {
     stopped = "Walk up and talk to the driver",
 }
 
--- Searching people, bodies and cars, with the finds as pictures; on duty instead of the game's looting: lib/vcpdfr/controles/search.luau
+-- Searches with the finds as pictures; bodies with Y, on duty instead of the game's looting: lib/vcpdfr/controles/search.luau
 require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, rand = rand,
     dist_between = dist_between, vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, player_ped = player_ped,
     stop = function() return stop end, show_hud = function() return show_hud end,
-    free = function() -- nothing else is going on: a passer-by may be stopped
-        return V.search == nil and V.sp == nil and V.respond == nil and V.scene == nil and V.shootout == nil and V.threat == nil
-    end,
     taken = function(h: string) -- our partner and the prisoners
         for _, p in prisoners do if p.ped == h then return true end end
         return V.partner ~= nil and V.partner.ped == h
@@ -3615,8 +3612,9 @@ V.tick_body = function(dt: number)
         if key_duty() then want_duty = true end
         if V.up_held(on_duty) then V.want_backup = true end
         if key_stop() or pad_chord("DPAD_UP") or (on_duty and V.pad_plain("DPAD_LEFT")) then want_stop = true end
-        local y = if on_duty then V.y_button() else nil
-        if y == "talk" then V.want_talk_y = true elseif y == "search" then V.want_search = true end
+        if on_duty and V.pad_plain("Y") then
+            if V.search_near ~= nil then V.want_search = true else V.want_talk_y = true end
+        end
         if key_end() or (offer == nil and pad_chord("DPAD_LEFT")) then want_end = true end
         -- RB + right also opens ViceHook's menu: without a prisoner the chord stays silent
         if key_transport() or (#prisoners > 0 and pad_chord_rb("DPAD_RIGHT")) then want_transport = true end
@@ -3907,7 +3905,7 @@ V.tick_body = function(dt: number)
             call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, 0xCEFD9220, false)
         end
         V.update_search(me, step)
-        if V.want_search or (want_stop and not V.talk_ready and V.search_near ~= nil and V.search_near.kind ~= "stop") then
+        if V.want_search or (want_stop and not V.talk_ready and V.search_near ~= nil) then
             V.want_search, want_stop = false, false
             V.search_begin(me)
         end

@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "Táctica LX",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Mi hija... ni siquiera sabe que estoy aquí.",
         ["magasin d'uniformes"] = "Tienda de uniformes",
-        ["maintenir : fouiller"] = "Mantener: registrar",
         ["maintenir : prendre la radio"] = "Mantener: coger la radio",
         ["mais la piste va passer sous nous !"] = "¡Pero nos vamos a pasar la pista!",
         ["mandat"] = "Orden judicial",

@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX Tactical",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "My daughter... she doesn't even know I'm here.",
         ["magasin d'uniformes"] = "Uniform shop",
-        ["maintenir : fouiller"] = "Hold: search",
         ["maintenir : prendre la radio"] = "Hold: take the radio",
         ["mais la piste va passer sous nous !"] = "But we'll fly right over the runway!",
         ["mandat"] = "Warrant",

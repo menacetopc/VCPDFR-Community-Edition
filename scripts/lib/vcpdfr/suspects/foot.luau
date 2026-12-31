@@ -250,22 +250,6 @@ return function(M: any)
         V.foot_surprise(s)
     end
 
-    -- a passer-by the officer picks himself, right next to him: stopped at once. nil = not possible now
-    function V.stop_person(me: string, ped: string, kind: any): Stop?
-        if M.stop() ~= nil then
-            return nil
-        end
-        begin_stop(kind, ped, ped, "locate")
-        local s = M.stop()
-        if s == nil then
-            return nil
-        end
-        s.foot, s.foot_flee = true, false
-        V.foot_record(s.record, kind)
-        V.foot_contact(s, me)
-        return s
-    end
-
     -- every tick for a stop on foot; the main update_stop does the rest
     -- Foot chase (user-approved experiment 2026-12-11, untested): TASK_FLEE_PED "h,h,i32,u64->"
     -- (research signature). Any error switches V.ai group "footflee" off and the person just stays.

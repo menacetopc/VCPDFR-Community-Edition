@@ -7,10 +7,10 @@ local function hex(h: string): string
     return (h:gsub(".", function(c: string): string return string.format("%02x", string.byte(c)) end))
 end
 
-local function resume_stop()
+local function resume_stop(out: boolean?)
     local saved = T.storage_read("vcpdfr")
     saved.on_duty_saved, saved.duty_mode, saved.session_ms, saved.callouts_enabled = true, "patrol", 0, false
-    saved.work = { stop = { kind = "self", stage = "stopped", veh = hex(T.handle(CAR)), drv = hex(T.handle(DRIVER)),
+    saved.work = { stop = { kind = "self", stage = "stopped", veh = hex(T.handle(CAR)), drv = hex(T.handle(DRIVER)), driver_out = out,
         record = { name = "Alice Dupont", age = 29, address = "Key Lento", license = "Valid", registration = "Valid",
             insurance = "Valid", priors = {}, plate = "LP123", owner = "Alice Dupont", bac = 0, drugs = false } } }
     T.storage_seed("vcpdfr", saved)
@@ -60,14 +60,16 @@ T.test("controle: a la manette, l'identite ne remplace pas les autres actions", 
     checks(pad, function() pad("Y") end, "DPAD_DOWN", "A")
 end)
 
-T.test("controle: Y maintenu fouille la personne, la radio reste rangee ; un appui court parle encore", function()
-    resume_stop()
+T.test("controle: Y parle, puis la fouille par la radio range la radio et montre les objets", function()
+    resume_stop(true) -- le conducteur est dehors
+    local function pad(key: string) T.pad_press(key); T.wait(300) end
     local radio, done = T.log_count("panel: radio open"), T.log_count("search done:")
-    T.pad_hold("Y"); T.wait(700); T.pad_release("Y")
-    T.wait(1500)
-    T.equal({ T.log_count("panel: radio open") - radio, T.log_count("search done:") - done }, { 0, 0 })
-    T.wait(5000)
+    pad("Y")
+    T.equal(T.log_count("panel: radio open") - radio, 1, "un appui, tout de suite")
+    for _ = 1, 5 do pad("DPAD_DOWN") end -- Palper le conducteur
+    pad("A")
+    T.wait(6000)
     T.equal(T.log_count("search done:") - done, 1)
-    T.pad_press("Y"); T.wait(400)
-    T.equal(T.log_count("panel: radio open") - radio, 1)
+    pad("Y")
+    T.equal(T.log_count("panel: radio open") - radio, 2, "elle etait bien rangee")
 end)

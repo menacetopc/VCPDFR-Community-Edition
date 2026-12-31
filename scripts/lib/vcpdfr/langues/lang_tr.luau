@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX Taktik",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Kızım... burada olduğumu bile bilmiyor.",
         ["magasin d'uniformes"] = "Üniforma mağazası",
-        ["maintenir : fouiller"] = "Basılı tut: ara",
         ["maintenir : prendre la radio"] = "Basılı tut: telsizi al",
         ["mais la piste va passer sous nous !"] = "Ama pistin üstünden geçip gideceğiz!",
         ["mandat"] = "Arama kararı",

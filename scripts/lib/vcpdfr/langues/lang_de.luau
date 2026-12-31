@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "LX Tactical",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Meine Tochter... sie weiß nicht einmal, dass ich hier bin.",
         ["magasin d'uniformes"] = "Uniformladen",
-        ["maintenir : fouiller"] = "Halten: durchsuchen",
         ["maintenir : prendre la radio"] = "Halten: Funkgerät nehmen",
         ["mais la piste va passer sous nous !"] = "Aber wir fliegen gleich über die Landebahn hinaus!",
         ["mandat"] = "Haftbefehl",
@@ -2532,6 +2531,7 @@ return {
         ["vous : 10-4, copie."] = "Du: 10-4, verstanden.",
         ["vous : 10-8, remise en service."] = "Du: 10-8, wieder im Dienst.",
         ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Du: Code 4, Ort ist gesichert. Keine weiteren Einheiten nötig.",
+        ["vous : demande de renforts sur ma position."] = "Du: Ich brauche Verstärkung an meiner Position.",
     },
     prefixes = {
         [" "] = {

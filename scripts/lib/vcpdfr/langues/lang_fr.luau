@@ -1448,7 +1448,6 @@ return {
         ["lx tactical"] = "Tactique LX",
         ["ma fille... elle ne sait meme pas que je suis ici."] = "Ma fille... elle ne sait même pas que je suis ici.",
         ["magasin d'uniformes"] = "Magasin d'uniformes",
-        ["maintenir : fouiller"] = "Maintenir : fouiller",
         ["maintenir : prendre la radio"] = "Maintenir : prendre la radio",
         ["mais la piste va passer sous nous !"] = "Mais la piste va passer sous nous !",
         ["mandat"] = "Mandat",
@@ -2527,6 +2526,7 @@ return {
         ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Votre sérieux a été remarqué. Le central vous confie désormais des appels importants.",
         ["votre vehicule"] = "VOTRE VÉHICULE",
         ["votre vehicule a disparu. essayez le suivant."] = "Votre véhicule a disparu. Essayez le suivant.",
+        ["votre voiture est en route."] = "Votre voiture est en route.",
     },
     prefixes = {
         [" "] = {

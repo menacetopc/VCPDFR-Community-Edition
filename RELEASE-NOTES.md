@@ -9,7 +9,7 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 - The mod is now called `vcpdfr` in the game files, the menus and the saved career. The launcher takes over a career from Leonida Dispatch and keeps a copy of the original.
 - Calls on the controller are answered by radio: hold LB, then D-pad down.
 
-- Searching instead of looting: on duty, Y searches bodies and people. The finds appear as pictures with legal, violation or illegal above them. Vehicles work the same way.
+- Searching instead of looting: on duty, Y searches a body. The finds appear as pictures with legal, violation or illegal above them, also when you search people and vehicles from the radio.
 - An API for other mods: own calls, state and events.
 - All plugins are built from open source code. `leonida_native.asi` is no longer needed.
 - A self check in `vise.log` (`health:`) shows which parts are running.
