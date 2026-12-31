@@ -79,7 +79,7 @@ Tous ces dossiers sont dans `scripts/lib/vcpdfr/`.
 | `talk` | Caractère et réponses des citoyens |
 | `checks` | Identité, plaque, questions, alcootest |
 | `search` | Fouille des personnes, des corps et des voitures, à la place du looting du jeu |
-| `downed` | Arrêter une personne à terre après un combat |
+| `downed` | Menotter une personne à terre après un combat, morte ou assommée |
 | `items` | Les objets trouvés : noms et images (`scripts/vcpdfr/items/`, faites par `tools/build-items.py`) |
 | `bord_de_route` | Où un conducteur contrôlé se gare : bord réel de la route, puis accotement libre |
 | `interactions` | Déplacer ou libérer une personne, fouiller un véhicule, le faire remorquer |

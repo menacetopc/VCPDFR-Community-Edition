@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Nada ilegal en esta parte. Siga registrando.",
   "Objet illegal trouve": "Objeto ilegal encontrado",
   "Assault on a police officer": "Agresión a un policía",
-  "{1} est releve et menotte.": "{1} es levantado y esposado.",
-  "La personne ne reprend pas connaissance.": "La persona no recupera el conocimiento."
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} está esposado en el suelo. Pide una ambulancia por radio: el transporte de presos no lleva heridos.",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "Los heridos no van en el transporte de presos. Pide una ambulancia.",
+  "On s'occupe de {1}.": "Nos ocupamos de {1}.",
+  "{1} pris en charge par l'ambulance": "{1} atendido por la ambulancia"
 }

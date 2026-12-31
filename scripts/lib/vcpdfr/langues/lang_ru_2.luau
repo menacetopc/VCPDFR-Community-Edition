@@ -1,5 +1,11 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["reset xp to 0"] = "Сбросить XP до 0",
+        ["resister a un officier"] = "Сопротивление полиции",
+        ["respirez. dites-moi ce qui s'est passe."] = "Дышите. Расскажите, что случилось.",
+        ["restaure votre sante sur place."] = "Сразу восстанавливает здоровье.",
+        ["restaurer les raccourcis par defaut."] = "Вернуть стандартные клавиши.",
+        ["restes de fast-food"] = "Остатки фастфуда",
         ["restez calme. enclenchez le bouton marque ap."] = "Спокойно. Нажмите кнопку с надписью AP.",
         ["restez dans le secteur"] = "Оставайтесь в районе",
         ["restez en securite la-bas, collegue."] = "Береги себя, напарник.",

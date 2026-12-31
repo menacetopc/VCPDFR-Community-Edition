@@ -363,7 +363,7 @@ return function(M: any)
 
     local function prop_tick(dt: number)
         for ped, c in V.cuff_props do
-            if c.gone == nil and (not valid(ped) or is_dead(ped)) then
+            if c.gone == nil and (not valid(ped) or (is_dead(ped) and not c.lying)) then -- lying: controles/downed.luau
                 drop_prop(ped)
             end
             c.t += dt
@@ -387,7 +387,7 @@ return function(M: any)
                         V.cuff_props[ped] = nil
                     -- body_prop keeps the place as an offset from the hand: measured while the hands
                     -- are still in front, the cuffs float there for good
-                    elseif forward > -0.05 or last == nil or math.abs(forward - last) > 0.03 then
+                    elseif (forward > -0.05 and not c.lying) or last == nil or math.abs(forward - last) > 0.03 then
                         if c.waited > 10 then
                             log(string.format("cuffs: hands never behind the back (forward %.2f), no visible handcuffs", forward))
                             V.cuff_props[ped] = nil
@@ -396,7 +396,7 @@ return function(M: any)
                         c.t = C.CUFF_WAIT_S
                         log(string.format("cuffs: prop at %.2f %.2f %.2f", side, forward, height))
                         c.prop = BodyProp.new({ models = { C.CUFF_MODEL }, side = side, forward = forward,
-                            height = height, bone = bone, looks = 1, place_key = "lp_cuff_place",
+                            height = height, bone = bone, looks = 1, place_key = if c.lying then "lp_cuff_lying" else "lp_cuff_place",
                             log = function(line: string) log("cuffs: " .. line) end })
                     end
                 end

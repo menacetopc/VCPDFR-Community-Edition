@@ -1,5 +1,10 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous : 10-4, copie."] = "Usted: 10-4, recibido.",
+        ["vous : 10-8, remise en service."] = "Usted: 10-8, de nuevo en servicio.",
+        ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Tú: Código 4, la escena es segura. No se necesitan más unidades.",
+        ["vous : demande de renforts sur ma position."] = "Tú: solicitando respaldo en mi ubicación.",
+        ["vous : le central, montrez-moi le statut ?"] = "Usted: central, ¿cuál es mi estado?",
         ["vous avez abattu un appareil sans sommation."] = "Ha derribado una aeronave sin previo aviso.",
         ["vous avez coule un bateau pendant un controle."] = "Ha hundido un barco durante un control.",
         ["vous avez d'abord besoin d'un collegue de patrouille (parlez a un officier a pied)."] = "Primero necesita un compañero de patrulla (hable con un agente a pie).",

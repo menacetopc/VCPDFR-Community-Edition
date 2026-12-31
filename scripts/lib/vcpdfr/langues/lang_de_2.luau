@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Deine saubere Arbeit fällt auf. Die Zentrale vertraut dir jetzt ernste Einsätze an.",
+        ["votre vehicule"] = "DEIN FAHRZEUG",
+        ["votre vehicule a disparu. essayez le suivant."] = "Dein Fahrzeug ist weg. Versuch das nächste.",
+        ["votre voiture est en route."] = "Dein Auto ist unterwegs.",
         ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Dein Auto ist nicht da. Hol dir eins in der Polizeigarage, eigene Autos sind dort gratis.",
         ["vous : 10-4, copie."] = "Du: 10-4, verstanden.",
         ["vous : 10-8, remise en service."] = "Du: 10-8, wieder im Dienst.",

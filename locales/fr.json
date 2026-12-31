@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Rien d'illégal dans cette partie. Continuez la fouille.",
   "Objet illegal trouve": "Objet illégal trouvé",
   "Assault on a police officer": "Agression d'un policier",
-  "{1} est releve et menotte.": "{1} est relevé et menotté.",
-  "La personne ne reprend pas connaissance.": "La personne ne reprend pas connaissance."
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} est menotté au sol. Appelez une ambulance par radio : le transport de détenus ne prend pas les blessés.",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "Les blessés ne partent pas en transport de détenus. Appelez une ambulance.",
+  "On s'occupe de {1}.": "On s'occupe de {1}.",
+  "{1} pris en charge par l'ambulance": "{1} pris en charge par l'ambulance"
 }

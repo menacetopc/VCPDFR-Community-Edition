@@ -60,7 +60,8 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 ### Searching instead of looting
 
 - On duty, Y next to a body searches it instead of looting. Off duty the game is unchanged
-- Press Y again to arrest: whoever went down in a fight is brought round, handcuffed and comes along as a prisoner
+- Press Y again to handcuff: dead or knocked out, the person stays on the ground with the hands behind the back
+- Then call an ambulance by radio. The prisoner transport does not take the injured
 - People you have stopped and vehicles are searched from the radio
 - What is found appears one after the other as 3D pictures in a menu at the bottom: green is legal, red is illegal
 - 38 objects, from keys to cocaine

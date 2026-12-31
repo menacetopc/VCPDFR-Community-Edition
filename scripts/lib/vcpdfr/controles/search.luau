@@ -2,7 +2,7 @@
 -- Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal.
 -- How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car.
 -- New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting. Pressed again,
--- it arrests the person (controles/downed.luau).
+-- the person is handcuffed on the ground (controles/downed.luau).
 -- Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up.
 -- Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 local Items = require("vcpdfr/controles/items")
@@ -170,13 +170,13 @@ return function(M: any)
             if s ~= nil or V.scene_near ~= nil or V.cop_near == nil then return nil, nil end
             reach = math.min(reach, dist_between(me, V.cop_near))
         end
-        if V.raising ~= nil then return nil, nil end
+        if V.securing ~= nil then return nil, nil end
         for h in people do table.insert(around, h) end -- in case the game leaves the dead out
         local best, best_d = nil, reach
         for _, h in around do
             if h ~= me and valid(h) then
                 local d = dist_between(me, h)
-                if d <= best_d and (searched[h] == nil or V.may_arrest_down()) and V.ped_down(h) and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
+                if d <= best_d and not V.is_secured(h) and V.ped_down(h) and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
                     and not (V.car_first ~= nil and V.car_first(me, d)) then
                     best, best_d = h, d
                 end
@@ -192,7 +192,7 @@ return function(M: any)
         if V.search_near == nil and body ~= nil and valid(body) and searched[body] ~= nil then
             V.arrest_near = nil
             V.hide_finds()
-            return V.arrest_down(me, body, searched[body])
+            return V.secure_down(me, body, searched[body])
         end
         return V.search_begin(me)
     end
@@ -235,11 +235,12 @@ return function(M: any)
             end
         end
         update_finds(me, dt)
-        V.update_raising(me, dt)
+        V.update_downed(me, dt)
     end
 
     function V.leave_search() -- off duty
-        V.search_near, V.arrest_near, V.raising = nil, nil, nil
+        V.search_near, V.arrest_near = nil, nil
+        V.leave_downed(M.player_ped())
         V.hide_finds()
     end
 

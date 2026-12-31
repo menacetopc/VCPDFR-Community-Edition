@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "la mano del conductor cae debajo del asiento",
         ["la navette vous depose a la base."] = "El transporte le deja en la base.",
         ["la personne attend ici."] = "La persona espera aquí.",
-        ["la personne ne reprend pas connaissance."] = "La persona no recupera el conocimiento.",
         ["la personne vous suit."] = "La persona le sigue.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "La matrícula coincide. Colóquese detrás y deténgalo.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "La prensa le espera en tierra. Aterrice y hable.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "Varios avisos indican a alguien registrando coches aparcados.",
         ["les appelants signalent un homme montrant une arme de poing."] = "Varios avisos indican a un hombre que muestra una pistola.",
         ["les appelants signalent une voiture qui traverse une voie."] = "Varios avisos indican un coche que se sale de su carril.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "Los heridos no van en el transporte de presos. Pide una ambulancia.",
         ["les blindes voles sont hors d'usage."] = "Los blindados robados están fuera de servicio.",
         ["les chiffres du service en cours."] = "Cifras del servicio en curso.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Las paradas de tráfico no están disponibles en este momento.",
@@ -2531,11 +2531,6 @@ return {
         ["votre vehicule a disparu. essayez le suivant."] = "Tu coche ya no está. Prueba el siguiente.",
         ["votre voiture est en route."] = "Su coche está en camino.",
         ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Su coche no está aquí. Recoja uno en el garaje de policía, los suyos son gratis allí.",
-        ["vous : 10-4, copie."] = "Usted: 10-4, recibido.",
-        ["vous : 10-8, remise en service."] = "Usted: 10-8, de nuevo en servicio.",
-        ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Tú: Código 4, la escena es segura. No se necesitan más unidades.",
-        ["vous : demande de renforts sur ma position."] = "Tú: solicitando respaldo en mi ubicación.",
-        ["vous : le central, montrez-moi le statut ?"] = "Usted: central, ¿cuál es mi estado?",
     },
     prefixes = {
         [" "] = {
@@ -2640,6 +2635,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Garantía pendiente{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "Nos ocupamos de {1}." },
             { "^Objectif (.-)$", "Objectif ", "Objetivo {1}" },
             { "^Officer (.-)$", "Officer ", "Agente {1}" },
         },
@@ -2811,6 +2807,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} está esposado y le sigue. Suba a su coche y vaya a la comisaría o llame a un transporte ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} está esposado en el suelo. Pide una ambulancia por radio: el transporte de presos no lleva heridos." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} está esposado. Registre el coche, cachee e interrogue al sospechoso y luego deténgalo." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} no se rendirá mientras el coche siga en marcha. Embístalo hasta inmovilizarlo." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "{1} piezas que solo tiene el coche patrulla. Se quitan una a una: obsérvelo." },
@@ -2873,7 +2870,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en camino, unos {2} segundos." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, en una comisaría." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menú). Ahora {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} es levantado y esposado." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} ya tiene una multa." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} sale del auto." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Código 4, regreso." },
@@ -2903,6 +2899,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} EN CUSTODIA" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} atendido por la ambulancia" },
             { "^(.-): envoye$", ": envoye", "{1}: enviado" },
         },
         ["k"] = {

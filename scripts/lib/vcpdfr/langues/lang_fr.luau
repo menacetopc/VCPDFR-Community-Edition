@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "la main du conducteur descend sous le siège",
         ["la navette vous depose a la base."] = "La navette vous dépose à la base.",
         ["la personne attend ici."] = "La personne attend ici.",
-        ["la personne ne reprend pas connaissance."] = "La personne ne reprend pas connaissance.",
         ["la personne vous suit."] = "La personne vous suit.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "La plaque correspond. Placez-vous derrière lui et faites-le ranger.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "La presse vous attend au sol. Posez-vous et parlez.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "Des appelants signalent quelqu'un qui fouille dans les voitures garées.",
         ["les appelants signalent un homme montrant une arme de poing."] = "Des appelants signalent un homme qui exhibe une arme de poing.",
         ["les appelants signalent une voiture qui traverse une voie."] = "Des appelants signalent une voiture qui dévie de sa voie.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "Les blessés ne partent pas en transport de détenus. Appelez une ambulance.",
         ["les blindes voles sont hors d'usage."] = "Les blindés volés sont hors d'usage.",
         ["les chiffres du service en cours."] = "Les chiffres du service en cours.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Les contrôles routiers ne sont pas disponibles pour le moment.",
@@ -2520,12 +2520,6 @@ return {
         ["vole"] = "VOLÉ",
         ["voleur"] = "VOLEUR",
         ["vom feuer vf5"] = "Vom Feuer VF5",
-        ["vos menaces ne changent rien. la cible est choisie."] = "Vos menaces ne changent rien. La cible est choisie.",
-        ["vos positions, garage automobile, gares, teleportation."] = "Vos positions, garage, commissariats, téléportation.",
-        ["votre appareil arrive"] = "Votre appareil arrive",
-        ["votre grade : "] = "Votre grade : ",
-        ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Votre position n'a pas pu être lue. Réessayez.",
-        ["votre service : service, appels, secours, radio."] = "Votre service : prise de service, appels, secours, radio.",
     },
     prefixes = {
         [" "] = {
@@ -2630,6 +2624,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Mandat en cours{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "On s'occupe de {1}." },
             { "^Objectif (.-)$", "Objectif ", "Objectif {1}" },
             { "^Officer (.-)$", "Officer ", "Agent {1}" },
         },
@@ -2801,6 +2796,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} est menotté et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} est menotté au sol. Appelez une ambulance par radio : le transport de détenus ne prend pas les blessés." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} est menotté. Fouillez la voiture et le suspect, interrogez-le, puis placez-le en garde à vue." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} ne se rendra pas tant que la voiture roule. Percutez-la jusqu'à l'immobiliser." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "{1} pièces présentes uniquement sur la voiture de patrouille. Elles se retirent une par une : observez-la bien." },
@@ -2863,7 +2859,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en route, environ {2} secondes." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, dans un commissariat." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menu). Total : {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} est relevé et menotté." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} a déjà reçu une contravention." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} sort de la voiture." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1} : Code 4, je repars." },
@@ -2893,6 +2888,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} EN GARDE À VUE" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} pris en charge par l'ambulance" },
             { "^(.-): envoye$", ": envoye", "{1} : envoyé" },
         },
         ["k"] = {

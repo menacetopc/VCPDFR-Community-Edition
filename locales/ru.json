@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Здесь ничего незаконного. Продолжайте обыск.",
   "Objet illegal trouve": "Найден незаконный предмет",
   "Assault on a police officer": "Нападение на полицейского",
-  "{1} est releve et menotte.": "{1}: приводят в чувство и надевают наручники.",
-  "La personne ne reprend pas connaissance.": "Человек не приходит в себя."
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} лежит в наручниках. Вызовите скорую по рации: перевозка заключённых не берёт раненых.",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "Раненых не везут с заключёнными. Вызовите скорую.",
+  "On s'occupe de {1}.": "Мы займёмся: {1}.",
+  "{1} pris en charge par l'ambulance": "{1}: забрала скорая"
 }

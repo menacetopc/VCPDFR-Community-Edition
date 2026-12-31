@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "the driver's hand drops below the seat",
         ["la navette vous depose a la base."] = "The shuttle drops you at the base.",
         ["la personne attend ici."] = "The person is waiting here.",
-        ["la personne ne reprend pas connaissance."] = "The person does not come round.",
         ["la personne vous suit."] = "The person is following you.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "The plate matches. Get behind it and pull it over.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "The press is waiting on the ground. Land and talk.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "The callers report that someone is searching parked cars.",
         ["les appelants signalent un homme montrant une arme de poing."] = "Callers report a man displaying a handgun.",
         ["les appelants signalent une voiture qui traverse une voie."] = "Callers report a car drifting across lanes.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "The injured do not go with the prisoner transport. Call an ambulance.",
         ["les blindes voles sont hors d'usage."] = "The stolen armor is out of action.",
         ["les chiffres du service en cours."] = "Figures of the current shift.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Traffic stops are unavailable right now.",
@@ -2716,6 +2716,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Outstanding warrant{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "We take care of {1}." },
             { "^Objectif (.-)$", "Objectif ", "Target {1}" },
             { "^Officer (.-)$", "Officer ", "Officer {1}" },
         },
@@ -2887,6 +2888,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} is cuffed and follows you. Get in your car, then drive to the station or request a transport ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} is handcuffed on the ground. Call an ambulance by radio: the prisoner transport does not take the injured." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} is cuffed. Search the car, frisk and question the suspect, then take them into custody." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} will not give up while the car runs. Ram it until it is damaged." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "{1} parts only the patrol car has. They come off one by one now: watch the patrol car." },
@@ -2949,7 +2951,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} on the way, about {2} seconds." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, in a police station." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menu). Now {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} is brought round and handcuffed." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} already has a citation." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} steps out of the car." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Code 4, heading back." },
@@ -2979,6 +2980,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} IN CUSTODY" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} taken by the ambulance" },
             { "^(.-): envoye$", ": envoye", "{1}: sent" },
         },
         ["k"] = {

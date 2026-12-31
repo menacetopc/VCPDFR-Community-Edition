@@ -1273,7 +1273,7 @@ local function free_prisoner(p: Prisoner)
 end
 
 C.BOOKED_XP = 200 -- you drove them in yourself (the transport van: 40)
-local function book_prisoner(p: Prisoner, by_transport: boolean, keep: boolean?)
+local function book_prisoner(p: any, by_transport: boolean, keep: boolean?, by_ambulance: boolean?)
     remove_blip(p.blip)
     if valid(p.ped) then
         call("ENTITY::FREEZE_ENTITY_POSITION", "h,b->", p.ped, false)
@@ -1285,7 +1285,9 @@ local function book_prisoner(p: Prisoner, by_transport: boolean, keep: boolean?)
     end
     arrests += 1
     V.store.set("arrests", arrests)
-    if by_transport then
+    if by_ambulance then
+        add_xp(40, p.name .. " pris en charge par l'ambulance")
+    elseif by_transport then
         add_xp(40, p.name .. " recupere par le transport des prisonniers")
     else
         add_xp(C.BOOKED_XP, p.name .. " enregistre au commissariat")
@@ -1322,7 +1324,8 @@ function V.cuff(s: Stop)
     hint("ARRESTATION", s.record.name .. " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", 7)
 end
 
-local function finish_with_arrest(s: Stop)
+-- the rating of an arrest; returns the case for the court (nil: there was no reason)
+local function judge_arrest(s: any): any
     local r = s.record
     local case = nil
     if arrest_justified(r) then
@@ -1335,7 +1338,12 @@ local function finish_with_arrest(s: Stop)
         add_xp(-50, "arrestation injustifiee, " .. r.name .. " n'avait rien fait pour le justifier")
         V.note("arrest", false)
     end
-    take_into_custody(s.driver, r.name, case)
+    return case
+end
+
+local function finish_with_arrest(s: Stop)
+    local r = s.record
+    take_into_custody(s.driver, r.name, judge_arrest(s))
     if not s.foot then
         V.last_arrest_car = s.vehicle -- a tow truck can still be called for it
     end
@@ -2989,6 +2997,10 @@ local function call_transport()
             return
         end
     end
+    if #V.secured > 0 then
+        hint("DISPATCH", "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.", 5)
+        return
+    end
     hint("DISPATCH", "Vous n'avez aucun prisonnier en attente de transport.", 4)
 end
 
@@ -3115,9 +3127,12 @@ require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint 
         return V.partner ~= nil and V.partner.ped == h
     end })
 
--- Arresting somebody who is down after a fight: lib/vcpdfr/controles/downed.luau
-require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, dist_between = dist_between,
-    vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, stop = function() return stop end, custody = finish_with_arrest })
+-- Handcuffing somebody who is down after a fight, dead or knocked out; an ambulance takes them: lib/vcpdfr/controles/downed.luau
+require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, dist_between = dist_between,
+    vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, stop = function() return stop end, judge = judge_arrest,
+    mark = function(ped: string) return follow_blip(ped, C.COLOR_YELLOW, "prisoner") end, unmark = remove_blip,
+    no_longer_needed = function(ped: string) call("ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED", "buf->", handle_buf(ped)) end,
+    book = function(e: any) book_prisoner(e, true, true, true) end })
 
 -- Armed drivers who get out after the stop (fists or a run on foot): lib/vcpdfr/suspects/armed.luau
 require("vcpdfr/suspects/armed")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, is_dead = is_dead,
@@ -4344,6 +4359,7 @@ local function cleanup(reason: string?)
         call("PLAYER::SET_MAX_WANTED_LEVEL", "i32->", saved_max_wanted)
     end
     if me ~= nil and not on_duty then V.leave_station_protection(me) end
+    V.leave_downed(me)
     on_duty = false
 end
 

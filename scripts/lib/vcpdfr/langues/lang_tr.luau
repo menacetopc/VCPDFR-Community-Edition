@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "sürücünün eli koltuğun altına iniyor",
         ["la navette vous depose a la base."] = "Servis seni üsse bırakıyor.",
         ["la personne attend ici."] = "Kişi burada bekliyor.",
-        ["la personne ne reprend pas connaissance."] = "Kişi kendine gelmiyor.",
         ["la personne vous suit."] = "Kişi seni takip ediyor.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Plaka eşleşiyor. Arkasına geç ve kenara çek.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Basın yerde bekliyor. İnin ve konuşun.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "İhbarcılar birinin park hâlindeki araçları karıştırdığını bildiriyor.",
         ["les appelants signalent un homme montrant une arme de poing."] = "İhbarcılar tabanca gösteren bir adamı bildiriyor.",
         ["les appelants signalent une voiture qui traverse une voie."] = "İhbarcılar şeritler arasında savrulan bir aracı bildiriyor.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "Yaralılar mahkum nakliyle gitmez. Ambulans çağırın.",
         ["les blindes voles sont hors d'usage."] = "Çalıntı zırhlılar devre dışı.",
         ["les chiffres du service en cours."] = "Mevcut vardiyanın rakamları.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Trafik çevirmeleri şu an kullanılamıyor.",
@@ -2609,9 +2609,6 @@ return {
         ["yes, it's mine."] = "Evet, benim.",
         ["yes. the registration is in the glove box."] = "Evet. Ruhsat torpido gözünde.",
         ["you took too long. call reassigned to another unit."] = "Çok uzun sürdü. Çağrı başka birime verildi.",
-        ["your partner"] = "ortağın",
-        ["zone neutralisee. toutes les cibles sont detruites."] = "Bölge etkisiz hâle getirildi. Tüm hedefler yok edildi.",
-        ["简体中文"] = "简体中文",
     },
     prefixes = {
         [" "] = {
@@ -2716,6 +2713,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Hakkında arama kararı{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "{1} ile biz ilgileniyoruz." },
             { "^Objectif (.-)$", "Objectif ", "Hedef {1}" },
             { "^Officer (.-)$", "Officer ", "Memur {1}" },
         },
@@ -2887,6 +2885,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} kelepçeli ve seni takip ediyor. Aracına bin, sonra karakola git veya nakil iste ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} yerde kelepçeli. Telsizle ambulans çağırın: mahkum nakli yaralı almaz." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} kelepçeli. Aracı ara, şüphelinin üstünü ara ve sorgula, sonra gözaltına al." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} araç çalıştıkça teslim olmaz. Hasar görene kadar çarp." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "Yalnızca devriye aracında olan parça sayısı: {1}. Şimdi tek tek sökülüyor: devriye aracını izle." },
@@ -2949,7 +2948,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} yolda, yaklaşık {2} saniye." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, bir polis karakolunda." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menü). Şimdi {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} ayağa kaldırılıp kelepçeleniyor." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} zaten ceza aldı." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} araçtan iniyor." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Kod 4, geri dönüyoruz." },
@@ -2979,6 +2977,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} GÖZALTINDA" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} ambulansla götürüldü" },
             { "^(.-): envoye$", ": envoye", "{1}: gönderildi" },
         },
         ["k"] = {

@@ -194,7 +194,8 @@
     "scripts/lib/vcpdfr/langues/lang_ru_2.luau",
     "scripts/lib/vcpdfr/langues/lang_uk.luau",
     "scripts/lib/vcpdfr/langues/lang_uk_2.luau",
-    "scripts/lib/vcpdfr/langues/lang_tr.luau"
+    "scripts/lib/vcpdfr/langues/lang_tr.luau",
+    "scripts/lib/vcpdfr/langues/lang_tr_2.luau"
   ],
   "requires_libs": [
     "game_ui",

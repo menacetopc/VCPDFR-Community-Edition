@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "驾驶员的手落到座椅下方",
         ["la navette vous depose a la base."] = "班车将您送到基地。",
         ["la personne attend ici."] = "此人在原地等候。",
-        ["la personne ne reprend pas connaissance."] = "此人没有恢复意识。",
         ["la personne vous suit."] = "此人正在跟随你。",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "车牌一致。请跟在后面并让其靠边停车。",
         ["la presse vous attend au sol. posez-vous et parlez."] = "媒体在地面等着。降落后再说。",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "报警人称有人正在翻找停放的汽车。",
         ["les appelants signalent un homme montrant une arme de poing."] = "报警人称一名男子亮出手枪。",
         ["les appelants signalent une voiture qui traverse une voie."] = "报警人称一辆汽车驶出车道。",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "伤员不能乘坐押送车。请呼叫救护车。",
         ["les blindes voles sont hors d'usage."] = "被盗装甲车已报废。",
         ["les chiffres du service en cours."] = "当前执勤的数据。",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "目前无法使用交通站点。",
@@ -2716,6 +2716,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "未偿还认股权证{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "我们来照顾 {1}。" },
             { "^Objectif (.-)$", "Objectif ", "目标 {1}" },
             { "^Officer (.-)$", "Officer ", "警员{1}" },
         },
@@ -2887,6 +2888,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1}已被戴上手铐并跟着你。上车后前往警察局,或呼叫押送车({2})。" },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} 已被铐在地上。请用无线电呼叫救护车：押送车不接收伤员。" },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1}已被戴上手铐。搜查汽车、搜身并询问嫌疑人,然后将其拘留。" },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "只要车还能开,{1}就不会投降。撞击它直到损坏。" },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "{1} 个只有巡逻车才有的部件。现在会一一取下:注意巡逻车。" },
@@ -2949,7 +2951,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1}正在路上,大约{2}秒。" },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1},在警察局内。" },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP(菜单)。现在 {3} XP,{4}。" },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} 正在被戴上手铐。" },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} 已经被开过罚单。" },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1}下车。" },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}:代码4,正在返回。" },
@@ -2979,6 +2980,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} 被拘留" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} 已由救护车接走" },
             { "^(.-): envoye$", ": envoye", "{1}：已发送" },
         },
         ["k"] = {

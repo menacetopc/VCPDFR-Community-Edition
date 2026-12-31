@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "这里没有非法物品。继续搜查。",
   "Objet illegal trouve": "发现非法物品",
   "Assault on a police officer": "袭击警察",
-  "{1} est releve et menotte.": "{1} 正在被戴上手铐。",
-  "La personne ne reprend pas connaissance.": "此人没有恢复意识。"
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} 已被铐在地上。请用无线电呼叫救护车：押送车不接收伤员。",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "伤员不能乘坐押送车。请呼叫救护车。",
+  "On s'occupe de {1}.": "我们来照顾 {1}。",
+  "{1} pris en charge par l'ambulance": "{1} 已由救护车接走"
 }

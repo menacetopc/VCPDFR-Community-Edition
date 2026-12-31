@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Bu bölümde yasa dışı bir şey yok. Aramaya devam edin.",
   "Objet illegal trouve": "Yasa dışı nesne bulundu",
   "Assault on a police officer": "Polis memuruna saldırı",
-  "{1} est releve et menotte.": "{1} ayağa kaldırılıp kelepçeleniyor.",
-  "La personne ne reprend pas connaissance.": "Kişi kendine gelmiyor."
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} yerde kelepçeli. Telsizle ambulans çağırın: mahkum nakli yaralı almaz.",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "Yaralılar mahkum nakliyle gitmez. Ambulans çağırın.",
+  "On s'occupe de {1}.": "{1} ile biz ilgileniyoruz.",
+  "{1} pris en charge par l'ambulance": "{1} ambulansla götürüldü"
 }

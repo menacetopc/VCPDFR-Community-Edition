@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-78 modules, 482 shared functions.
+78 modules, 484 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -358,16 +358,18 @@ VCPDFR: pointing a gun at a person, and shouting commands (user wish 2026-12-11,
 
 ## `controles/downed.luau`
 
-VCPDFR: arresting somebody who is down after a fight. First Y searches (controles/search.luau), then Y arrests: the person is brought round, gets handcuffs with the usual arrest (controles/command.luau) and is a prisoner like any other: follows, gets into the car, is booked at the station. Dead or only knocked out makes no difference here. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+VCPDFR: securing somebody who is down after a fight, dead or knocked out, as the police does for its own safety. First Y searches (controles/search.luau), then Y handcuffs: the officer kneels down and cuffs the hands behind the back, the person stays on the ground and does not get up. Only an ambulance takes them away (missions/scene.luau), never the prisoner transport. The game only plays a clip on somebody who is alive for it. So the dead are made alive for the game in the very tick the clip starts, and held still in its last pose afterwards: nobody stands up, nobody moves. Clip, layout and timing (prone_arrest_v2) as measured by github.com/ItsMK1/florinida-fr (GPL-3.0). Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
 | Function | What it does |
 | --- | --- |
 | `ped_down(ped: string): boolean` | dead, or lying there knocked out |
 | `watch_attackers(me: string, around: { string })` | around = the people near the officer, a few times a second |
-| `attacked_us(ped: string): boolean` |  |
-| `may_arrest_down(): boolean` | nobody else's business now: one stop at a time |
-| `arrest_down(me: string, ped: string, r: any): boolean` |  |
-| `update_raising(me: string, dt: number)` | every tick on duty |
+| `secure_down(me: string, ped: string, r: any): boolean` | --------------------------------------------------------------------- Handcuffing --------------------------------------------------------------------- |
+| `is_secured(ped: string): boolean` |  |
+| `next_patient(me: string): any` | the one an ambulance called here comes for |
+| `patient_taken(e: any)` | the ambulance has them |
+| `update_downed(me: string, dt: number)` | every tick on duty |
+| `leave_downed(me: string?)` | off duty, or the script unloads |
 
 ## `controles/interactions.luau`
 
@@ -391,7 +393,7 @@ VCPDFR: the objects a search can find. Every id has a picture, scripts/vcpdfr/it
 
 ## `controles/search.luau`
 
-VCPDFR: what a search looks like, and the search of bodies. Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal. How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car. New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting. Pressed again, it arrests the person (controles/downed.luau). Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+VCPDFR: what a search looks like, and the search of bodies. Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal. How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car. New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting. Pressed again, the person is handcuffed on the ground (controles/downed.luau). Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
 | Function | What it does |
 | --- | --- |

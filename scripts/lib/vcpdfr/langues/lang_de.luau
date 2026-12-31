@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "die Hand des Fahrers sinkt unter den Sitz",
         ["la navette vous depose a la base."] = "Das Shuttle setzt dich am Stützpunkt ab.",
         ["la personne attend ici."] = "Die Person wartet hier.",
-        ["la personne ne reprend pas connaissance."] = "Die Person kommt nicht zu sich.",
         ["la personne vous suit."] = "Die Person folgt dir.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Das Kennzeichen passt. Setz dich dahinter und halte das Auto an.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Unten wartet die Presse. Landen Sie und reden Sie.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "Anrufer melden, dass jemand parkende Autos durchsucht.",
         ["les appelants signalent un homme montrant une arme de poing."] = "Anrufer melden einen Mann, der eine Pistole zeigt.",
         ["les appelants signalent une voiture qui traverse une voie."] = "Anrufer melden ein Auto, das über die Spuren schlingert.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "Verletzte fahren nicht mit dem Gefangenentransport. Ruf einen Krankenwagen.",
         ["les blindes voles sont hors d'usage."] = "Die gestohlenen Panzer sind außer Gefecht.",
         ["les chiffres du service en cours."] = "Die Zahlen der laufenden Schicht.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Verkehrskontrollen sind gerade nicht verfügbar.",
@@ -2526,10 +2526,6 @@ return {
         ["votre grade : "] = "Dein Rang: ",
         ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Deine Position konnte nicht gelesen werden. Versuch es erneut.",
         ["votre service : service, appels, secours, radio."] = "Deine Schicht: Dienst, Einsätze, Rettung, Funk.",
-        ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Deine saubere Arbeit fällt auf. Die Zentrale vertraut dir jetzt ernste Einsätze an.",
-        ["votre vehicule"] = "DEIN FAHRZEUG",
-        ["votre vehicule a disparu. essayez le suivant."] = "Dein Fahrzeug ist weg. Versuch das nächste.",
-        ["votre voiture est en route."] = "Dein Auto ist unterwegs.",
     },
     prefixes = {
         [" "] = {
@@ -2634,6 +2630,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Offener Haftbefehl{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "Wir kümmern uns um {1}." },
             { "^Objectif (.-)$", "Objectif ", "Ziel {1}" },
             { "^Officer (.-)$", "Officer ", "Officer {1}" },
         },
@@ -2805,6 +2802,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} trägt Handschellen und folgt dir. Steig ins Auto und fahr zur Wache oder ruf den Transport ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} liegt gefesselt am Boden. Ruf über Funk einen Krankenwagen: Der Gefangenentransport nimmt keine Verletzten mit." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} trägt Handschellen. Durchsuche Auto und Person, stell Fragen und nimm sie dann in Gewahrsam." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} gibt nicht auf, solange das Auto fährt. Ramm es, bis es liegen bleibt." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "{1} Teile hat nur der Streifenwagen. Sie gehen jetzt einzeln ab: Beobachte den Streifenwagen." },
@@ -2867,7 +2865,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} ist unterwegs, etwa {2} Sekunden." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, auf einer Wache." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (Menü). Jetzt {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} wird aufgerichtet und bekommt Handschellen." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} hat bereits einen Strafzettel." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} steigt aus dem Auto." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Code 4, wir fahren zurück." },
@@ -2897,6 +2894,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} IN GEWAHRSAM" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1} vom Krankenwagen übernommen" },
             { "^(.-): envoye$", ": envoye", "{1}: gesendet" },
         },
         ["k"] = {

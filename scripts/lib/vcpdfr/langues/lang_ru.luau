@@ -1241,7 +1241,6 @@ return {
         ["la main du conducteur tombe sous le siege"] = "рука водителя опускается под сиденье",
         ["la navette vous depose a la base."] = "Шаттл доставил вас на базу.",
         ["la personne attend ici."] = "Человек ждёт здесь.",
-        ["la personne ne reprend pas connaissance."] = "Человек не приходит в себя.",
         ["la personne vous suit."] = "Человек идёт за вами.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Номер совпадает. Пристройтесь сзади и остановите машину.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Пресса ждёт на земле. Садитесь и говорите.",
@@ -1382,6 +1381,7 @@ return {
         ["les appelants signalent que quelqu'un fouille dans les voitures garees."] = "Звонящие сообщают: кто-то обшаривает припаркованные машины.",
         ["les appelants signalent un homme montrant une arme de poing."] = "Звонящие сообщают о мужчине с пистолетом.",
         ["les appelants signalent une voiture qui traverse une voie."] = "Звонящие сообщают о машине, виляющей по полосам.",
+        ["les blesses ne partent pas en transport de detenus. appelez une ambulance."] = "Раненых не везут с заключёнными. Вызовите скорую.",
         ["les blindes voles sont hors d'usage."] = "Угнанная бронетехника выведена из строя.",
         ["les chiffres du service en cours."] = "Показатели текущей смены.",
         ["les controles routiers ne sont pas disponibles pour le moment."] = "Остановка машин сейчас недоступна.",
@@ -2009,12 +2009,6 @@ return {
         ["reputation"] = "Репутация",
         ["reserve au swat"] = "Только для SWAT",
         ["reset duty pay to $0"] = "Сбросить жалованье до $0",
-        ["reset xp to 0"] = "Сбросить XP до 0",
-        ["resister a un officier"] = "Сопротивление полиции",
-        ["respirez. dites-moi ce qui s'est passe."] = "Дышите. Расскажите, что случилось.",
-        ["restaure votre sante sur place."] = "Сразу восстанавливает здоровье.",
-        ["restaurer les raccourcis par defaut."] = "Вернуть стандартные клавиши.",
-        ["restes de fast-food"] = "Остатки фастфуда",
     },
     prefixes = {
         [" "] = {
@@ -2119,6 +2113,7 @@ return {
         },
         ["O"] = {
             { "^Outstanding warrant(.-)$", "Outstanding warrant", "Действующий ордер{1}" },
+            { "^On s'occupe de (.-)%.$", "On s'occupe de ", "Мы займёмся: {1}." },
             { "^Objectif (.-)$", "Objectif ", "Цель {1}" },
             { "^Officer (.-)$", "Officer ", "Офицер {1}" },
         },
@@ -2290,6 +2285,7 @@ return {
         },
         ["."] = {
             { "^(.-) est menotte et vous suit%. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport %((.-)%)%.$", " est menotte et vous suit. Montez dans votre voiture, puis rejoignez le commissariat ou demandez un transport (", "{1} в наручниках и идёт за вами. Сядьте в машину и езжайте в участок или вызовите транспорт ({2})." },
+            { "^(.-) est menotte au sol%. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses%.$", " est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.", "{1} лежит в наручниках. Вызовите скорую по рации: перевозка заключённых не берёт раненых." },
             { "^(.-) est menotte%. Fouillez la voiture, fouillez%-les et interrogez%-les, puis placez%-les en garde a vue%.$", " est menotte. Fouillez la voiture, fouillez-les et interrogez-les, puis placez-les en garde a vue.", "{1} в наручниках. Обыщите машину и подозреваемого, задайте вопросы, потом возьмите под стражу." },
             { "^(.-) n'abandonnera pas pendant que la voiture roule%. Enfoncez%-le jusqu'a ce qu'il soit endommage%.$", " n'abandonnera pas pendant que la voiture roule. Enfoncez-le jusqu'a ce qu'il soit endommage.", "{1} не сдастся, пока машина едет. Тараньте её, пока не повредите." },
             { "^(.-) parts only the patrol car has%. They come off one by one now: watch the patrol car%.$", " parts only the patrol car has. They come off one by one now: watch the patrol car.", "Деталей, которые есть только у патрульной машины: {1}. Сейчас они снимаются по одной: смотрите на неё." },
@@ -2352,7 +2348,6 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} в пути, около {2} секунд." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, в полицейском участке." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (меню). Теперь {3} XP, {4}." },
-            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1}: приводят в чувство и надевают наручники." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1}: штраф уже выписан." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} выходит из машины." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: код 4, возвращаемся." },
@@ -2382,6 +2377,7 @@ return {
             { "^(.-) IN CUSTODY$", " IN CUSTODY", "{1} ПОД СТРАЖЕЙ" },
         },
         ["e"] = {
+            { "^(.-) pris en charge par l'ambulance$", " pris en charge par l'ambulance", "{1}: забрала скорая" },
             { "^(.-): envoye$", ": envoye", "{1}: отправлено" },
         },
         ["k"] = {

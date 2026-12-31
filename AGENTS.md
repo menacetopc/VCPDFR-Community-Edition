@@ -7,7 +7,7 @@ For everybody, human or AI, who continues this project. Read `docs/ARCHITECTURE.
 - **Do not change VISE.** It is the ground we build on. Everything from Leonida Dispatch may be rebuilt.
 - **Commits** run under `menacetopc` with the anonymous GitHub address. The message is a short changelog. An AI is named as co-author. No links to chat sessions, no other data of the AI.
 - **English** on GitHub. The comments in the code are partly French, from the original.
-- **Searching** works as in Leonida Dispatch, from the radio. Only its look is new: objects as pictures, green legal, red illegal. Y searches bodies, pressed again it arrests them, and nothing else.
+- **Searching** works as in Leonida Dispatch, from the radio. Only its look is new: objects as pictures, green legal, red illegal. Y searches bodies, pressed again it handcuffs them, and nothing else. Dead stays dead and nobody gets up; only an ambulance takes them.
 - **Releases** only when the owner says so. A tag `v1.2.3` publishes at once.
 - **Say honestly** what has not been tested in the game.
 - **Credits** to Fritix, Zockernext and the others stay (GPL-3.0). Pictures are listed in `CREDITS.md`.
@@ -28,7 +28,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 | --- | --- |
 | a call | `scripts/lib/vcpdfr/missions/calls.luau` |
 | arrests, orders with the weapon | `scripts/lib/vcpdfr/controles/command.luau` |
-| arrest of somebody on the ground | `scripts/lib/vcpdfr/controles/downed.luau` |
+| handcuffs for somebody on the ground | `scripts/lib/vcpdfr/controles/downed.luau` |
 | searching, the objects and their pictures | `scripts/lib/vcpdfr/controles/search.luau`, `items.luau`, `tools/build-items.py` |
 | weapons, items, uniforms | `scripts/lib/vcpdfr/technique/native.luau`, `plugins-source/vcpdfr_gear` |
 | the radio | `scripts/lib/vcpdfr/radio/` |

@@ -1,5 +1,11 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["retirer le trace du gps."] = "Прибрати маршрут із GPS.",
+        ["retirer les herses et les equipements du barrage."] = "Прибрати шипи та огородження заслону.",
+        ["retirer les menottes"] = "Зняти кайданки",
+        ["retirez les menottes et faites sortir la personne d'abord."] = "Спершу зніміть кайданки й висадіть людину.",
+        ["retour"] = "Назад",
+        ["retromination"] = "ПОНИЖЕННЯ",
         ["retrouver un vehicule recherche"] = "Знайти авто в розшуку",
         ["retrouver un vehicule vole qui circule dans le secteur."] = "Знайти викрадене авто, що їздить у районі.",
         ["revenir"] = "Повернутися",

@@ -25,6 +25,7 @@ return function(M: any)
     C.SCENE_EMS_DELAY_S = 20
     C.SCENE_TOW_WORK_S = 7
     C.SCENE_EMS_WORK_S = 15
+    C.EMS_CARE_S = 7 -- the medic beside somebody on the ground
     C.SCENE_FINE = 350
     C.VAN_DELAY_S = 2
     C.VAN_MIN_M, C.VAN_WANT_M, C.VAN_MAX_M = 80, 110, 180 -- the transport starts this far away and drives up
@@ -105,6 +106,7 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
         end_unit(u, true)
         u.car, u.ped = nil, nil
         u.phase = "failed"
+        if sc.patient ~= nil then sc.patient.coming, sc.patient.loading = nil, nil end -- can be asked for again
         if sc.units[u.role] == u then
             sc.units[u.role] = nil -- the menu offers it again
         end
@@ -415,6 +417,57 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
                     end
                     sc.picked_up()
                     log("transport: prisoner taken, car leaving")
+                    end_unit(u, false, if valid(p) then p else nil)
+                    u.phase = "done"
+                    u.car, u.ped = nil, nil
+                end
+            end
+            return
+        end
+        -- the medic walks to the person on the ground, looks after them, and both leave in the ambulance
+        if u.phase == "work" and u.role == "ems" and sc.patient ~= nil then
+            local e = sc.patient
+            local p = e.ped
+            if u.step == nil and not valid(p) then
+                fail_unit(sc, u, "no patient")
+                return
+            end
+            u.task_t += dt
+            if u.step == nil then
+                call("PED::_WARP_PED_OUT_OF_VEHICLE", "h->", u.ped)
+                u.step, u.t, u.task_t = "go", 0, 99
+            elseif u.step == "go" then
+                if u.task_t >= 3 then
+                    u.task_t = 0
+                    call("TASK::TASK_GO_TO_ENTITY", "h,h,i32,f32,f32->", u.ped, p, 20000, 0.9, 2.0)
+                end
+                if not valid(p) or dist_between(u.ped, p) < 1.8 or u.t > C.VAN_BOARD_S then
+                    u.step, u.t = "care", 0
+                    V.ai("search", "TASK::TASK_START_SCENARIO_IN_PLACE_HASH", "h,u32,i32,b,u32,f32,b->", u.ped, C.SEARCH_SCENARIO,
+                        math.floor(C.EMS_CARE_S * 1000), true, 0, 0.0, false)
+                    hint("PARAMEDICAUX", "On s'occupe de " .. e.name .. ".", 5)
+                end
+            elseif u.step == "care" then
+                if u.t >= C.EMS_CARE_S then
+                    u.step, u.t, e.loading = "load", 0, true
+                    call("TASK::CLEAR_PED_TASKS", "h,b->", u.ped, true)
+                    if valid(p) then
+                        call("TASK::CLEAR_PED_TASKS_IMMEDIATELY", "h,b,b->", p, false, false)
+                        call("PED::SET_PED_INTO_VEHICLE", "h,h,i32->", p, u.car, C.VAN_SEAT) -- the back of an ambulance is closed
+                    end
+                    call("TASK::TASK_ENTER_VEHICLE", "h,h,i32,i32,f32,i32->", u.ped, u.car, 20000, -1, 2.0, 1)
+                end
+            elseif u.step == "load" then
+                if not u.taken and u.t >= 0.5 then
+                    u.taken = true
+                    if valid(p) and vehicle_of(p) ~= u.car then V.delete_entity(p) end -- the dead cannot be seated
+                    V.patient_taken(e)
+                end
+                if u.taken and (vehicle_of(u.ped) == u.car or u.t >= C.VAN_BOARD_S) then
+                    if vehicle_of(u.ped) ~= u.car then
+                        call("PED::SET_PED_INTO_VEHICLE", "h,h,i32->", u.ped, u.car, -1)
+                    end
+                    log("scene: ems unit: patient taken, leaving")
                     end_unit(u, false, if valid(p) then p else nil)
                     u.phase = "done"
                     u.car, u.ped = nil, nil
@@ -825,13 +878,18 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
                 return
             end
         end
+        local patient = if role == "ems" and V.next_patient ~= nil then V.next_patient(me) else nil
+        if patient ~= nil then
+            patient.coming = true
+            x, y, z = pos(patient.ped)
+        end
         local src = if target ~= nil then target else (vehicle_of(me) or me)
         local ok, fx, fy = call("ENTITY::GET_ENTITY_FORWARD_VECTOR", "h->v3", src)
         if not ok or type(fx) ~= "number" or type(fy) ~= "number" then
             fx, fy = 0, 1
         end
         local sv: any = {
-            service = true, t = 0, units = {}, towed = false, ems_done = false,
+            service = true, t = 0, units = {}, towed = false, ems_done = false, patient = patient,
             x = x :: number, y = y :: number, z = z :: number, fx = fx :: number, fy = fy :: number,
             heading = math.atan2(-(fx :: number), fy :: number),
             actors = if target ~= nil then { { car = target } } else {},
@@ -896,6 +954,9 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
                     end_unit(u, gone)
                 end
             end
+        end
+        for _, sv in V.services do
+            if sv.patient ~= nil then sv.patient.coming, sv.patient.loading = nil, nil end
         end
         V.services = {}
     end

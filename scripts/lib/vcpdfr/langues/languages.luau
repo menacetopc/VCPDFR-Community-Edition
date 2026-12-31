@@ -12,5 +12,5 @@ return {
     { id = "zh-CN", name = "简体中文", load = function() return require("vcpdfr/langues/lang_zh_cn") end },
     { id = "ru", name = "Русский", load = function() return join(require("vcpdfr/langues/lang_ru"), require("vcpdfr/langues/lang_ru_2")) end },
     { id = "uk", name = "Українська", load = function() return join(require("vcpdfr/langues/lang_uk"), require("vcpdfr/langues/lang_uk_2")) end },
-    { id = "tr", name = "Türkçe", load = function() return require("vcpdfr/langues/lang_tr") end },
+    { id = "tr", name = "Türkçe", load = function() return join(require("vcpdfr/langues/lang_tr"), require("vcpdfr/langues/lang_tr_2")) end },
 }

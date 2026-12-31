@@ -56,13 +56,18 @@ Four times a second the script looks for a body in reach; Y searches it. Living 
 
 The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing. Beside the open radio there may be no room left for them in one frame; the text message is shown then.
 
-## Arrest after a fight
+## Handcuffing somebody who is down
 
-`controles/downed.luau`. "Down" is dead or knocked out: `IS_PED_DEAD_OR_DYING`, `IS_PED_INCAPACITATED`, `IS_PED_FATALLY_INJURED`, or `WAS_PED_KNOCKED_OUT` while limp. After the search the next Y arrests:
+`controles/downed.luau`. "Down" is dead or knocked out: `IS_PED_DEAD_OR_DYING`, `IS_PED_INCAPACITATED`, `IS_PED_FATALLY_INJURED`, or `WAS_PED_KNOCKED_OUT` while limp. As the police does for its own safety, everybody is handcuffed. Nobody gets up.
 
 1. A shootout lets go of the person (`V.release_actor`), or it would delete them at its end. The weapons are taken.
-2. The person is brought round: `RESURRECT_PED` for the dead, `_REMOVE_KNOCKED_OUT_STATE` for the others, then `REVIVE_INJURED_PED`, 60 % health and cleared tasks. Four tries.
-3. On their feet for 0.6 seconds, they are arrested like at the end of a stop on foot: handcuffs, prisoner, transport, booking.
+2. The game plays clips on the living only. So the dead are alive for the game from the tick on in which the clip `prone_arrest_v2` takes over, flat on the ground from its first pose. The body stays where it lies and keeps the direction of its head, the officer is placed beside it.
+3. The hands are behind the back after 3 seconds, the officer is free after 6.3. After 9 the last pose is held for good: start phase 0.79 and speed 0 in the parameters of `PLAY_ENTITY_SCRIPTED_ANIM`. It is checked every second.
+4. If the game refuses any of this, the body stays as it fell and counts as handcuffed all the same.
+
+Clip, layout, timing and the held pose come from the measurements of Florinida FR.
+
+The person is in `V.secured`, not among the prisoners, so the prisoner transport cannot take them. An ambulance called within 60 m comes for them (`missions/scene.luau`): the medic walks there, looks after them and takes them along, which books the arrest. Whoever leaves them behind loses reputation.
 
 Whoever was seen fighting the officer gets `attacked` in the record, which justifies the arrest and is charged as assault. An arrest without a reason costs experience, as always.
 

@@ -2952,6 +2952,8 @@
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Nothing illegal in this part. Keep searching.",
   "Objet illegal trouve": "Illegal item found",
   "Assault on a police officer": "Assault on a police officer",
-  "{1} est releve et menotte.": "{1} is brought round and handcuffed.",
-  "La personne ne reprend pas connaissance.": "The person does not come round."
+  "{1} est menotte au sol. Appelez une ambulance par radio : le transport de detenus ne prend pas les blesses.": "{1} is handcuffed on the ground. Call an ambulance by radio: the prisoner transport does not take the injured.",
+  "Les blesses ne partent pas en transport de detenus. Appelez une ambulance.": "The injured do not go with the prisoner transport. Call an ambulance.",
+  "On s'occupe de {1}.": "We take care of {1}.",
+  "{1} pris en charge par l'ambulance": "{1} taken by the ambulance"
 }

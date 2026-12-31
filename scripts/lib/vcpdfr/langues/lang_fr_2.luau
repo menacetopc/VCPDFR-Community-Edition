@@ -1,5 +1,11 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vos menaces ne changent rien. la cible est choisie."] = "Vos menaces ne changent rien. La cible est choisie.",
+        ["vos positions, garage automobile, gares, teleportation."] = "Vos positions, garage, commissariats, téléportation.",
+        ["votre appareil arrive"] = "Votre appareil arrive",
+        ["votre grade : "] = "Votre grade : ",
+        ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Votre position n'a pas pu être lue. Réessayez.",
+        ["votre service : service, appels, secours, radio."] = "Votre service : prise de service, appels, secours, radio.",
         ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Votre sérieux a été remarqué. Le central vous confie désormais des appels importants.",
         ["votre vehicule"] = "VOTRE VÉHICULE",
         ["votre vehicule a disparu. essayez le suivant."] = "Votre véhicule a disparu. Essayez le suivant.",
