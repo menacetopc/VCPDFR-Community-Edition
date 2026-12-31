@@ -491,9 +491,14 @@ C.BUILTIN_STATIONS = {
     { builtin = "capri_pd", kind = "police", x = -7016.44, y = 198.65, z = 9.41 },
     { builtin = "port_gellhorn_pd", kind = "police", x = -6223.21, y = 3121.08, z = 6.24 },
     { builtin = "ambrosia_pd", kind = "police", x = -2829.43, y = 4280.30, z = 23.83 },
-    { builtin = "leonard_county_so", kind = "sheriff", x = 144.16, y = 4118.10, z = 4.77 },
+    -- Walked to by MK for Florinida FR (2026-12-25). What used to be called Leonard County here is the city police.
+    { builtin = "leonard_county_so", kind = "sheriff", x = -30.57, y = 4251.50, z = 4.39 },
+    { builtin = "waning_sands_pd", name = "Waning Sands Police Department", kind = "police", x = 144.16, y = 4118.10, z = 4.77 },
+    { builtin = "belville_pd", name = "Belville Police Department", kind = "police", x = -1484.23, y = 2856.09, z = 10.99 },
+    { builtin = "kelly_county_so", name = "Kelly County Sheriff's Office", kind = "sheriff", x = -4969.58, y = 1742.82, z = 26.93 },
     { builtin = "leonida_highway_patrol", kind = "police", x = -2528.60, y = 7932.30, z = 25.18 },
 }
+-- `name` without `label`: the mod says the name, the map shows the usual one of a police station.
 -- `label`: the game text that carries the station's name on the map. Three ship names are borrowed; they used to be the
 -- Ambrosia, Capri and Vice Beach impounds, which now name their own station.
 
@@ -877,7 +882,7 @@ end
 
 -- the impound that names a station, or nil when none is close enough
 local function station_impound(s: Station): any
-    if s.label ~= nil then return { label = s.label, full = s.name } end
+    if s.label ~= nil or s.name ~= nil then return { label = s.label, full = s.name } end
     local best, best_d = nil, C.IMPOUND_MATCH_M
     for _, imp in C.IMPOUNDS do
         local dx, dy = s.x - imp.x, s.y - imp.y
@@ -919,7 +924,7 @@ local function set_station_labels()
     local used: { [number]: boolean } = {}
     for _, s in stations do
         local imp = station_impound(s)
-        if imp ~= nil and not used[imp.label] then
+        if imp ~= nil and imp.label ~= nil and not used[imp.label] then
             used[imp.label] = true
             local words = station_name(s)
             local ok, shown = pcall(vise.native.call, "VISE::_SET_TEXT_LABEL", "u32,buf->b", imp.label, text_buffer(words))
@@ -966,7 +971,7 @@ local function update_station_blips(dt: number)
                 return nil
             end
             local imp = station_impound(s)
-            if imp ~= nil then
+            if imp ~= nil and imp.label ~= nil then
                 call("MAP::_BLIP_SET_TEXT_BY_HASH", "i32,u32->", id, imp.label)
             end
             return id
@@ -2410,15 +2415,20 @@ local function toggle_duty(me: string, mode: string?)
     -- not V.talk_open: a menu the game closed by itself leaves it on, and the duty key did nothing from then on
     elseif V.radio_may_open_dialog() or (V.panel == nil and not V.ui_busy and not GameUI.is_menu_open()) then
         -- the station of another department: go on duty there with the career you have there
-        local rows, other = { "Patrouille classique", "Patrouille SWAT" }, V.department_at(stations[(nearest_station(me)) or 0])
-        if other ~= nil and other.id ~= V.department.id and not V.career_fresh() then table.insert(rows, "Changer de service : " .. other.name) end
+        local rows, others = { "Patrouille classique", "Patrouille SWAT" }, {}
+        for _, d in V.departments_at(stations[(nearest_station(me)) or 0]) do
+            if d.id ~= V.department.id and not V.career_fresh() then
+                table.insert(others, d.id)
+                table.insert(rows, "Changer de service : " .. d.name)
+            end
+        end
         local ok, err = V.radio_dialog("PRISE DE SERVICE", rows, {
             return_to = "duty",
             valid = function() return not on_duty and near_station(me) end,
             on_select = function(index: number)
                 V.duty_menu_open, V.talk_open = false, false
-                if index == 3 then
-                    if V.change_department(other.id) then want_duty = true end -- asks again, now for that department
+                if index > 2 then
+                    if V.change_department(others[index - 2]) then want_duty = true end -- asks again, now for that department
                     return
                 end
                 V.duty_mode_pick = if index == 2 then "swat" else "patrol"

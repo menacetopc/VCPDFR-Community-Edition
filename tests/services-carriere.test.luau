@@ -14,7 +14,8 @@ local function world(keep: boolean?)
     if not keep then wipe() end
     local w: any = { hints = {}, duty = false, prisoners = {}, put = {}, db = {}, orders = {}, answers = {} }
     base = w
-    local C: any = { BUILTIN_STATIONS = { { builtin = "vice_city_pd", x = 0, y = 0 }, { builtin = "vice_beach_pd", x = 1000, y = 0 }, { builtin = "leonida_highway_patrol", x = 0, y = 100 } }, REP_START = 50, PAY_START = 750, UNIFORMS = { { name = "Key Lento Patrol" }, { name = "KC Patrol" }, { name = "NOOSE SWAT", swat_only = true }, { name = "Vice City Patrol" }, { name = "Vice City Bike" }, { name = "MC Patrol" }, { name = "Vice Beach Patrol" } } }
+    local C: any = { BUILTIN_STATIONS = { { builtin = "vice_city_pd", x = 0, y = 0 }, { builtin = "vice_beach_pd", x = 1000, y = 0 }, { builtin = "leonida_highway_patrol", x = 0, y = 100 } }, REP_START = 50, PAY_START = 750, UNIFORMS = { { name = "Key Lento Patrol", dept = "key_lento" }, { name = "Kelly Sheriff Patrol", dept = "kelly" }, { name = "NOOSE SWAT", tac = true }, { name = "Vice City Patrol", dept = "vice_city" }, { name = "Vice City Bike", dept = "vice_city" }, { name = "Mariana Sheriff Patrol", dept = "mariana" }, { name = "Vice Beach Patrol", dept = "vice_beach" } },
+        SHOP = { { id = "full" }, { id = "hat" }, { id = "vest", only = "vest" } } }
     local V: any = { new_shift = function() return { secs = 0, xp = 0 } end, forget_orders = function() w.forgot = true end, mil_career = function() w.mil = store.get("mil_xp") end, note = function() end,
         mdt_put = function(into, id, v)
             if into == "departments" then w.put[id] = v
@@ -47,8 +48,10 @@ T.test("services: le premier poste decide, chaque uniforme a son service", funct
     T.truthy(V.career_fresh())
     V.start_career({ builtin = "vice_beach_pd" })
     T.equal({ V.department.id, V.uniform_pick, V.career_fresh(), w.hints[1] }, { "vice_beach", 7, false, "Jason Duval, R0 : Vice Beach Police Department." } :: any)
-    T.equal({ V.uniform_allowed(7), V.uniform_allowed(2), V.uniform_allowed(4), V.uniform_allowed(6) }, { true, true, false, false })
-    T.equal({ V.department_at({ builtin = "vice_city_pd" }).id, V.department_at({}), V.department_at(nil) }, { "vice_city", nil, nil } :: any)
+    T.equal({ V.uniform_allowed(7), V.uniform_allowed(2), V.uniform_allowed(3), V.uniform_allowed(4), V.uniform_allowed(6) }, { true, false, false, false, false })
+    T.equal({ V.departments_at({ builtin = "vice_city_pd" })[1].id, #V.departments_at({}), #V.departments_at(nil) }, { "vice_city", 0, 0 } :: any)
+    local moreau = V.departments_at({ builtin = "leonida_highway_patrol" })
+    T.equal({ #moreau, moreau[1].id, moreau[2].id }, { 2, "highway", "lummox" } :: any, "deux services dans un batiment")
 end)
 
 T.test("services: chacun sa progression, aller et retour, apres un redemarrage aussi", function()
@@ -157,7 +160,7 @@ end)
 T.test("services: chaque poste a sa zone, la Highway Patrol et le SWAT ont tout Leonida", function()
     local w, V, C = world()
     V.start_career({ builtin = "vice_city_pd" })
-    T.equal({ V.zone_at(400, 0), V.zone_at(600, 0), V.zone_at(0, 90) }, { "vice_city", "vice_beach", "vice_city" })
+    T.equal({ V.zone_at(400, 0), V.zone_at(600, 0), V.zone_at(0, 90) }, { "vice_city", "vice_beach", "lummox" }, "le sheriff du meme batiment a la zone, pas la Highway Patrol")
     T.equal({ V.in_zone(400, 0), V.in_zone(600, 0), V.in_zone(nil, nil) }, { true, false, true })
     vise.events.emit("vcpdfr.core.mdt.db", { careers = 0 })
     w.duty, w.at = true, { 600, 0 }
@@ -178,4 +181,37 @@ T.test("services: chaque poste a sa zone, la Highway Patrol et le SWAT ont tout 
     V.change_department("vice_city")
     C.ZONES_ON = false
     T.truthy(V.in_zone(600, 0))
+end)
+
+T.test("services: une piece d'un autre service revient a la tenue du service, l'equipement NOOSE sans insigne reste", function()
+    local w, V = world()
+    V.start_career({ builtin = "vice_city_pd" })
+    T.equal({ V.uniform_allowed(5, { id = "hat" }), V.uniform_allowed(7, { id = "hat" }), V.uniform_allowed(3, { id = "hat" }), V.uniform_allowed(3, { id = "vest", only = "vest" }) }, { true, false, false, true })
+    store.set("uniform_pick", 7)
+    store.set("uniform_pieces", { hat = 7, vest = 3 })
+    V.change_department("mariana")
+    T.equal({ V.uniform_pick, V.standard_uniform(), next(V.pieces) }, { 6, 6, nil } :: any)
+    V.change_department("vice_city")
+    T.equal({ V.uniform_pick, store.get("uniform_pick"), V.pieces.hat, V.pieces.vest }, { 4, 4, nil, 3 } :: any)
+end)
+
+T.test("services: chaque service a sa propre tenue, pour les deux personnages", function()
+    local C: any, V: any = {}, {}
+    local any_fn = function() return nil end
+    require("vcpdfr/carriere/uniform")(setmetatable({ C = C, V = V }, { __index = function() return any_fn end }) :: any)
+    local _, _, real = world()
+    local known, seen = {}, {}
+    for _, d in real.DEPARTMENTS do known[d.id] = 0 end
+    for i, u in C.UNIFORMS do
+        if u.dept ~= nil then
+            T.truthy(known[u.dept] ~= nil, u.name)
+            if known[u.dept] == 0 then T.truthy(u.m ~= nil and u.f ~= nil and not u.tac, "la premiere est la tenue standard : " .. u.name) end
+            known[u.dept] += 1
+            T.truthy(seen[u.m] == nil, "une tenue, un seul service : " .. u.name)
+            seen[u.m] = true
+        else
+            T.truthy(i == 4 or i == 5 or i == #C.UNIFORMS, "sans service : " .. u.name)
+        end
+    end
+    for id, n in known do T.truthy(n > 0, id) end
 end)

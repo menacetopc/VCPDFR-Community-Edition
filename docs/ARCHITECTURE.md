@@ -78,6 +78,8 @@ While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a n
 
 The order of writing protects the career: first the copy, then the mark `loading`, then the values. When the game stops in between, the next start finishes the change.
 
+A uniform names its department (`dept` in `C.UNIFORMS`, `carriere/uniform.luau`), the first one of a department is its standard uniform. Models come from the ped list of the game; the short names in it are `vc` Vice City, `vb` Vice Beach, `vd` Vice-Dale, `kl` Key Lento, `ha` Hamlet, `pg` Port Gellhorn, `ab` Ambrosia, `bv` Belville, `ca` Capri, `ws` Waning Sands, `wb` Watson Bay, `lc` Leonard, `kc` Kelly, `mc` Mariana and `lx` Lummox County. A model hash is the MurmurHash3 of the name, so a name can be checked.
+
 A patrol zone needs no borders: `V.zone_at` finds the nearest station. Dispatch leaves out places outside (`allowed` in `missions/dispatch_rotation.luau`). `tools/build-map.py` turns the same places into the map of the police computer.
 
 ## Database

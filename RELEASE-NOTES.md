@@ -13,7 +13,7 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 - After a fight: once a person on the ground has been searched, Y handcuffs them where they lie. An ambulance takes them away.
 - Evidence: illegal finds go into your backpack, into the trunk and to the station, where the prosecution decides about charges and your bonus. After a shooting there is a crime scene with weapons, cartridge cases and a photo.
 - A police computer in the browser: case files with pictures and verdict, lookup, plate reader, reports, and the whole radio. Also on your phone.
-- 13 departments with a career and a patrol zone each, and a database that keeps your progress.
+- 17 departments with a career, a patrol zone and uniforms of their own, and a database that keeps your progress.
 - A plugin SDK laid out like LSPDFR: others can write callouts and plugins for VCPDFR.
 - Your own settings and modules, in a folder no update touches.
 - An API for other mods: own calls, state and events.

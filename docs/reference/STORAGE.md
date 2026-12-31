@@ -85,7 +85,7 @@
 | `uniform_on_duty` | `carriere/uniform.luau` | `affichage/menu.luau`, `vcpdfr.luau` |
 | `uniform_own_coll` | `carriere/uniform.luau` | `carriere/uniform.luau` |
 | `uniform_pick` | `carriere/uniform.luau` | `carriere/departments.luau`, `carriere/uniform.luau` |
-| `uniform_pieces` | `carriere/departments.luau`, `carriere/uniform.luau` | `carriere/uniform.luau` |
+| `uniform_pieces` | `carriere/departments.luau`, `carriere/uniform.luau` | `carriere/departments.luau`, `carriere/uniform.luau` |
 | `uniform_worn` | `carriere/uniform.luau` | `carriere/uniform.luau` |
 | `voice_language` | `radio/voice.luau` | `radio/voice.luau` |
 | `work` | `technique/resume.luau` | `technique/resume.luau` |

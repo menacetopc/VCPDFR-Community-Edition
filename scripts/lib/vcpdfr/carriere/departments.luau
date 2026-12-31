@@ -19,21 +19,26 @@ return function(M: any)
     C.ZONE_WAIT_S = 6 -- outside for this long before dispatch says so
     C.CONFIRM_S = 12 -- a reset has to be confirmed within this time
 
-    -- uniforms: how the names in C.UNIFORMS begin (uniform.luau); station: C.BUILTIN_STATIONS (vcpdfr.luau)
+    -- station: C.BUILTIN_STATIONS (vcpdfr.luau). The uniforms name their department themselves: C.UNIFORMS (uniform.luau)
     C.DEPARTMENTS = {
-        { id = "vice_city", name = "Vice City Police Department", short = "VCPD", station = "vice_city_pd", uniforms = { "Vice City" } },
-        { id = "vice_beach", name = "Vice Beach Police Department", short = "VBPD", station = "vice_beach_pd", uniforms = { "Vice Beach" } },
-        { id = "vice_dade", name = "Vice-Dale Police Department", short = "VDPD", station = "vice_dale_pd", uniforms = { "Vice-Dade" } },
-        { id = "key_lento", name = "Key Lento Police Department", short = "KLPD", station = "key_lento_pd", uniforms = { "Key Lento" } },
-        { id = "highway", name = "Leonida Highway Patrol", short = "LHP", station = "leonida_highway_patrol", everywhere = true, uniforms = { "Highway Patrol" } },
-        { id = "leonard", name = "Leonard County Sheriff's Office", short = "LCSO", station = "leonard_county_so", uniforms = { "Leonard Sheriff" } },
-        { id = "mariana", name = "Mariana County Sheriff's Department", short = "MCSD", station = "mariana_county_so", uniforms = { "MC" } },
-        { id = "hamlet", name = "Hamlet Police Department", short = "HPD", station = "hamlet_pd", uniforms = { "Hamlet" } },
-        { id = "port_gellhorn", name = "Port Gellhorn Police Department", short = "PGPD", station = "port_gellhorn_pd", uniforms = { "Port Gellhorn" } },
-        { id = "ambrosia", name = "Ambrosia Police Department", short = "APD", station = "ambrosia_pd", uniforms = { "Ambrosia" } },
-        { id = "capri", name = "Capri Police Department", short = "CPD", station = "capri_pd", uniforms = { "Capri" } },
-        { id = "watson_bay", name = "Watson Bay Police Department", short = "WBPD", station = "watson_bay_pd", uniforms = { "WB" } },
-        { id = "coast_guard", name = "National Coast Guard", short = "NCG", station = "coast_guard_southwind", uniforms = { "Coast Guard", "Elite" } },
+        { id = "vice_city", name = "Vice City Police Department", short = "VCPD", station = "vice_city_pd" },
+        { id = "vice_beach", name = "Vice Beach Police Department", short = "VBPD", station = "vice_beach_pd" },
+        { id = "vice_dade", name = "Vice-Dale Police Department", short = "VDPD", station = "vice_dale_pd" },
+        { id = "key_lento", name = "Key Lento Police Department", short = "KLPD", station = "key_lento_pd" },
+        { id = "highway", name = "Leonida Highway Patrol", short = "LHP", station = "leonida_highway_patrol", everywhere = true },
+        { id = "leonard", name = "Leonard County Sheriff's Office", short = "LCSO", station = "leonard_county_so" },
+        { id = "mariana", name = "Mariana County Sheriff's Department", short = "MCSD", station = "mariana_county_so" },
+        { id = "hamlet", name = "Hamlet Police Department", short = "HPD", station = "hamlet_pd" },
+        { id = "port_gellhorn", name = "Port Gellhorn Police Department", short = "PGPD", station = "port_gellhorn_pd" },
+        { id = "ambrosia", name = "Ambrosia Police Department", short = "APD", station = "ambrosia_pd" },
+        { id = "capri", name = "Capri Police Department", short = "CPD", station = "capri_pd" },
+        { id = "watson_bay", name = "Watson Bay Police Department", short = "WBPD", station = "watson_bay_pd" },
+        { id = "coast_guard", name = "National Coast Guard", short = "NCG", station = "coast_guard_southwind" },
+        { id = "belville", name = "Belville Police Department", short = "BVPD", station = "belville_pd" },
+        { id = "waning_sands", name = "Waning Sands Police Department", short = "WSPD", station = "waning_sands_pd" },
+        { id = "kelly", name = "Kelly County Sheriff's Office", short = "KCSO", station = "kelly_county_so" },
+        -- one building in Moreau for both, the land around it is Lummox County
+        { id = "lummox", name = "Lummox County Sheriff's Office", short = "LMSO", station = "leonida_highway_patrol" },
     }
     -- the values that belong to one career
     local KEYS = { "xp", "arrests", "citations", "pursuits_won", "duty_pay", "reputation", "misconduct", "armory", "uniform_pick", "swat_uniform_pick",
@@ -55,16 +60,10 @@ return function(M: any)
     end
 
     -- ---------------------------------------------------------------------
-    -- Uniforms: those of the department, and the few that have no station of their own
+    -- Uniforms: every department wears its own
     -- ---------------------------------------------------------------------
     local owner: { [number]: string } = {}
-    for i, u in C.UNIFORMS or {} do
-        for _, d in C.DEPARTMENTS do
-            for _, start in d.uniforms do
-                if string.sub(u.name, 1, #start) == start and (#u.name == #start or string.sub(u.name, #start + 1, #start + 1) == " ") then owner[i] = d.id end
-            end
-        end
-    end
+    for i, u in C.UNIFORMS or {} do owner[i] = u.dept end
     local function first_uniform(id: string): number
         for i in C.UNIFORMS or {} do
             if owner[i] == id and not C.UNIFORMS[i].swat_only then return i end
@@ -106,6 +105,28 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     -- Changing
     -- ---------------------------------------------------------------------
+    -- The locker offers the uniforms of the department. Of the NOOSE equipment it lends mask, vest and gloves (row.only), which
+    -- carry no badge. Anything else saved earlier goes back to the standard uniform.
+    function V.uniform_allowed(i: number, row: any?): boolean
+        return owner[i] == all.active or (owner[i] == nil and row ~= nil and row.only ~= nil)
+    end
+    function V.standard_uniform(): number return first_uniform(all.active) end
+    local function own_uniform()
+        if not V.uniform_allowed(V.uniform_pick) then
+            V.uniform_pick = first_uniform(all.active)
+            store.set("uniform_pick", V.uniform_pick)
+        end
+        local dropped = false
+        for _, row in C.SHOP or {} do
+            local from = (V.pieces or {})[row.id]
+            if from ~= nil and from ~= 0 and not V.uniform_allowed(from, row) then
+                V.pieces[row.id] = nil
+                dropped = true
+            end
+        end
+        if dropped then store.set("uniform_pieces", V.pieces) end
+    end
+
     -- the saved values are those of the active department again: every module takes them
     local function take_over()
         V.department = find(all.active)
@@ -116,10 +137,10 @@ return function(M: any)
         V.armory = if type(armory) == "table" then armory else {}
         V.armory.owned, V.armory.carry = V.armory.owned or {}, V.armory.carry or {}
         V.uniform_pick = number("uniform_pick", first_uniform(all.active))
-        if C.UNIFORMS == nil or C.UNIFORMS[V.uniform_pick] == nil or C.UNIFORMS[V.uniform_pick].swat_only then V.uniform_pick = first_uniform(all.active) end
         V.swat_uniform_pick = number("swat_uniform_pick", 4)
         local pieces = store.get("uniform_pieces")
         V.pieces = if type(pieces) == "table" then pieces else {}
+        own_uniform()
         M.set_career({ xp = number("xp", 0), arrests = number("arrests", 0), citations = number("citations", 0), pursuits_won = number("pursuits_won", 0) })
         if V.new_shift ~= nil then V.shift = V.new_shift() end
         if V.forget_orders ~= nil then V.forget_orders() end
@@ -145,6 +166,7 @@ return function(M: any)
         save()
         take_over()
     end
+    own_uniform()
 
     -- nil: possible now. Else the reason, in words for the player
     local function refusal(): string?
@@ -188,17 +210,18 @@ return function(M: any)
     end
 
     -- The first shift ever: the station decides. Later the player does.
-    local function by_station(station: any): any
+    local function at_station(station: any): { any } -- two may share a building
+        local list = {}
         for _, d in C.DEPARTMENTS do
-            if station ~= nil and d.station == station.builtin then return d end
+            if station ~= nil and d.station == station.builtin then table.insert(list, d) end
         end
-        return nil
+        return list
     end
-    V.department_at = by_station
+    V.departments_at = at_station
     function V.career_fresh(): boolean return all.fresh == true end
     function V.start_career(station: any)
         if not all.fresh then return end
-        local d = by_station(station)
+        local d = at_station(station)[1]
         all.fresh = nil
         if d ~= nil and d.id ~= all.active then
             all.careers = { [d.id] = { tally = {} } }
@@ -311,9 +334,6 @@ return function(M: any)
         return { name = C.OFFICER_NAME, department = all.active, department_name = V.department.name, rank = M.rank(), xp = M.xp(), money = V.pay, reputation = V.rep,
             figures = table.clone(career(all.active).tally) }
     end
-
-    -- the locker offers the uniforms of the department (uniform.luau)
-    function V.uniform_allowed(i: number): boolean return owner[i] == nil or owner[i] == all.active end
 
     -- ---------------------------------------------------------------------
     -- Figures
@@ -431,6 +451,13 @@ return function(M: any)
     -- Police computer and database
     -- ---------------------------------------------------------------------
     local shown: { [string]: string } = {}
+    local uniforms: { [string]: { string } } = {} -- names for the page
+    for i, u in C.UNIFORMS or {} do
+        if owner[i] ~= nil then
+            uniforms[u.dept] = uniforms[u.dept] or {}
+            table.insert(uniforms[u.dept], u.name)
+        end
+    end
     function V.show_careers()
         if V.mdt_put == nil then return end
         sum_up()
@@ -448,7 +475,7 @@ return function(M: any)
                 shown[d.id] = mark
                 V.mdt_put("departments", d.id, { name = d.name, short = d.short, order = i, active = d.id == all.active, xp = c.xp or 0, money = c.money or C.PAY_START, rep = c.rep or C.REP_START,
                     rank = M.rank_of(c.xp or 0), undo = parts[5] == "true", figures = figures,
-                    x = if at[d.id] ~= nil then math.floor(at[d.id].x) else nil, y = if at[d.id] ~= nil then math.floor(at[d.id].y) else nil, everywhere = d.everywhere == true })
+                    x = if at[d.id] ~= nil then math.floor(at[d.id].x) else nil, y = if at[d.id] ~= nil then math.floor(at[d.id].y) else nil, everywhere = d.everywhere == true, uniforms = uniforms[d.id] })
             end
         end
     end

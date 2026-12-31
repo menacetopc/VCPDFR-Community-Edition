@@ -24,9 +24,10 @@ The page knows only what you found out: a name appears after the ID check, a car
 
 ## Career and patrol zones
 
-You are always Jason Duval. Each of the 13 departments has a progress of its own, from Cadet to Captain: rank, experience, money, reputation, weapons, uniforms, military service and figures.
+You are always Jason Duval. Each of the 17 departments has a progress of its own, from Cadet to Captain: rank, experience, money, reputation, weapons, uniforms, military service and figures.
 
 - **Choose** at a station when you go on duty, in the radio under "Duty and equipment", "Department and career", or here. Only off duty, without prisoners and with all evidence handed in. The station of your first shift decides where you begin.
+- **Uniform:** each department wears its own. The locker offers only those, and pieces of them. Mask, vest and gloves can also come from the NOOSE equipment, which carries no badge. SWAT duty has the NOOSE outfits.
 - **Patrol zone:** the land nearer to the station of your department than to any other. Dispatch calls you only there. The Leonida Highway Patrol and SWAT duty have all of Leonida.
 - **Reset** one department or all of them. The last reset of a single one can be taken back.
 - **Shared by all:** the patrol cars of the garage, your settings, and the files of people and cars.

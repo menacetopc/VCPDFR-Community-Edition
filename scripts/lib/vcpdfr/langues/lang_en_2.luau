@@ -1,5 +1,10 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["wrings their hands"] = "wrings their hands",
+        ["wrong driver cited"] = "wrong driver cited",
+        ["y a rien a voir ici ! je peche, c'est tout !"] = "Nothing to see here! I'm fishing, that's all!",
+        ["y a-t-il quelque chose d'illegal dans la voiture ?"] = "Anything illegal in the car?",
+        ["y a-t-il quelque chose d'illegal sur vous ?"] = "Anything illegal on you?",
         ["y a-t-il un probleme ?"] = "Is there a problem?",
         ["yeah, it's mine."] = "Yeah, it's mine.",
         ["yeah... i know, i messed up."] = "Yeah... I know, I messed up.",

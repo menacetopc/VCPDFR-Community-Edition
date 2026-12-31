@@ -3,6 +3,14 @@
 local T = require("vise_test")
 local store = require("vcpdfr/technique/store")
 
+-- une seule fois, pour le monde du moment : VISE accepte 64 abonnements par script
+local now: any = nil
+vise.events.on("vcpdfr.core.mdt.put", function(m) now.take(m) end)
+vise.events.on("vcpdfr.core.mdt.photo", function() now.photos += 1 end)
+vise.events.on("vcpdfr.core.mdt.open", function() now.opened += 1 end)
+vise.events.on("vcpdfr.core.mdt.start", function(p) now.port = p.port end)
+vise.events.on("vcpdfr.mdt.report", function(p) table.insert(now.reports, p.id) end)
+
 local function world()
     for _, key in { "mdt_session", "mdt_reports", "mdt_alpr", "evidence" } do store.set(key, nil) end
     local w: any = { sent = {}, opened = 0, photos = 0, xp = 0, reports = {}, activity = "patrol", duty = "patrol", near = {}, pressed = {}, ok = true }
@@ -42,11 +50,7 @@ local function world()
             else e[m.list] = e[m.list] or {}; table.insert(e[m.list], m.value) end
         end
     end
-    vise.events.on("vcpdfr.core.mdt.put", w.take)
-    vise.events.on("vcpdfr.core.mdt.photo", function() w.photos += 1 end)
-    vise.events.on("vcpdfr.core.mdt.open", function() w.opened += 1 end)
-    vise.events.on("vcpdfr.core.mdt.start", function(p) w.port = p.port end)
-    vise.events.on("vcpdfr.mdt.report", function(p) table.insert(w.reports, p.id) end)
+    now = w
     require("vcpdfr/radio/mdt")(M)
     function w.run(s) for _ = 1, math.ceil(s / 0.1 - 0.001) do V.update_mdt("me", 0.1) end end
     function w.up()

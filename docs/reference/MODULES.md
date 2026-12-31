@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-87 modules, 553 shared functions.
+87 modules, 554 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -208,6 +208,8 @@ VCPDFR: the career of Jason Duval, one for each department. Whoever starts in Vi
 
 | Function | What it does |
 | --- | --- |
+| `uniform_allowed(i: number, row: any?): boolean` | --------------------------------------------------------------------- Changing --------------------------------------------------------------------- The locker offers the uniforms of the department. Of the NOOSE equipment it lends mask, vest and gloves (row.only), which carry no badge. Anything else saved earlier goes back to the standard uniform. |
+| `standard_uniform(): number return first_uniform(all.active) end` |  |
 | `change_department(id: any): (boolean, string)` |  |
 | `career_fresh(): boolean return all.fresh == true end` |  |
 | `start_career(station: any)` |  |
@@ -216,7 +218,6 @@ VCPDFR: the career of Jason Duval, one for each department. Whoever starts in Vi
 | `reset_career(id: any): (boolean, string)` | --------------------------------------------------------------------- Starting again --------------------------------------------------------------------- id of a department, or "all". The last single one can be taken back. |
 | `undo_reset(): (boolean, string)` |  |
 | `career_card(): any` | for other mods and plugins: a copy, changing it changes nothing |
-| `uniform_allowed(i: number): boolean return owner[i] == nil or owner[i] == all.active end` | the locker offers the uniforms of the department (uniform.luau) |
 | `note(event: string, a: any, b: any)` |  |
 | `tell(what: string, ...: any)` |  |
 | `career_rows(category: string, _s: any, row: any): { any }` |  |

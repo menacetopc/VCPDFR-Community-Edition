@@ -180,7 +180,7 @@
 | `ZONES_ON` | `true` | false: calls everywhere, whatever the department |
 | `ZONE_WAIT_S` | `6` | outside for this long before dispatch says so |
 | `CONFIRM_S` | `12` | a reset has to be confirmed within this time |
-| `DEPARTMENTS` | `{ { id = "vice_city", name = "Vice City Police Department", short =...` | uniforms: how the names in C.UNIFORMS begin (uniform.luau); station: C.BUILTIN_STATIONS (vcpdfr.luau) |
+| `DEPARTMENTS` | `{ { id = "vice_city", name = "Vice City Police Department", short =...` | station: C.BUILTIN_STATIONS (vcpdfr.luau). The uniforms name their department themselves: C.UNIFORMS (uniform.luau) |
 
 ## `carriere/locker.luau`
 
@@ -229,8 +229,8 @@
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `UNIFORMS` | `{ { name = "Key Lento Patrol", m = "0x48FA43A3052A9F80", f = "0x36C...` | the department uniforms of the locker: the officer model per sex (kit_asset in Library\library\Uniform-items.csv) |
-| `SHOP` | `{ { id = "full", text = "Tenue complete", info = "Change toute la t...` | Uniform shop rows. slots = the game's item categories (VcpdfrGear kCategories), optional = can be left off |
+| `UNIFORMS` | `{ { name = "Key Lento Patrol", dept = "key_lento", m = "0x48FA43A30...` | the department uniforms of the locker: the officer model per sex (kit_asset in Library\library\Uniform-items.csv) dept: whose uniform it is (carriere/departments.luau), the first one of a department is its standard un... |
+| `SHOP` | `{ { id = "full", text = "Tenue complete", info = "Les tenues de vot...` | Uniform shop rows. slots = the game's item categories (VcpdfrGear kCategories), optional = can be left off |
 | `UNIFORM_RETRY_S` | `15` |  |
 | `OUTFIT_LOAD_GIVE_UP_S` | `6` |  |
 | `FETCH_DRESS_S` | `1.0` | a spawned officer needs a moment before he is dressed |

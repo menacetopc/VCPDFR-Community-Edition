@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["votre progression a ete retablie depuis la base de donnees."] = "İlerlemeniz veritabanından geri yüklendi.",
+        ["votre service : service, appels, secours, radio."] = "Vardiyan: görev, çağrılar, destek, telsiz.",
+        ["votre service actuel."] = "Şu anki biriminiz.",
+        ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Temiz çalışman fark edildi. Merkez artık sana ciddi çağrılar veriyor.",
         ["votre vehicule"] = "ARACIN",
         ["votre vehicule a disparu. essayez le suivant."] = "Aracın gitmiş. Sonrakini dene.",
         ["votre voiture est en route."] = "Aracın yolda.",
@@ -60,8 +64,8 @@ return {
         ["waning sands patrol"] = "Waning Sands Devriyesi",
         ["waouh. salut."] = "Vay. Selam.",
         ["was i speeding?"] = "Hız mı yaptım?",
-        ["wb patrol"] = "WB Devriyesi",
-        ["wb patrol 2"] = "WB Devriyesi 2",
+        ["watson bay patrol"] = "Watson Bay Devriyesi",
+        ["watson bay patrol 2"] = "Watson Bay Devriyesi 2",
         ["weapon request rejected"] = "silah isteği reddedildi",
         ["weapon request timed out"] = "silah isteği zaman aşımına uğradı",
         ["weapon unavailable"] = "silah kullanılamıyor",

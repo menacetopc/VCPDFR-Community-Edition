@@ -46,6 +46,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 
 ## Traps
 
+- VISE allows 64 `vise.events.on` for a script, the mod uses about 40. A test that builds the mod several times counts them all.
 - VISE allows eight `vise.on_tick` for a script, and all eight are taken. Add new work to one that exists.
 - New values go into `C`, new shared functions into `V`: then players can change them (`docs/CUSTOMIZE.md`).
 - Angles of the game are radians. See ARCHITECTURE.md, Headings.

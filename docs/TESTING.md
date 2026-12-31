@@ -61,6 +61,10 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The career so far belongs to the department of the uniform
 - [ ] At another station the duty menu offers its department: Cadet, $750, its uniform
 - [ ] Back again: rank, money, weapons and uniform are as before, also after a restart
+- [ ] The locker shows only the uniforms of the department
+- [ ] Highway Patrol: patrol and motorcycle uniform
+- [ ] New stations: Belville, Waning Sands, Kelly County (state prison), Lummox County (in the building of the Highway Patrol)
+- [ ] Which building near the Evergreen Mall is the Leonard County Sheriff, which one the Waning Sands police
 - [ ] Reset one department and take it back
 - [ ] Leaving the zone: one message, no calls. Coming back: calls again
 - [ ] `scripts/vcpdfr_mdt/vcpdfr.db` appears and grows

@@ -194,18 +194,20 @@ function progress(xp) { // on the way to the next rank
   return h("div", { class: "gap" }, h("div", { class: "muted small" }, `${xp} / ${next[0]} XP · ${next[1]}`), h("div", { class: "steps" }, h("i", { style: `width:${(xp / next[0]) * 100}%` })));
 }
 // the patrol zones: every place takes the colour of the station it is nearest to, as the game does it (V.zone_at)
-const COLOURS = ["#2f7cff", "#ff6fae", "#35b57a", "#ffc067", "#9db4c8", "#d8b15a", "#9b7bff", "#ff8a4c", "#4fd0e0", "#c4e06a", "#e05b63", "#6fa8ff", "#b9c7d6"];
+const COLOURS = ["#2f7cff", "#ff6fae", "#35b57a", "#ffc067", "#9db4c8", "#d8b15a", "#9b7bff", "#ff8a4c", "#4fd0e0", "#c4e06a", "#e05b63", "#6fa8ff", "#b9c7d6", "#8fd694", "#f2e07a", "#c98b5e", "#d48bff"];
 function zoneMap(only) {
   const list = departments().filter((d) => d.x !== undefined), zones = list.filter((d) => !d.everywhere), s = live("state") || {};
   if (!zones.length) return null;
   const near = (x, y) => zones.reduce((a, d) => { const n = (d.x - x) ** 2 + (d.y - y) ** 2; return n < a[1] ? [d, n] : a; }, [null, Infinity])[0];
   const points = PLACES.map(([x, y]) => [x * 10, y * 10]), xs = [...points, ...list.map((d) => [d.x, d.y])], pad = 500;
-  const x0 = Math.min(...xs.map((p) => p[0])) - pad, x1 = Math.max(...xs.map((p) => p[0])) + pad, y0 = Math.min(...xs.map((p) => p[1])) - pad, y1 = Math.max(...xs.map((p) => p[1])) + pad;
+  const x0 = Math.min(...xs.map((p) => p[0])) - pad, x1 = Math.max(...xs.map((p) => p[0])) + pad, y0 = Math.min(...xs.map((p) => p[1])) - pad, y1 = Math.max(...xs.map((p) => p[1])) + pad + 640;
   const NS = "http://www.w3.org/2000/svg", el = (tag, props, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); if (text) e.textContent = text; return e; };
   const svg = el("svg", { viewBox: `${x0} ${-y1} ${x1 - x0} ${y1 - y0}`, class: "map", role: "img", "aria-label": T("zones") }), mine = only ? entry("departments", only) : department();
   for (const [x, y] of points) { const d = near(x, y), on = mine?.everywhere || d === zones.find((z) => z.id === mine?.id); svg.append(el("circle", { cx: x, cy: -y, r: on ? 95 : 70, fill: COLOURS[(d.order - 1) % COLOURS.length], opacity: on ? 1 : 0.38 })); }
   for (const d of list) {
-    const a = el("a", { href: "#/career/" + d.id }); a.append(el("title", {}, d.name), el("circle", { cx: d.x, cy: -d.y, r: 270, fill: "#0a131c", stroke: COLOURS[(d.order - 1) % COLOURS.length], "stroke-width": d.id === mine?.id ? 95 : 45 }), el("text", { x: d.x, y: -d.y + 60, "text-anchor": "middle", "font-size": 175, "font-weight": 700, fill: "#eef5fb" }, d.short));
+    const y = -d.y - (d.everywhere ? 640 : 0); // shares its building with the sheriff of the county
+    const x = d.x - (zones.some((o) => o.order > d.order && !d.everywhere && Math.hypot(o.x - d.x, o.y - d.y) < 500) ? 460 : 0); // next to each other, both to be seen
+    const a = el("a", { href: "#/career/" + d.id }); a.append(el("title", {}, d.name), el("circle", { cx: x, cy: y, r: 270, fill: "#0a131c", stroke: COLOURS[(d.order - 1) % COLOURS.length], "stroke-width": d.id === mine?.id ? 95 : 45 }), el("text", { x, y: y + 60, "text-anchor": "middle", "font-size": 175, "font-weight": 700, fill: "#eef5fb" }, d.short));
     svg.append(a);
   }
   if (s.x !== undefined) svg.append(el("circle", { cx: s.x, cy: -s.y, r: 150, fill: "#fff", stroke: "#e8343e", "stroke-width": 70 }));
@@ -230,7 +232,7 @@ function careerFile(id) {
   return [h("div", { class: "row split" }, h("h1", {}, d.name), h("div", { class: "row noprint" }, !d.active && h("button", { class: "main", disabled: busy, onclick: () => order("department", id) }, T("change_here")),
       h("button", { class: "danger", disabled: busy, onclick: ask(T("sure_reset", d.name), "career_reset", id) }, T("reset")), h("a", { class: "button", href: "#/career" }, T("back")))), busy && h("p", {}, chip(T("off_duty_only"), "warn")),
     h("div", { class: "grid" }, panel(T("rank"), h("div", { class: "big" }, d.rank), progress(d.xp), h("div", { class: "gap" }, facts(["XP", d.xp], [T("money"), money(d.money)], [T("reputation"), `${Math.round(d.rep || 0)}/100`]))),
-      panel(T("zones"), zoneMap(id)), panel(T("stats"), h("dl", {}, LIFE.map((k) => [h("dt", {}, T("l_" + k)), h("dd", {}, lifeText(k, f[k] || 0))])), closed > 0 && h("div", { class: "gap" }, `${T("won")}: ${Math.round((f.won / closed) * 100)} %`, h("div", { class: "steps" }, h("i", { style: `width:${(f.won / closed) * 100}%` })))),
+      panel(T("zones"), zoneMap(id)), d.uniforms?.length > 0 && panel(T("uniforms"), h("div", { class: "row" }, d.uniforms.map((u) => chip(u)))), panel(T("stats"), h("dl", {}, LIFE.map((k) => [h("dt", {}, T("l_" + k)), h("dd", {}, lifeText(k, f[k] || 0))])), closed > 0 && h("div", { class: "gap" }, `${T("won")}: ${Math.round((f.won / closed) * 100)} %`, h("div", { class: "steps" }, h("i", { style: `width:${(f.won / closed) * 100}%` })))),
       files.length > 0 && panel(T("cases"), h("div", { class: "list" }, files.slice(0, 12).map(caseLine))),
       shifts.length > 0 && panel(T("shifts"), h("div", { class: "list" }, shifts.slice(0, 12).map((x) => h("div", { class: "item" }, h("span", { class: "grow" }, `${T("minutes", Math.floor((x.secs || 0) / 60))} · ${x.xp} XP · ${T("arrests")} ${x.arrests || 0}`), h("span", { class: "t" }, when(x.created)))))))];
 }
