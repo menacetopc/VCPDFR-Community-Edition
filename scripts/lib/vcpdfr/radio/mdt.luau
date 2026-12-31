@@ -12,7 +12,7 @@ return function(M: any)
     local C: any, V: any = M.C, M.V
     local log, hint, valid, vehicle_of = M.log, M.hint, M.valid, M.vehicle_of
 
-    C.MDT_ON = true
+    C.MDT_ON = true -- false: no page. The database goes on, it keeps your progress
     C.MDT_PORT = 8765 -- the next nine are tried as well
     C.MDT_REPORT_XP = 20 -- for the arrest report of a case, once
     C.MDT_SENDS = 4 -- messages a tick
@@ -20,9 +20,8 @@ return function(M: any)
     C.ALPR_RANGE_M = 32
     C.ALPR_WARRANT, C.ALPR_STOLEN = 0.02, 0.015 -- chance for a car nobody asked about yet
 
-    V.mdt = { url = nil :: string?, address = "", pin = "", watched = false, alpr = store.get("mdt_alpr") ~= false }
+    V.mdt = { db = false, url = nil :: string?, address = "", pin = "", watched = false, alpr = store.get("mdt_alpr") ~= false }
     local mdt = V.mdt
-    if C.MDT_ON == false then return end
 
     -- ---------------------------------------------------------------------
     -- Out
@@ -187,7 +186,7 @@ return function(M: any)
         function V.make_case(r: any): any
             local case = make_case(r)
             case.mdt = new_id("c")
-            put("cases", case.mdt, { name = r.name, charges = charges(case), status = "custody", officer = if V.officer ~= nil then V.officer.id else nil, token = case.evidence, scene = case.scene,
+            put("cases", case.mdt, { name = r.name, charges = charges(case), status = "custody", department = if V.department ~= nil then V.department.id else nil, token = case.evidence, scene = case.scene,
                 call = if call_now ~= nil then call_now.id else nil, title = if call_now ~= nil then call_now.title else nil, area = here() })
             local n = 0
             for _ in owed do n += 1 end
@@ -274,7 +273,7 @@ return function(M: any)
 
     -- the game's picture as it is now; returns its number
     function V.take_picture(): string?
-        if not usable or mdt.url == nil then return nil end
+        if not usable or not mdt.db then return nil end
         local id = new_id("p")
         vise.events.emit("vcpdfr.core.mdt.photo", { id = id })
         put("photos", id, { area = here(), call = if call_now ~= nil then call_now.id else nil, who = if M.stop() ~= nil then M.stop().record.name else nil })
@@ -294,7 +293,7 @@ return function(M: any)
             if a ~= true and type(shift) == "table" and (shift.secs or 0) > 30 then
                 put("shifts", new_id("s"), { secs = math.floor(shift.secs), xp = shift.xp, pay = shift.pay, arrests = shift.arrests, citations = shift.citations,
                     warnings = shift.warnings, pursuits = shift.pursuits, cases_ok = shift.cases_ok, cases_lost = shift.cases_lost, mistakes = shift.mistakes, rep = V.rep,
-                    officer = if V.officer ~= nil then V.officer.id else nil })
+                    department = if V.department ~= nil then V.department.id else nil })
             end
         end
     end
@@ -329,10 +328,13 @@ return function(M: any)
 
     local function now(state: any)
         local s = M.stop()
+        local x, y = nil, nil
+        if V.tick_me ~= nil and M.pos ~= nil then x, y = M.pos(V.tick_me) end
         local duties: any = { duty = state.duty, activity = state.activity, rank = tr(state.rank), xp = state.xp, money = state.money, reputation = state.reputation,
             prisoners = state.prisoners, area = here(), lang = if V.locale ~= nil then V.locale.current() else "en", mod = C.MOD_VERSION,
             evidence_due = V.evidence_due ~= nil and V.evidence_due(), alpr = mdt.alpr, call = if call_now ~= nil then call_now.id else nil,
-            offer = if offered ~= nil then offered.id else nil, officer = state.officer, bolo = if V.bolo ~= nil then V.bolo.plate .. "  " .. tr(V.bolo.clue) else nil }
+            offer = if offered ~= nil then offered.id else nil, department = state.department, department_name = state.department_name,
+            zone = if x ~= nil and V.zone_at ~= nil then V.zone_at(x, y) else nil, in_zone = V.in_zone == nil or V.in_zone(x, y), x = if x ~= nil then math.floor(x / 50) * 50 else nil, y = if y ~= nil then math.floor(y / 50) * 50 else nil, bolo = if V.bolo ~= nil then V.bolo.plate .. "  " .. tr(V.bolo.clue) else nil }
         if s ~= nil then
             local r = s.record
             duties.stop = { stage = s.stage, plate = if not s.foot then r.plate else nil, name = if r.checked then r.name else nil, title = tr(s.kind.title), foot = s.foot == true,
@@ -419,7 +421,7 @@ return function(M: any)
         end,
     }
 
-    -- for modules with a page of their own (carriere/characters.luau)
+    -- for modules with a page of their own (carriere/departments.luau)
     V.mdt_put, V.mdt_answer = put, answer
     function V.mdt_order(id: string, fn: (any) -> ()) orders[id] = fn end
     function V.mdt_drop(into: string, id: string) push({ op = "drop", into = into, id = id }) end
@@ -437,12 +439,13 @@ return function(M: any)
         mdt.url, mdt.address, mdt.pin = string.format("http://localhost:%d", p.port), tostring(p.address or ""), tostring(p.pin or "")
         if first then log("mdt: " .. mdt.url) end
     end)
+    vise.events.on("vcpdfr.core.mdt.db", function() mdt.db = true end) -- the database is open
     local started = false
     vise.events.on("vcpdfr.core.pong", function(p: any)
         if started then return end
         if string.find(" " .. tostring(p) .. " ", " mdt ", 1, true) ~= nil then
             started = true
-            vise.events.emit("vcpdfr.core.mdt.start", { port = C.MDT_PORT })
+            vise.events.emit("vcpdfr.core.mdt.start", { port = C.MDT_PORT, serve = C.MDT_ON ~= false })
         end
     end)
 
@@ -492,7 +495,7 @@ return function(M: any)
                 hint("ORDINATEUR DE POLICE", "Ouvrez " .. mdt.url .. " dans votre navigateur, ou depuis la radio.", 9)
             end
         end
-        if mdt.url == nil then return end -- the plugin is still starting
+        if not mdt.db then return end -- the plugin is still starting
         for _ = 1, math.min(#out, C.MDT_SENDS) do
             local message = table.remove(out, 1)
             local ok, err = pcall(function() vise.events.emit("vcpdfr.core.mdt.put", message) end)

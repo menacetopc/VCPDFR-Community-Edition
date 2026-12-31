@@ -77,7 +77,9 @@ return function(M: any)
         for _, pl in M.places do
             local dx, dy = pl[2] - px, pl[3] - py
             local d2 = dx * dx + dy * dy
-            if d2 >= min2 and d2 <= max2 then
+            if d2 <= max2 and M.allowed ~= nil and not M.allowed(pl[2], pl[3]) then
+                continue -- the zone of another department (carriere/departments.luau)
+            elseif d2 >= min2 and d2 <= max2 then
                 table.insert(pool.far, { place = pl, d2 = d2 })
             elseif d2 >= 25 ^ 2 and d2 < min2 then
                 table.insert(pool.near, { place = pl, d2 = d2 })

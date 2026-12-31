@@ -43,7 +43,7 @@ return function(M: any)
             cases_ok = 0, cases_lost = 0, mistakes = 0, force = 0,
         }
     end
-    V.new_shift = new_shift -- another officer starts with a shift of their own (characters.luau)
+    V.new_shift = new_shift -- another department starts with a shift of its own (departments.luau)
     local s0 = store.get("shift")
     V.shift = if type(s0) == "table" and type(s0.xp) == "number" then s0 else new_shift()
 

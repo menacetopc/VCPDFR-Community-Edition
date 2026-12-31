@@ -1,13 +1,13 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-68 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+72 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
 | `vcpdfr.action` | `technique/api.luau` | other mods |
 | `vcpdfr.arrest` | `technique/api.luau` | other mods |
-| `vcpdfr.call` | `technique/api.luau` | `carriere/characters.luau` |
+| `vcpdfr.call` | `technique/api.luau` | `carriere/departments.luau` |
 | `vcpdfr.core.backup.drop` | `renforts/backup.luau` | `vcpdfr_core/backup.rs` |
 | `vcpdfr.core.backup.off` | `vcpdfr_core/backup.rs` | `renforts/backup.luau` |
 | `vcpdfr.core.backup.report` | `vcpdfr_core/backup.rs` | `renforts/backup.luau` |
@@ -29,10 +29,13 @@
 | `vcpdfr.core.locker.pumped` | `vcpdfr_core/locker.rs` | `carriere/locker.luau` |
 | `vcpdfr.core.locker.repair` | `carriere/locker.luau` | `vcpdfr_core/locker.rs` |
 | `vcpdfr.core.locker.reset` | `carriere/locker.luau` | `vcpdfr_core/locker.rs` |
+| `vcpdfr.core.mdt.career` | `vcpdfr_core/mdt/mod.rs` | `carriere/departments.luau` |
+| `vcpdfr.core.mdt.db` | `vcpdfr_core/mdt/mod.rs` | `carriere/departments.luau`, `radio/mdt.luau` |
 | `vcpdfr.core.mdt.do` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
 | `vcpdfr.core.mdt.open` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
 | `vcpdfr.core.mdt.photo` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
 | `vcpdfr.core.mdt.put` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
+| `vcpdfr.core.mdt.restore` | `carriere/departments.luau` | `vcpdfr_core/mdt/mod.rs` |
 | `vcpdfr.core.mdt.start` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
 | `vcpdfr.core.mdt.up` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
 | `vcpdfr.core.mdt.watched` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
@@ -54,6 +57,8 @@
 | `vcpdfr.core.yield.state` | `vcpdfr_core/yield.rs` | `gyrophares/yield.luau` |
 | `vcpdfr.core.yield.step` | `gyrophares/yield.luau` | `vcpdfr_core/yield.rs` |
 | `vcpdfr.custody` | `technique/api.luau` | other mods |
+| `vcpdfr.db` | other mods or nobody | `vcpdfr_core/mdt/file.rs` |
+| `vcpdfr.department` | `carriere/departments.luau` | other mods |
 | `vcpdfr.duty` | `technique/api.luau` | other mods |
 | `vcpdfr.evidence` | `controles/evidence.luau` | other mods |
 | `vcpdfr.gear.acquire` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
@@ -65,7 +70,6 @@
 | `vcpdfr.gear.weapon.cancel` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.weapon.done` | `vcpdfr_gear/main.cpp` | `technique/native.luau` |
 | `vcpdfr.mdt.report` | `radio/mdt.luau` | other mods |
-| `vcpdfr.officer` | `carriere/characters.luau` | other mods |
 | `vcpdfr.ready` | `technique/api.luau` | other mods |
 | `vcpdfr.search` | `controles/search.luau` | other mods |
 | `vcpdfr.stop` | `technique/api.luau` | other mods |

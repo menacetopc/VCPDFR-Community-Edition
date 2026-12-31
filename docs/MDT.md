@@ -7,7 +7,7 @@ A web page that belongs to your game: on the second screen, in a window beside t
 | Page | What it does |
 | --- | --- |
 | Overview | the call on offer with Accept and Decline, the current call, the driver license and the car of the person you stopped, quick actions |
-| Characters | your officers, each with name, badge, portrait, career and figures. Create, change and choose them here |
+| Career | Jason Duval in each department: rank, figures, the map of the patrol zones. Change department or reset the progress here |
 | Calls | every call with place, result and what happened during it |
 | Lookup | everybody whose papers you checked and every car whose plate was run, with record and history. Asks dispatch for a plate you see on the road |
 | Plate reader | reads the cars around you while you drive and speaks up for stolen cars and wanted owners |
@@ -22,16 +22,16 @@ The page speaks the language of the mod. An arrest report for a case earns a lit
 
 The page knows only what you found out: a name appears after the ID check, a car after its plate was run.
 
-## Characters
+## Career and patrol zones
 
-Up to eight officers, each with a career of their own: rank, experience, money, reputation, weapons, uniform, military service and figures for their whole life. What you played before belongs to the first one.
+You are always Jason Duval. Each of the 13 departments has a progress of its own, from Cadet to Captain: rank, experience, money, reputation, weapons, uniforms, military service and figures.
 
-- **Change** in the police computer or in the radio under "Duty and equipment", "Characters". Only off duty, without prisoners and with all evidence handed in.
-- **Name, badge, callsign and a note** are written in the police computer.
-- **Portrait:** stand in front of the camera in the game and press "Portrait from the game".
+- **Choose** at a station when you go on duty, in the radio under "Duty and equipment", "Department and career", or here. Only off duty, without prisoners and with all evidence handed in. The station of your first shift decides where you begin.
+- **Patrol zone:** the land nearer to the station of your department than to any other. Dispatch calls you only there. The Leonida Highway Patrol and SWAT duty have all of Leonida.
+- **Reset** one department or all of them. The last reset of a single one can be taken back.
 - **Shared by all:** the patrol cars of the garage, your settings, and the files of people and cars.
 
-The body in the game stays the one of Jason or Lucia. A character changes the uniform, not the face.
+What you played before belongs to the department of the uniform you wore.
 
 ## On the phone or tablet
 
@@ -41,7 +41,15 @@ Without that switch only your own PC can open the page. Nothing is sent to the i
 
 ## Your files
 
-Everything is in `scripts/vcpdfr_mdt/` in the game folder: `data.json` and the folder `photos`. Updates do not touch it. To start over, close the game and delete the folder. A photo shows the game window only. When Windows does not hand out the picture, a drawing takes its place.
+A database (SQLite) runs in the background as long as the game runs: `scripts/vcpdfr_mdt/vcpdfr.db`. It holds everything on this page and a copy of your careers. It works without the page too.
+
+- Once a day it makes a copy in the folder `backup`; the newest three stay.
+- If the database is damaged, it is kept under another name and the newest copy goes on.
+- If the save file of the mod is lost, your careers come back from the database by themselves.
+
+Photos are in the folder `photos`. Updates do not touch any of this. To start over, use the reset above; deleting the folder deletes the files of people and cases.
+
+A photo shows the game window only. When Windows does not hand out the picture, a drawing takes its place.
 
 ## Settings
 
@@ -49,9 +57,10 @@ In `settings.luau`, see [CUSTOMIZE.md](CUSTOMIZE.md):
 
 | Name | Default | Meaning |
 | --- | --- | --- |
-| `MDT_ON` | `true` | `false` turns the police computer off |
+| `MDT_ON` | `true` | `false` turns the page off. The database goes on |
 | `MDT_PORT` | `8765` | the number in the address. If it is taken, the next free one of ten is used |
 | `MDT_REPORT_XP` | `20` | experience for an arrest report |
+| `ZONES_ON` | `true` | `false`: calls everywhere, whatever the department |
 | `ALPR_EVERY_S`, `ALPR_RANGE_M` | `3`, `32` | how often and how far the plate reader looks |
 
 ## For authors

@@ -113,7 +113,7 @@ end
 SDK.Events = {}
 for _, name in { "OnOnDutyStateChanged", "OnCalloutDisplayed", "OnCalloutAccepted", "OnCalloutNotAccepted", "OnCalloutFinished",
     "OnPulloverStarted", "OnPulloverDriverStopped", "OnPulloverEnded", "OnPursuitStarted", "OnPursuitEnded",
-    "OnPedArrested", "OnPedFrisked", "OnPedPresentedId", "OnEvidenceDelivered", "OnVerdict", "OnOfficerChanged" } do
+    "OnPedArrested", "OnPedFrisked", "OnPedPresentedId", "OnEvidenceDelivered", "OnVerdict", "OnDepartmentChanged" } do
     SDK.Events[name] = setmetatable({ name = name, list = {} }, Event)
 end
 

@@ -22,6 +22,7 @@ const PAGE: &[(&str, &str, &[u8])] = &[
     ("/", "text/html; charset=utf-8", include_bytes!("../../web/index.html")),
     ("/app.js", "text/javascript; charset=utf-8", include_bytes!("../../web/app.js")),
     ("/reports.js", "text/javascript; charset=utf-8", include_bytes!("../../web/reports.js")),
+    ("/map.js", "text/javascript; charset=utf-8", include_bytes!("../../web/map.js")),
     ("/lang.js", "text/javascript; charset=utf-8", include_bytes!("../../web/lang.js")),
     ("/style.css", "text/css; charset=utf-8", include_bytes!("../../web/style.css")),
 ];

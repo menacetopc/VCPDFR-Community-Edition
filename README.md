@@ -74,11 +74,13 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Too little evidence for the crime: no charges and no reward, not even for the arrest. The same when the car burns with the evidence
 - After a shooting: secure weapons and cartridge cases at numbered markers and take a photo of the scene
 
-### Characters
+### 13 departments, 13 careers
 
-- Up to eight officers with name, badge, callsign and portrait
-- Each has a career of their own: rank, money, reputation, weapons, uniform and military service
-- Figures for their whole life, from arrests to cases won
+- You are Jason Duval. In each department you rise from Cadet to Captain on your own merit
+- Each has its rank, money, reputation, weapons and uniforms
+- Each has a patrol zone around its station, the Highway Patrol has all of Leonida
+- Change at the station, in the radio or in the police computer, reset one career or all
+- A database in the background keeps everything, with daily copies
 
 ### Police computer (MDT)
 

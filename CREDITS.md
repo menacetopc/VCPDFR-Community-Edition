@@ -22,4 +22,4 @@ The layout of the plugin SDK follows the API of [LSPD First Response](https://ww
 
 ## Police computer
 
-The idea of an external MDT that is fed by the game comes from [ReportsPlus](https://github.com/Guess1m/ReportsPlus) by Guess1m for LSPDFR. None of its code or pictures are used. The plugin uses the Rust libraries `serde_json`, `getrandom` (MIT or Apache-2.0) and `jpeg-encoder` ((MIT or Apache-2.0) and IJG). This software is based in part on the work of the Independent JPEG Group.
+The idea of an external MDT that is fed by the game comes from [ReportsPlus](https://github.com/Guess1m/ReportsPlus) by Guess1m for LSPDFR. None of its code or pictures are used. The plugin uses the Rust libraries `serde_json`, `getrandom` (MIT or Apache-2.0) and `rusqlite` (MIT) with SQLite (public domain), and `jpeg-encoder` ((MIT or Apache-2.0) and IJG). This software is based in part on the work of the Independent JPEG Group.

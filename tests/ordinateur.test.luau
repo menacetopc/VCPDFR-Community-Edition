@@ -51,6 +51,7 @@ local function world()
     function w.run(s) for _ = 1, math.ceil(s / 0.1 - 0.001) do V.update_mdt("me", 0.1) end end
     function w.up()
         vise.events.emit("vcpdfr.core.pong", "backup mdt voice")
+        vise.events.emit("vcpdfr.core.mdt.db", { careers = 0 })
         vise.events.emit("vcpdfr.core.mdt.up", { port = 8765, address = "", pin = "" })
         w.run(1)
     end

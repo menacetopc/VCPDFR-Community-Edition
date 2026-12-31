@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-516 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+520 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -172,11 +172,15 @@
 | `REP_GOOD` | `75` |  |
 | `REP` | `{ arrest_ok = 3, arrest_bad = -8, ticket_ok = 2, ticket_weak = 1, t...` |  |
 
-## `carriere/characters.luau`
+## `carriere/departments.luau`
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `OFFICERS_MAX` | `8` | all of VCPDFR has 64 KB to save in |
+| `OFFICER_NAME` | `"Jason Duval"` |  |
+| `ZONES_ON` | `true` | false: calls everywhere, whatever the department |
+| `ZONE_WAIT_S` | `6` | outside for this long before dispatch says so |
+| `CONFIRM_S` | `12` | a reset has to be confirmed within this time |
+| `DEPARTMENTS` | `{ { id = "vice_city", name = "Vice City Police Department", short =...` | uniforms: how the names in C.UNIFORMS begin (uniform.luau); station: C.BUILTIN_STATIONS (vcpdfr.luau) |
 
 ## `carriere/locker.luau`
 
@@ -519,7 +523,7 @@
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `MDT_ON` | `true` |  |
+| `MDT_ON` | `true` | false: no page. The database goes on, it keeps your progress |
 | `MDT_PORT` | `8765` | the next nine are tried as well |
 | `MDT_REPORT_XP` | `20` | for the arrest report of a case, once |
 | `MDT_SENDS` | `4` | messages a tick |

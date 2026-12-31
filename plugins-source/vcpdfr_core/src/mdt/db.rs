@@ -1,14 +1,16 @@
-//! The files of the police computer: people, cars, cases, evidence, calls, reports. One JSON file, kept in memory.
+//! The files of the police computer: people, cars, cases, evidence, calls, reports, and the careers in the
+//! departments. Kept in memory here, file.rs brings the changes to the disk.
 //! The game writes facts, the browser writes reports. Every change gets a number, so a browser asks only for what is new.
 use serde_json::{Map, Value, json};
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::collections::{HashMap, HashSet};
 
 /// Written by the game, with the most entries each may have; the ones untouched for longest go first.
 pub const FROM_GAME: &[(&str, usize)] =
-    &[("people", 600), ("cars", 600), ("cases", 400), ("evidence", 1500), ("calls", 400), ("log", 1200), ("shifts", 400), ("photos", 200), ("officers", 20)];
+    &[("people", 600), ("cars", 600), ("cases", 400), ("evidence", 1500), ("calls", 400), ("log", 1200), ("shifts", 400), ("photos", 200), ("departments", 40), ("careers", 40)];
 /// Written in the browser; never thrown away, but full at some point.
 pub const FROM_BROWSER: &[(&str, usize)] = &[("reports", 3000), ("notes", 500), ("layouts", 60)];
+/// Copies of the career for the game alone, no browser gets them.
+const PRIVATE: &str = "careers";
 /// The longest list inside one entry, such as the history of a person.
 const LIST: usize = 60;
 /// One entry of the browser as JSON text.
@@ -33,7 +35,8 @@ pub struct Db {
     live_changed: HashMap<String, u64>,
     parts: HashMap<String, Vec<Value>>,
     pub rev: u64,
-    pub dirty: bool,
+    /// (collection, id) of what is not on the disk yet
+    unsaved: HashSet<(String, String)>,
 }
 
 fn limit(of: &[(&str, usize)], name: &str) -> Option<usize> {
@@ -41,40 +44,67 @@ fn limit(of: &[(&str, usize)], name: &str) -> Option<usize> {
 }
 
 impl Db {
-    /// A file that cannot be read is kept beside the new one, nothing is lost silently.
-    pub fn load(path: &Path) -> (Db, Option<PathBuf>) {
-        let mut db = Db { rev: 1, ..Db::default() };
-        let Ok(text) = std::fs::read_to_string(path) else { return (db, None) };
-        match serde_json::from_str::<Value>(&text) {
-            Ok(Value::Object(file)) => {
-                for (name, entries) in file {
-                    let known = limit(FROM_GAME, &name).or(limit(FROM_BROWSER, &name)).is_some();
-                    if let (true, Value::Object(entries)) = (known, entries) {
-                        for id in entries.keys() {
-                            db.changed.insert(format!("{name}\n{id}"), 1);
-                        }
-                        db.all.insert(name, entries);
-                    }
-                }
-                (db, None)
-            }
-            _ => {
-                let aside = path.with_file_name(format!("data-damaged-{}.json", now_ms()));
-                let moved = std::fs::rename(path, &aside).is_ok();
-                (db, moved.then_some(aside))
-            }
+    pub fn empty() -> Db {
+        Db { rev: 1, ..Db::default() }
+    }
+
+    /// From the disk: nothing to save again. Collections nobody knows any more are left out.
+    pub fn insert_loaded(&mut self, name: &str, id: &str, value: Value) {
+        if limit(FROM_GAME, name).or(limit(FROM_BROWSER, name)).is_some() && value.is_object() {
+            self.changed.insert(format!("{name}\n{id}"), 1);
+            self.all.entry(name.to_owned()).or_default().insert(id.to_owned(), value);
         }
     }
 
-    pub fn text(&self) -> String {
-        let file: Map<String, Value> = self.all.iter().map(|(name, entries)| (name.clone(), Value::Object(entries.clone()))).collect();
-        Value::Object(file).to_string()
+    /// The text file of the first version.
+    pub fn import(&mut self, text: &str) -> bool {
+        let Ok(Value::Object(file)) = serde_json::from_str::<Value>(text) else { return false };
+        for (name, entries) in file {
+            if let Value::Object(entries) = entries {
+                for (id, value) in entries {
+                    self.insert_loaded(&name, &id, value);
+                    if self.get(&name, &id).is_some() {
+                        self.unsaved.insert((name.clone(), id));
+                    }
+                }
+            }
+        }
+        true
+    }
+
+    /// What file.rs has to write. None: the entry is gone.
+    pub fn take_changes(&mut self) -> Vec<(String, String, Option<String>)> {
+        let list = std::mem::take(&mut self.unsaved);
+        list.into_iter()
+            .map(|(name, id)| {
+                let text = self.get(&name, &id).map(Value::to_string);
+                (name, id, text)
+            })
+            .collect()
+    }
+
+    /// The disk did not take them: once more later.
+    pub fn give_back(&mut self, changes: Vec<(String, String, Option<String>)>) {
+        self.unsaved.extend(changes.into_iter().map(|(name, id, _)| (name, id)));
+    }
+
+    /// The careers for a game that has lost its own: (department, field, value)
+    pub fn careers(&self) -> Vec<(String, String, Value)> {
+        let mut out = Vec::new();
+        for (id, entry) in self.all.get(PRIVATE).into_iter().flatten() {
+            for (key, value) in entry.as_object().into_iter().flatten() {
+                if key != "created" && key != "changed" {
+                    out.push((id.clone(), key.clone(), value.clone()));
+                }
+            }
+        }
+        out
     }
 
     fn touch(&mut self, name: &str, id: &str) {
         self.rev += 1;
         self.changed.insert(format!("{name}\n{id}"), self.rev);
-        self.dirty = true;
+        self.unsaved.insert((name.to_owned(), id.to_owned()));
     }
 
     pub fn get(&self, name: &str, id: &str) -> Option<&Value> {
@@ -229,7 +259,9 @@ impl Db {
             self.live.iter().filter(|(key, _)| self.live_changed.get(*key).is_some_and(|c| *c > rev)).map(|(k, v)| (k.clone(), v.clone())).collect();
         let mut entries = Vec::new();
         for (key, _) in self.changed.iter().filter(|(_, c)| **c > rev) {
-            if let Some((name, id)) = key.split_once('\n') {
+            if let Some((name, id)) = key.split_once('\n')
+                && name != PRIVATE
+            {
                 let entry = self.get(name, id).cloned().unwrap_or(Value::Null);
                 if !(entry.is_null() && rev == 0) {
                     entries.push(json!([name, id, entry]));
@@ -311,21 +343,12 @@ mod tests {
     }
 
     #[test]
-    fn saved_and_loaded_a_damaged_file_is_kept() {
-        let dir = std::env::temp_dir().join(format!("vcpdfr-mdt-db-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let path = dir.join("data.json");
-        let mut db = Db::default();
-        put(&mut db, "cars", "ABC D12", json!({ "owner": "Bo" }));
-        std::fs::write(&path, db.text()).unwrap();
-        let (db, aside) = Db::load(&path);
-        assert!(aside.is_none());
-        assert_eq!(db.get("cars", "ABC D12").unwrap()["owner"], "Bo");
-        assert_eq!(db.since(0)["entries"].as_array().unwrap().len(), 1);
-        std::fs::write(&path, "{ broken").unwrap();
-        let (db, aside) = Db::load(&path);
-        assert_eq!(db.count("cars"), 0);
-        assert_eq!(std::fs::read_to_string(aside.unwrap()).unwrap(), "{ broken");
-        std::fs::remove_dir_all(&dir).unwrap();
+    fn careers_are_for_the_game_only() {
+        let mut db = Db::empty();
+        assert!(put(&mut db, "careers", "o1", json!({ "xp": { "v": 900 } })));
+        assert_eq!(db.since(0)["entries"], json!([]));
+        assert_eq!(db.careers(), [("o1".to_string(), "xp".to_string(), json!({ "v": 900 }))]);
+        assert_eq!(db.save("careers", "o1", json!({})), Err("not_allowed"));
+        assert_eq!(db.take_changes().len(), 1);
     }
 }

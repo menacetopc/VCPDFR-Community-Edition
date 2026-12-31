@@ -639,6 +639,7 @@ return function(M: any)
             repeat
                 V.uniform_pick = (V.uniform_pick - 1 + dir) % #C.UNIFORMS + 1
             until not C.UNIFORMS[V.uniform_pick].swat_only and model_of(V.uniform_pick, sex) ~= nil
+                and (V.uniform_allowed == nil or V.uniform_allowed(V.uniform_pick)) -- carriere/departments.luau
             V.pieces = {}
             store.set("uniform_pick", V.uniform_pick)
         else

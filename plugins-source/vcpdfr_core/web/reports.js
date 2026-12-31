@@ -26,12 +26,12 @@ function fieldsOf(type) {
 
 // What the game already knows goes into a new report. `from`: { case, person, car }
 function prefill(type, from) {
-  const now = new Date(), me = officer() || {}, s = live("state") || {}, shift = live("shift") || {};
+  const now = new Date(), me = department(), s = live("state") || {}, shift = live("shift") || {};
   const file = from.case && entry("cases", from.case);
   const person = from.person || file?.name || s.stop?.name || "";
   const things = file ? evidenceOf(file) : all("evidence").filter((e) => person && e.who === person);
   return {
-    officer: [me.name, me.badge].filter(Boolean).join(", "), date: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`, time: `${two(now.getHours())}:${two(now.getMinutes())}`,
+    officer: "Jason Duval" + (me ? `, ${me.rank}, ${me.name}` : ""), date: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`, time: `${two(now.getHours())}:${two(now.getMinutes())}`,
     place: placeName(file?.area || s.area), person, car: from.car || s.stop?.plate || "", case: from.case || "",
     charges: file ? arr(file.charges).map((c) => c.text).join("\n") : "", found: things.map((e) => e.name).join("\n"),
     arrests: shift.arrests ?? "", citations: shift.citations ?? "", pursuits: shift.pursuits ?? "",

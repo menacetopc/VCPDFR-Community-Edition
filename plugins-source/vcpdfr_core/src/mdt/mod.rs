@@ -1,12 +1,15 @@
 //! The police computer (MDT) in the browser: a small web server in the game, fed by scripts/lib/vcpdfr/radio/mdt.luau.
 //!
-//! vcpdfr.core.mdt.start {port}   -> vcpdfr.core.mdt.up {port, address, pin} each time one of them changes
+//! vcpdfr.core.mdt.start {port, serve} -> vcpdfr.core.mdt.db {careers} when the database is open (careers: departments in it),
+//!                                    vcpdfr.core.mdt.up {port, address, pin} each time one of them changes. serve=false: no page
+//! vcpdfr.core.mdt.restore           -> vcpdfr.core.mdt.career {id, key, value} for each saved value, then {done=true}
 //! vcpdfr.core.mdt.put {op, ...}     one fact, see db.rs
 //! vcpdfr.core.mdt.photo {id}        takes a picture, the entry "photos" says whether it worked
 //! vcpdfr.core.mdt.open              opens the page in the player's browser
 //! vcpdfr.core.mdt.watched {on}   <- somebody has the page open, or no longer
 //! vcpdfr.core.mdt.do {n, id, value} <- an order from the page; the game checks it like a press on the radio
 pub mod db;
+pub mod file;
 pub mod photo;
 pub mod server;
 use crate::common::*;
@@ -28,30 +31,25 @@ pub struct State {
     watched: bool,
     wait: f64,
     notes: Vec<String>,
+    /// Departments in the database, told once.
+    careers: Option<usize>,
+    /// What the game asked back, a few each tick.
+    back: Vec<String>,
 }
 
-const SAVE_EVERY: Duration = Duration::from_secs(4);
-
-/// Written beside the old file first: a crash in between leaves one of them whole.
-pub fn write(path: &std::path::Path, text: &str) -> std::io::Result<()> {
-    let fresh = path.with_extension("new");
-    std::fs::write(&fresh, text)?;
-    std::fs::rename(&fresh, path)
-}
+const SAVE_EVERY: Duration = Duration::from_secs(2);
 
 /// Saves in the background until the end, and once more then.
-fn keep(shared: &Shared, path: &std::path::Path, stop: &std::sync::atomic::AtomicBool) {
+fn keep(shared: &Shared, mut file: file::File, folder: &std::path::Path, stop: &std::sync::atomic::AtomicBool) {
+    let _ = file.back_up(folder);
     let mut last = Instant::now();
     loop {
         let end = stop.load(SeqCst);
         if end || last.elapsed() >= SAVE_EVERY {
             last = Instant::now();
-            let text = {
-                let mut db = lock(&shared.db);
-                std::mem::take(&mut db.dirty).then(|| db.text())
-            };
-            if text.is_some_and(|t| write(path, &t).is_err()) {
-                lock(&shared.db).dirty = true; // the disk is full or busy: the next round tries again
+            let changes = lock(&shared.db).take_changes();
+            if !changes.is_empty() && file.write(&changes).is_err() {
+                lock(&shared.db).give_back(changes); // the disk is full or busy: the next round tries again
             }
         }
         if end {
@@ -64,9 +62,10 @@ fn keep(shared: &Shared, path: &std::path::Path, stop: &std::sync::atomic::Atomi
 static STOP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 impl State {
-    fn start(&mut self, port: u16) {
-        if self.shared.is_some() {
+    fn start(&mut self, port: u16, serve: bool) {
+        if let Some(shared) = &self.shared {
             self.told.clear(); // the script was reloaded: tell it again
+            self.careers = Some(lock(&shared.db).count("careers"));
             return;
         }
         let Some(scripts) = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.join("scripts"))) else { return };
@@ -76,16 +75,22 @@ impl State {
             self.notes.push("mdt: cannot create scripts\\vcpdfr_mdt".into());
             return;
         }
-        let file = self.folder.join("data.json");
-        let (db, damaged) = db::Db::load(&file);
-        if let Some(aside) = damaged {
-            self.notes.push(format!("mdt: data.json could not be read, kept as {}", aside.file_name().unwrap_or_default().to_string_lossy()));
-        }
+        let (file, db, notes) = match file::File::open(&self.folder) {
+            Ok(open) => open,
+            Err(why) => {
+                self.notes.push(format!("database: cannot be opened: {why}"));
+                return;
+            }
+        };
+        self.notes.extend(notes);
+        self.careers = Some(db.count("careers"));
         let shared = Shared::new(db, scripts.join("vcpdfr").join("items"), photos);
         STOP.store(false, SeqCst);
-        let (a, b) = (shared.clone(), shared.clone());
-        self.threads.push(std::thread::spawn(move || server::run(&a, port)));
-        self.threads.push(std::thread::spawn(move || keep(&b, &file, &STOP)));
+        let (a, b, folder) = (shared.clone(), shared.clone(), self.folder.clone());
+        if serve {
+            self.threads.push(std::thread::spawn(move || server::run(&a, port)));
+        }
+        self.threads.push(std::thread::spawn(move || keep(&b, file, &folder, &STOP)));
         self.shared = Some(shared);
     }
 
@@ -130,7 +135,7 @@ impl crate::Module for State {
     }
 
     fn events(&self) -> &'static [&'static str] {
-        &["vcpdfr.core.mdt.start", "vcpdfr.core.mdt.put", "vcpdfr.core.mdt.photo", "vcpdfr.core.mdt.open"]
+        &["vcpdfr.core.mdt.start", "vcpdfr.core.mdt.put", "vcpdfr.core.mdt.photo", "vcpdfr.core.mdt.open", "vcpdfr.core.mdt.restore"]
     }
 
     fn resolve(&mut self, _host: &Host) -> Result<(), &'static str> {
@@ -142,13 +147,21 @@ impl crate::Module for State {
         match name {
             "vcpdfr.core.mdt.start" => {
                 let port = value["port"].as_u64().and_then(|p| u16::try_from(p).ok()).filter(|p| *p >= 1024).unwrap_or(8765);
-                self.start(port);
+                self.start(port, value["serve"] != false);
             }
             "vcpdfr.core.mdt.put" => {
                 if let Some(shared) = &self.shared
                     && !lock(&shared.db).message(&value)
                 {
                     log(host, &format!("vcpdfr_core: mdt: not understood: {}", text.chars().take(120).collect::<String>()));
+                }
+            }
+            "vcpdfr.core.mdt.restore" => {
+                if let Some(shared) = &self.shared {
+                    let all = lock(&shared.db).careers();
+                    self.back = std::iter::once(json!({ "done": true }).to_string())
+                        .chain(all.into_iter().map(|(id, key, value)| json!({ "id": id, "key": key, "value": value }).to_string()))
+                        .collect(); // taken from the end
                 }
             }
             "vcpdfr.core.mdt.photo" => self.photo(value["id"].as_str().unwrap_or("")),
@@ -166,6 +179,14 @@ impl crate::Module for State {
             log(host, &format!("vcpdfr_core: {note}"));
         }
         let Some(shared) = &self.shared else { return };
+        if let Some(n) = self.careers.take() {
+            send(host, "vcpdfr.core.mdt.db", &json!({ "careers": n }).to_string());
+        }
+        for _ in 0..4 {
+            if let Some(text) = self.back.pop() {
+                send(host, "vcpdfr.core.mdt.career", &text);
+            }
+        }
         if let Some(order) = lock(&shared.orders).pop_front() {
             send(host, "vcpdfr.core.mdt.do", &order);
         }

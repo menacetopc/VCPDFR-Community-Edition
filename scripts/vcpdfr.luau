@@ -1914,6 +1914,7 @@ function V.fmt_dist(m: number): string
 end
 
 V.dispatch_rotation = require("vcpdfr/missions/dispatch_rotation")({
+    allowed = function(x: number, y: number): boolean return V.in_zone == nil or V.in_zone(x, y) end,
     places = V.places, position = pos, min_distance = C.CALL_MIN_M, max_distance = C.CALL_MAX_M,
     weight = function(k, night) return V.kind_weight(k, night) * V.rep_weight(k) end,
     load = function() return V.store.get("dispatch_rotation") end,
@@ -2334,7 +2335,7 @@ local function set_duty(me: string, on: boolean)
         if V.duty_mode == "swat" then
             banner("EN SERVICE SWAT", "Appels a haut risque. Kit NOOSE a l'armurerie, vehicules SWAT au garage.", 4)
         else
-            banner("EN SERVICE", rank .. " " .. (string.match(V.officer.name, "(%S+)$") or "") .. ", vous etes en patrouille. Sante, protection et munitions reapprovisionnees.", 3)
+            banner("EN SERVICE - " .. V.department.short, rank .. " Duval, vous etes en patrouille. Sante, protection et munitions reapprovisionnees.", 3)
         end
         V.say({ "j_on_duty", "on_duty" })
     else
@@ -2403,15 +2404,23 @@ local function toggle_duty(me: string, mode: string?)
             set_duty(me, false)
         end
     elseif mode ~= nil then
+        V.start_career(stations[(nearest_station(me)) or 0]) -- the first shift ever: the station decides the department
         V.duty_mode = mode
         set_duty(me, true)
     -- not V.talk_open: a menu the game closed by itself leaves it on, and the duty key did nothing from then on
     elseif V.radio_may_open_dialog() or (V.panel == nil and not V.ui_busy and not GameUI.is_menu_open()) then
-        local ok, err = V.radio_dialog("PRISE DE SERVICE", { "Patrouille classique", "Patrouille SWAT" }, {
+        -- the station of another department: go on duty there with the career you have there
+        local rows, other = { "Patrouille classique", "Patrouille SWAT" }, V.department_at(stations[(nearest_station(me)) or 0])
+        if other ~= nil and other.id ~= V.department.id and not V.career_fresh() then table.insert(rows, "Changer de service : " .. other.name) end
+        local ok, err = V.radio_dialog("PRISE DE SERVICE", rows, {
             return_to = "duty",
             valid = function() return not on_duty and near_station(me) end,
             on_select = function(index: number)
                 V.duty_menu_open, V.talk_open = false, false
+                if index == 3 then
+                    if V.change_department(other.id) then want_duty = true end -- asks again, now for that department
+                    return
+                end
                 V.duty_mode_pick = if index == 2 then "swat" else "patrol"
             end,
             on_cancel = function()
@@ -3123,6 +3132,10 @@ local function update_dispatch(dt: number)
         if requested then hint("CENTRAL", "Deposez d'abord les preuves au commissariat.", 5) end
         return
     end
+    if not V.in_zone(pos(player_ped() or "")) then -- the zone of another department, they have their own people
+        if requested then hint("CENTRAL", "Vous etes hors de votre zone de patrouille.", 5) end
+        return
+    end
     next_callout -= dt
     if next_callout <= 0 then
         local me = player_ped()
@@ -3270,7 +3283,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
     action = function(id: string, value: any, me: string): string?
         if string.sub(id, 1, 4) == "mil_" then return V.mil_action(id, value, me) end
         if id == "custom" then return V.custom_action(value, me) end
-        if id == "officer" or id == "officer_new" then return V.officer_action(id, value) end
+        if id == "department" or id == "career_reset" or id == "career_undo" then return V.career_action(id, value) end
         local mine, note = V.central_action(id, value, me)
         if mine then return note end
         if id=="roadblock" or id=="roadblock_clear" or id=="air" or id=="dismiss_units" or id=="availability" or id=="read_transmission" then return V.extra_radio_action(id,value,me)
@@ -4243,7 +4256,7 @@ do
     end)
 end
 -- The police computer in the browser. Last, so that it hears what every other module reports: lib/vcpdfr/radio/mdt.luau
-require("vcpdfr/radio/mdt")({ C = C, V = V, log = log, hint = hint, valid = valid, vehicle_of = vehicle_of, driver_of = driver_of, dist_between = dist_between,
+require("vcpdfr/radio/mdt")({ C = C, V = V, log = log, pos = pos, hint = hint, valid = valid, vehicle_of = vehicle_of, driver_of = driver_of, dist_between = dist_between,
     nearby_vehicles = nearby_vehicles, rand_int = rand_int, add_xp = add_xp, on_duty = function() return on_duty end, stop = function() return stop end,
     offer = function() return offer end })
 -- other mods: their orders in, our news out; modules of the player
@@ -4257,8 +4270,9 @@ local plugin_kit = { C = C, V = V, log = log, hint = hint, call = call, valid = 
     on_duty = function() return on_duty end, stop = function() return stop end, offer = function() return offer end, prisoners = function() return prisoners end }
 require("vcpdfr/technique/plugins")(plugin_kit)
 require("vcpdfr/technique/plugin_world")(plugin_kit)
--- Several officers, each with a career: lib/vcpdfr/carriere/characters.luau
-require("vcpdfr/carriere/characters")({ C = C, V = V, log = log, hint = hint, pick = pick, rand_int = rand_int, xp = function() return xp end,
+-- One career for each department, and the copy in the database: lib/vcpdfr/carriere/departments.luau
+require("vcpdfr/carriere/departments")({ C = C, V = V, log = log, hint = hint, xp = function() return xp end,
+    position = function() if V.tick_me == nil then return nil, nil end return pos(V.tick_me) end,
     rank = function() return (rank_of(xp)) end, rank_of = function(n: number) return (rank_of(n)) end, on_duty = function() return on_duty end, prisoners = function() return prisoners end,
     set_career = function(c: any) xp, arrests, citations, pursuits_won = c.xp, c.arrests, c.citations, c.pursuits_won end })
 -- VISE allows eight tick routines. Ours share four; the others belong to modules and plugins, so nothing of theirs can stop us.
@@ -4266,7 +4280,7 @@ vise.on_tick(MT.watch("military", function(dt: number)
     V.mil_tick(dt)
     V.update_api(dt)
     if V.update_mdt ~= nil then V.update_mdt(V.tick_me, dt) end
-    V.update_officers(dt)
+    V.update_careers(dt)
 end))
 vise.on_tick(MT.watch("custom", function(dt: number)
     V.custom_tick(V.tick_me, dt)

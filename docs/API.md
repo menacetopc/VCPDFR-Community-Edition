@@ -33,7 +33,7 @@ Call them with `vise.exports.call(name, ...)`.
 | `vcpdfr.request_callout` | id | `true` when the call starts. Needs an officer on duty without a call |
 | `vcpdfr.register_action` | id, title, text | `true`. Adds a row to the radio page "Extensions"; choosing it sends the event `vcpdfr.action` |
 | `vcpdfr.setting` | name | a [setting](reference/SETTINGS.md): number, text or yes/no |
-| `vcpdfr.officer` | - | the character being played: `{ id, name, badge, callsign, rank, xp, figures }` |
+| `vcpdfr.career` | - | `{ name, department, department_name, rank, xp, money, reputation, figures }` |
 | `vcpdfr.mdt` | - | `{ running, url, watched }`: the [police computer](MDT.md), its address, whether somebody has it open |
 | `vcpdfr.mdt_message` | title, text | `true`. A line in the journal of the police computer, with a notice |
 | `vcpdfr.notify` | title, text, seconds (2 to 15) | `false` when four messages are already waiting |
@@ -47,7 +47,7 @@ Call them with `vise.exports.call(name, ...)`.
 | `call`, `call_title` | the call on offer or under way, missing without one |
 | `rank`, `xp`, `money`, `reputation` | the career |
 | `prisoners` | how many are in custody |
-| `officer`, `officer_name` | the character being played |
+| `department`, `department_name` | the department being played |
 
 ### `vcpdfr.health`
 
@@ -115,7 +115,7 @@ Listen with `vise.events.on(name, function(p) ... end)`. The state is compared f
 | `vcpdfr.arrest` | `name`, `call` | somebody is put in handcuffs |
 | `vcpdfr.search` | `name`, `items`, `result` | a search is finished. `items` are the names of the pictures, separated by spaces, `result` is `"legal"` or `"illegal"` |
 | `vcpdfr.evidence` | `items`, `count` | evidence was handed in at the station |
-| `vcpdfr.officer` | `id`, `name`, `before` | the player changed the character |
+| `vcpdfr.department` | `id`, `name`, `rank`, `xp` | the player changed the department, or reset or restored a career |
 | `vcpdfr.mdt.report` | `id`, `type`, `title`, `case` | the player filed a report in the police computer |
 | `vcpdfr.action` | `id` | the player chose your row in the radio |
 | `vcpdfr.custody` | `prisoners`, `before` | a prisoner comes or goes |

@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-87 modules, 550 shared functions.
+87 modules, 553 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -202,24 +202,27 @@ VCPDFR: police work with consequences. Part of vcpdfr.luau (moved out to stay un
 | `shift_report()` | --------------------------------------------------------------------- Shift report: the card of lib/vcpdfr/affichage/screens.luau, a text notice without the UI kit --------------------------------------------------------------------- |
 | `note(event: string, a: any, b: any)` |  |
 
-## `carriere/characters.luau`
+## `carriere/departments.luau`
 
-VCPDFR: characters. Each officer has a name, a badge and a career of their own: rank, money, reputation, weapons, uniform, military service and figures for their whole life. The one you play uses the saved values every module knows ("xp", "duty_pay" ...). Changing puts them aside as "officer_<id>" and brings back those of the other one, so no module has to know that there are several. What was there before this module belongs to the first officer. Changed off duty only: in the radio (page "officers") or in the police computer, where names are written. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+VCPDFR: the career of Jason Duval, one for each department. Whoever starts in Vice Beach is a Cadet there, no matter what he is in Vice City: rank, money, reputation, weapons, uniform and the figures belong to the department. Each department has a patrol zone: the land nearer to its station than to any other. Dispatch calls only there. The Highway Patrol has all of Leonida, and so has SWAT duty. The department on duty uses the saved values every module knows ("xp", "duty_pay" ...). Changing puts them aside as "career_<id>" and brings back those of the other, so no module has to know that there are several. Everything is copied into the database of vcpdfr_core (plugins-source/vcpdfr_core/src/mdt/file.rs) a moment later. When the save file of the mod is gone, the careers come back from there. Changed and reset off duty only: at a station when going on duty, in the radio, or in the police computer. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
 | Function | What it does |
 | --- | --- |
-| `officer_refusal(): string?` | nil: possible now. Else the reason, in words for the player |
-| `change_officer(id: any): (boolean, string)` |  |
-| `create_officer(v: any?): (boolean, string)` |  |
-| `edit_officer(id: any, v: any): (boolean, string)` |  |
-| `remove_officer(id: any): (boolean, string)` |  |
-| `officer_card(): any` | for other mods and plugins: a copy, changing it changes nothing |
+| `change_department(id: any): (boolean, string)` |  |
+| `career_fresh(): boolean return all.fresh == true end` |  |
+| `start_career(station: any)` |  |
+| `zone_at(x: number, y: number): string?` |  |
+| `in_zone(x: number?, y: number?): boolean` | does the department being played answer calls here? |
+| `reset_career(id: any): (boolean, string)` | --------------------------------------------------------------------- Starting again --------------------------------------------------------------------- id of a department, or "all". The last single one can be taken back. |
+| `undo_reset(): (boolean, string)` |  |
+| `career_card(): any` | for other mods and plugins: a copy, changing it changes nothing |
+| `uniform_allowed(i: number): boolean return owner[i] == nil or owner[i] == all.active end` | the locker offers the uniforms of the department (uniform.luau) |
 | `note(event: string, a: any, b: any)` |  |
 | `tell(what: string, ...: any)` |  |
-| `officer_rows(category: string, _s: any, row: any): { any }` | --------------------------------------------------------------------- Radio --------------------------------------------------------------------- |
-| `officer_action(id: string, value: any): string` |  |
-| `show_officers()` |  |
-| `update_officers(dt: number)` |  |
+| `career_rows(category: string, _s: any, row: any): { any }` |  |
+| `career_action(id: string, value: any): string` |  |
+| `show_careers()` |  |
+| `update_careers(dt: number)` |  |
 
 ## `carriere/locker.luau`
 
@@ -995,7 +998,7 @@ VCPDFR: driver types on top of the mood (V.roll_mood) and the persona (talk.luau
 
 ## `technique/api.luau`
 
-VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, officer, mdt, mdt_message vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.officer, vcpdfr.mdt.report Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
+VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, career, mdt, mdt_message vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.department, vcpdfr.mdt.report Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
 
 | Function | What it does |
 | --- | --- |

@@ -56,12 +56,14 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The phone can open it with the PIN
 - [ ] The game runs as smoothly as before with the page open
 
-## Characters
+## Departments and database
 
-- [ ] The career so far belongs to the first character
-- [ ] Create, name and choose a second one: starts as Cadet with $750 and the standard uniform
-- [ ] Back to the first: rank, money, weapons and uniform are as before, also after a restart
-- [ ] The portrait is a real picture
+- [ ] The career so far belongs to the department of the uniform
+- [ ] At another station the duty menu offers its department: Cadet, $750, its uniform
+- [ ] Back again: rank, money, weapons and uniform are as before, also after a restart
+- [ ] Reset one department and take it back
+- [ ] Leaving the zone: one message, no calls. Coming back: calls again
+- [ ] `scripts/vcpdfr_mdt/vcpdfr.db` appears and grows
 
 ## Plugins
 

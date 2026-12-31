@@ -18,12 +18,12 @@ return function(M: any)
         dim = { 128, 138, 104, 1 }, cyan = { 255, 190, 84, 1 }, green = { 172, 214, 98, 1 }, amber = { 255, 190, 84, 1 },
     }
     local categories = {
-        officers = "PERSONNAGES", officer_stats = "STATISTIQUES", custom = "EXTENSIONS", central = "CENTRAL ET MISSIONS", citizen = "INTERACTION CITOYEN",
+        careers = "SERVICE ET CARRIERE", career_stats = "STATISTIQUES", career_reset = "EFFACER LA PROGRESSION", custom = "EXTENSIONS", central = "CENTRAL ET MISSIONS", citizen = "INTERACTION CITOYEN",
         support = "RENFORTS ET SECOURS", duty = "SERVICE ET EQUIPEMENT",
         vehicle = "VEHICULE", settings = "PARAMETRES", bindings = "RACCOURCIS CLAVIER", pads = "RACCOURCI MANETTE",
         missions = "CHOISIR UNE MISSION", codes = "CODES RADIO", orders = "ORDRES AU SUSPECT", languages = "LANGUES", voices = "LANGUE DES VOIX", transmissions = "TRANSMISSIONS RADIO",
     }
-    local parents = { officers = "duty", officer_stats = "officers", languages = "settings", voices = "settings", bindings = "settings", pads = "settings", missions = "central", codes = "central", orders = "citizen", transmissions = "central" }
+    local parents = { careers = "duty", career_stats = "careers", career_reset = "careers", languages = "settings", voices = "settings", bindings = "settings", pads = "settings", missions = "central", codes = "central", orders = "citizen", transmissions = "central" }
     for id, title in V.central_titles or {} do categories[id] = title end
     for id, title in V.mil_titles or {} do categories[id] = title end
     for id, parent in V.central_parents or {} do parents[id] = parent end
@@ -136,7 +136,7 @@ return function(M: any)
                 row(if s.duty then "Quitter le service" else "Prendre son service", "duty",
                     if s.duty then "Terminer la patrouille et consulter le bilan." else "Choisir patrouille classique ou SWAT au poste.",
                     s.duty or (s.station and not s.mil)),
-                row("Personnages", "page", "Changer de personnage, chacun a sa carriere.", V.officer_rows ~= nil, "officers", if V.officer ~= nil then V.officer.badge else nil),
+                row("Service et carriere", "page", "Changer de service, chacun a sa progression.", V.career_rows ~= nil, "careers", if V.department ~= nil then V.department.short else nil),
                 row("Vestiaire", "locker", "Uniformes, protection, munitions et soins.", s.duty and s.station),
                 row("Armurerie", "armory", "Equiper et personnaliser les armes de service.", s.duty and s.station and not s.in_car),
                 row("Garage de police", "garage", "Choisir un vehicule ou rejoindre le garage.", s.duty and not s.in_car),
@@ -210,7 +210,7 @@ return function(M: any)
     -- the pages above, with the services of radio/central.luau at their end (the advice on top of the first page)
     local function rows_for(category: string, s: any): { any }
         if category == "custom" then return V.custom_rows(s, row) end
-        if (category == "officers" or category == "officer_stats") and V.officer_rows ~= nil then return V.officer_rows(category, s, row) end
+        if string.sub(category, 1, 6) == "career" and V.career_rows ~= nil then return V.career_rows(category, s, row) end
         local list = own_rows(category, s)
         if category == "root" and list ~= nil and V.custom_rows ~= nil and #V.custom_rows(s, row) > 0 then
             table.insert(list, row("Extensions", "page", "Actions de vos propres modules et d'autres mods.", true, "custom"))

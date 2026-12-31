@@ -72,11 +72,17 @@ While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a n
 
 `missions/crime_scene.luau` adds what a shooting leaves behind: the weapons of the suspects, cartridge cases where the officer fired, and a photo.
 
-## Characters
+## Departments and careers
 
-`carriere/characters.luau`. The officer being played uses the saved values every module knows. A change puts them aside as `officer_<id>` and brings back those of the other, then tells the modules that keep a copy. So a new value that belongs to an officer only has to go into `KEYS` there, and into `take_over` when a module holds it in memory.
+`carriere/departments.luau`. The department being played uses the saved values every module knows. A change puts them aside as `career_<id>` and brings back those of the other, then tells the modules that keep a copy. So a new value that belongs to a career only has to go into `KEYS` there, and into `take_over` when a module holds it in memory.
 
 The order of writing protects the career: first the copy, then the mark `loading`, then the values. When the game stops in between, the next start finishes the change.
+
+A patrol zone needs no borders: `V.zone_at` finds the nearest station. Dispatch leaves out places outside (`allowed` in `missions/dispatch_rotation.luau`). `tools/build-map.py` turns the same places into the map of the police computer.
+
+## Database
+
+`mdt/file.rs` in `vcpdfr_core`: SQLite, one table with a row for each entry, only what changed is written, in one transaction. `mdt/db.rs` holds the same in memory for the page. The script stays the owner of the careers and copies them one value at a time (`copy_next`), because a start of the mod cannot wait for a plugin. Only when the script has nothing saved does it ask the database (`vcpdfr.core.mdt.restore`).
 
 ## Plugins
 

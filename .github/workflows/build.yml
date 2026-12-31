@@ -30,7 +30,10 @@ jobs:
           "VERSION=$version" >> $env:GITHUB_ENV
 
       - name: Reference pages are up to date
-        run: python tools/build-reference.py --check
+        run: |
+          python tools/build-reference.py --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/build-map.py --check
 
       - name: Fetch VISE and check it
         shell: pwsh
