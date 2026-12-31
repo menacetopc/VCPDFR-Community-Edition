@@ -16,6 +16,7 @@ tools/*
 !tools/build-brand.py
 !tools/build-reference.py
 !tools/build-items.py
+!tools/build-map.py
 scripts/vcpdfr/voice/lengths.txt
 scripts/vcpdfr/voice/*/lengths.txt
 
