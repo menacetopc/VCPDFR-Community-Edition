@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-57 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+65 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
@@ -29,8 +29,15 @@
 | `vcpdfr.core.locker.pumped` | `vcpdfr_core/locker.rs` | `carriere/locker.luau` |
 | `vcpdfr.core.locker.repair` | `carriere/locker.luau` | `vcpdfr_core/locker.rs` |
 | `vcpdfr.core.locker.reset` | `carriere/locker.luau` | `vcpdfr_core/locker.rs` |
+| `vcpdfr.core.mdt.do` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
+| `vcpdfr.core.mdt.open` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
+| `vcpdfr.core.mdt.photo` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
+| `vcpdfr.core.mdt.put` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
+| `vcpdfr.core.mdt.start` | `radio/mdt.luau` | `vcpdfr_core/mdt/mod.rs` |
+| `vcpdfr.core.mdt.up` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
+| `vcpdfr.core.mdt.watched` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
 | `vcpdfr.core.ping` | `gyrophares/yield.luau`, `radio/voice.luau`, `renforts/backup.luau`, `renforts/group.luau` and 2 more | `vcpdfr_core/lib.rs`, `vcpdfr_gear/main.cpp`, `vcpdfr_ui/lib.rs` |
-| `vcpdfr.core.pong` | `vcpdfr_core/lib.rs` | `carriere/locker.luau`, `garage/shop.luau`, `gyrophares/yield.luau`, `radio/voice.luau` and 4 more |
+| `vcpdfr.core.pong` | `vcpdfr_core/lib.rs` | `carriere/locker.luau`, `garage/shop.luau`, `gyrophares/yield.luau`, `radio/mdt.luau` and 5 more |
 | `vcpdfr.core.screen` | `vcpdfr_core/lib.rs` | other mods |
 | `vcpdfr.core.shop.cancel` | `garage/shop.luau` | `vcpdfr_core/shop.rs` |
 | `vcpdfr.core.shop.done` | `vcpdfr_core/shop.rs` | `garage/shop.luau` |
@@ -55,6 +62,7 @@
 | `vcpdfr.gear.weapon` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.weapon.cancel` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.weapon.done` | `vcpdfr_gear/main.cpp` | `technique/native.luau` |
+| `vcpdfr.mdt.report` | `radio/mdt.luau` | other mods |
 | `vcpdfr.ready` | `technique/api.luau` | other mods |
 | `vcpdfr.search` | `controles/search.luau` | other mods |
 | `vcpdfr.stop` | `technique/api.luau` | other mods |

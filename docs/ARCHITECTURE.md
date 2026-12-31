@@ -72,6 +72,12 @@ While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a n
 
 `missions/crime_scene.luau` adds what a shooting leaves behind: the weapons of the suspects, cartridge cases where the officer fired, and a photo.
 
+## Police computer
+
+`radio/mdt.luau` is loaded last and hears everything: it wraps functions such as `V.show_license`, `V.make_case` and `V.note`, and other modules report through `V.tell(what, ...)`. It sends one small event per fact, at most `MDT_SENDS` a tick, so no event comes near the limit of 4096 bytes. The plugin merges them and gives every change a number. The page asks once a second for what is newer.
+
+Safety, tested in `mdt/server.rs`: only this PC by default, no host names (DNS rebinding), a header other web pages cannot send, a PIN for other devices with a lock after five wrong tries, plain file names, limits for size, time and connections. The page puts text in as text, never as HTML.
+
 ## Handcuffing somebody who is down
 
 `controles/downed.luau`. "Down" is dead or knocked out: `IS_PED_DEAD_OR_DYING`, `IS_PED_INCAPACITATED`, `IS_PED_FATALLY_INJURED`, or `WAS_PED_KNOCKED_OUT` while limp. As the police does for its own safety, everybody is handcuffed. Nobody gets up.

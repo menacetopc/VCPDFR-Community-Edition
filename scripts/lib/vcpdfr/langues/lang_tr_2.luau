@@ -1,5 +1,12 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous etes dans un commissariat. commencez votre service ici."] = "Bir polis karakolundasın. Vardiyana burada başla.",
+        ["vous etes deja a la base."] = "Zaten üstesin.",
+        ["vous etes deja en vol."] = "Zaten uçuyorsun.",
+        ["vous etes en zone militaire. faites demi-tour."] = "Askeri bölgedesiniz. Geri dönün.",
+        ["vous etes fou ? tout s'eteint ! ... ca redemarre."] = "Deli misiniz? Her şey kararıyor! ... Yeniden çalışıyor.",
+        ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Artık memursun. Görev bitene kadar oyunu kaydetme.",
+        ["vous etes trop pres d'une base. partez a la rame."] = "Üsse çok yakınsınız. Kürek çekip uzaklaşın.",
         ["vous l'avez vu vous-meme. +"] = "Kendin gördün. +",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Nakil bekleyen tutuklun yok.",
         ["vous n'avez pas de collegue pour le moment."] = "Şu an ortağın yok.",

@@ -103,23 +103,47 @@ return function(M: any)
         return "Plaque " .. rec.plate .. " transmise au central."
     end
 
-    local function answer_plate()
-        local f = asked.f
-        asked = nil
+    local function keep_file(f: any, quiet: boolean)
         table.insert(files, 1, f)
         if #files > C.PLATE_KEEP then
             table.remove(files)
         end
         f.rec.plate_run = true
         log("plate file: " .. f.plate .. " " .. verdict(f.rec))
-        V.note("plate")
+        if V.plate_filed ~= nil then V.plate_filed(f, quiet) end -- radio/mdt.luau
         if (f.rec.stolen or f.rec.warrant) and valid(f.veh) and (V.bolo == nil or V.bolo.car ~= f.veh) then
             drop_flag()
             flagged = { veh = f.veh, t = 0, blip = M.follow_blip(f.veh, C.COLOR_RED, "suspect") }
             hint("CENTRAL", file_text(f) .. " Interceptez-le.", 8)
-        else
+        elseif not quiet then
             hint("CENTRAL", file_text(f), 6)
         end
+    end
+
+    local function answer_plate()
+        local f = asked.f
+        asked = nil
+        V.note("plate")
+        keep_file(f, false)
+    end
+
+    -- the plate reader of the police computer (radio/mdt.luau). false: this car was read before
+    local read: { [string]: boolean } = {}
+    local read_n = 0
+    function V.read_plate(veh: string, asked_for: boolean?): boolean
+        local f = file_of(veh)
+        if f ~= nil and asked_for then
+            V.plate_filed(f, false)
+            return true
+        elseif (read[veh] or f ~= nil) and not asked_for then
+            return false
+        end
+        if read_n >= 300 then read, read_n = {}, 0 end
+        if not read[veh] then read[veh], read_n = true, read_n + 1 end
+        local rec = if V.bolo ~= nil and V.bolo.car == veh then V.bolo.rec
+            else V.record_for(veh, { warrant = C.ALPR_WARRANT, contraband = 0.1, stolen = rand() < C.ALPR_STOLEN }, true)
+        keep_file({ veh = veh, rec = rec, plate = rec.plate, name = model_name(veh) }, not asked_for)
+        return true
     end
 
     -- begin_stop asks both: a car that was checked (or is searched for) keeps its file, and a guilty driver may run

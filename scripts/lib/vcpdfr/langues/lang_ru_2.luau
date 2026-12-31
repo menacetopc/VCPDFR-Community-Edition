@@ -1,5 +1,13 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["rejoignez un commissariat ou demandez un transport"] = "Езжайте в участок или вызовите транспорт",
+        ["rejoindre ce commissariat, avec votre vehicule si vous etes dedans."] = "Переносит в этот участок вместе с машиной, если вы в ней.",
+        ["rejoindre l'intervention"] = "Ехать на вызов",
+        ["rejoindre le garage ou choisir un vehicule."] = "Идти в гараж или выбрать машину.",
+        ["releve des traces"] = "СБОР СЛЕДОВ",
+        ["relever la trace"] = "Изъять след",
+        ["relevez les traces numerotees"] = "Изымите пронумерованные следы",
+        ["relevez les traces numerotees, a pied."] = "Изымите пронумерованные следы пешком.",
         ["relire les dernieres transmissions du central et des unites."] = "Просмотреть последние сообщения диспетчера и экипажей.",
         ["remet la tenue noose selectionnee, casque et masque inclus."] = "Снова надевает выбранный комплект NOOSE, вместе со шлемом и маской.",
         ["remove failed, test off (see log)."] = "Снять не удалось, проверка выключена (см. журнал).",
@@ -311,6 +319,7 @@ return {
         ["trafic de stupefiants presume"] = "Подозрение на сбыт наркотиков",
         ["trafic radio"] = "Радиообмен",
         ["trafic radio des autres unites"] = "Радиообмен других экипажей",
+        ["transmis."] = "Передано.",
         ["transmission"] = "ПЕРЕДАЧА",
         ["transmissions radio"] = "РАДИОПЕРЕДАЧИ",
         ["transport de detenus"] = "транспорт для задержанных",

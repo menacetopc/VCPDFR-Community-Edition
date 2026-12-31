@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Secure the numbered traces",
   "RELEVE DES TRACES": "SECURING TRACES",
   "Relevez les traces numerotees, a pied.": "Secure the numbered traces on foot.",
-  "Abandonner le dossier": "Give up the case"
+  "Abandonner le dossier": "Give up the case",
+  "Ordinateur de police": "Police computer",
+  "ORDINATEUR DE POLICE": "POLICE COMPUTER",
+  "Ordinateur de police indisponible.": "The police computer is not available.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Open {1} in your browser, or from the radio.",
+  "rapport d'arrestation": "arrest report",
+  "Plaque inconnue du fichier.": "That plate is not on file.",
+  "Photo enregistree.": "Photo saved.",
+  "Photo impossible.": "No photo possible.",
+  "Transmis.": "Sent.",
+  "Outstanding warrant ({1})": "Outstanding warrant ({1})"
 }

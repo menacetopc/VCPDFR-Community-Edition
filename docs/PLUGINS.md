@@ -47,6 +47,11 @@ Texts. One module per file in `plugins-source/vcpdfr_core/src/`.
 | `vcpdfr.core.locker.clear` | ped, reason | takes all weapons |
 | `vcpdfr.core.locker.kit` | job, ped, armour 0/1, heal 0/1, ammo `key:count,...` | answers `.healed` (job, health, maximum), later `.armour` (maximum). Job 0 = no answer |
 | `vcpdfr.core.locker.repair` / `.fuel` | vehicle | repair, fill up |
+| `vcpdfr.core.mdt.start` | port | starts the [police computer](MDT.md), answers `.up` (port, address, pin) and `.watched` (on) |
+| `vcpdfr.core.mdt.put` | op, into, id, value | one fact for its files, see `mdt/db.rs` |
+| `vcpdfr.core.mdt.photo` | id | a picture of the game window |
+| `vcpdfr.core.mdt.open` | - | opens the page in the browser |
+| `vcpdfr.core.mdt.do` | n, id, value, page | answer: an order from the page |
 | `vcpdfr.core.locker.bring` | job, vehicle, player | puts the car 8 m behind the player, answers `.brought` (job, 0/1) |
 | `vcpdfr.core.locker.pump` | player | answers `.pumped` (0/1): is a pump near |
 | `vcpdfr.core.shop.dress` | job, car, parts per tick, orders | `a:ITEM` add, `r:ITEM` remove, `f:SLOT:ITEM` fit. Answers `.done` (job) |

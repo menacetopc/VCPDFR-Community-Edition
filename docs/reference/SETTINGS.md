@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-501 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+509 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -509,6 +509,19 @@
 | `DISTRESS_WAIT_S` | `180` | --------------------------------------------------------------------------- Officer in distress --------------------------------------------------------------------------- |
 | `DISTRESS_SHOW_S` | `14` |  |
 
+## `radio/mdt.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `MDT_ON` | `true` |  |
+| `MDT_PORT` | `8765` | the next nine are tried as well |
+| `MDT_REPORT_XP` | `20` | for the arrest report of a case, once |
+| `MDT_SENDS` | `4` | messages a tick |
+| `ALPR_EVERY_S` | `3` |  |
+| `ALPR_RANGE_M` | `32` |  |
+| `ALPR_WARRANT` | `0.02` | chance for a car nobody asked about yet |
+| `ALPR_STOLEN` | `0.015` | chance for a car nobody asked about yet |
+
 ## `radio/radio.luau`
 
 | Setting | Default | Meaning |
@@ -728,7 +741,7 @@
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `API_VERSION` | `"1.1"` |  |
+| `API_VERSION` | `"1.2"` |  |
 | `API_LOOK_S` | `0.25` | how often the state is compared for the events |
 | `API_CALLOUTS` | `64` | of other mods together |
 | `API_NOTICES` | `4` | waiting at the same time |

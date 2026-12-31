@@ -76,6 +76,8 @@ return function(M: any)
                 row("Demander une intervention", "callout", "Demander un nouvel appel au central.", s.duty and not s.busy and not s.offer),
                 row("Choisir une mission", "page", "Catalogue des interventions de votre service.", s.duty and not s.busy and not s.offer, "missions"),
                 row("Terminer l'intervention", "end", "Cloturer ou abandonner l'intervention en cours.", s.duty and s.busy),
+                row("Ordinateur de police", "mdt", if V.mdt ~= nil and V.mdt.url ~= nil then V.mdt.url .. (if V.mdt.pin ~= "" then "  -  " .. V.mdt.address .. "  PIN " .. V.mdt.pin else "")
+                    else "Ordinateur de police indisponible.", V.mdt ~= nil and V.mdt.url ~= nil),
                 row("Codes radio", "page", "Statut, code 4, disponible, bien recu.", s.duty, "codes"),
                 row(if V.radio_hold_dispatch then "Se declarer disponible" else "Se declarer occupe", "availability", "Suspendre ou reprendre les nouveaux appels automatiques.", s.duty and not s.busy and not s.offer),
                 row("Historique radio", "page", "Relire les dernieres transmissions du central et des unites.", s.duty, "transmissions"),
@@ -219,6 +221,29 @@ return function(M: any)
         if list == nil then return V.central_rows(category, s, row) or {} end
         V.central_rows(category, s, row, list)
         return list
+    end
+
+    -- The same pages for the police computer (mdt.luau), and a press on one of their rows: checked again here, then carried out.
+    function V.radio_page(category: string): (string?, { any }?, string?)
+        if category ~= "root" and categories[category] == nil then return nil, nil, nil end
+        return categories[category] or "RADIO DE SERVICE", rows_for(category, M.context()), if category == "root" then nil else parents[category] or "root"
+    end
+    function V.radio_press(category: string, index: any, id: any, value: any, me: string): (boolean, string?)
+        local _, rows = V.radio_page(category)
+        local r = nil
+        for i, candidate in rows or {} do
+            if candidate.id == id and (index == nil or i == index) and (value == nil or candidate.value == value) then
+                r = candidate
+                break
+            end
+        end
+        if r == nil or not r.enabled or r.id == "page" or r.id == "bind" or not M.available(me) then return false, "Indisponible dans cette situation." end
+        local ok, note = pcall(M.action, r.id, r.value, me)
+        if not ok then
+            M.log("radio action: " .. tostring(note))
+            return false, "Operation impossible."
+        end
+        return true, note or "Transmis."
     end
 
     local function ready(): boolean

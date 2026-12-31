@@ -47,6 +47,15 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] After a shootout: numbered markers at the weapons, the cartridge cases and the photo
 - [ ] Taking the photo: viewfinder and flash
 
+## Police computer
+
+- [ ] The page opens at `http://localhost:8765` and from the radio
+- [ ] Name, license and car appear after the checks, calls and cases follow
+- [ ] Accept, backup and photo work from the page
+- [ ] The photo of the crime scene is a real picture and not black
+- [ ] The phone can open it with the PIN
+- [ ] The game runs as smoothly as before with the page open
+
 ## Your own settings
 
 - [ ] A changed value in `settings.luau` works and survives an update

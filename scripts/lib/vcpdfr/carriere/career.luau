@@ -202,6 +202,9 @@ return function(M: any)
                 case.name, table.concat(filed, ", ")), 8)
             V.change_rep(C.REP.case_solid, "boitier solide")
         end
+        if V.tell ~= nil then
+            V.tell("verdict", case, if #filed == 0 then "dismissed" elseif #dropped > 0 then "part" else "charged", if V.case_severity ~= nil then V.case_severity(case) else 1)
+        end
         log(string.format("court: %s filed %d, dropped %d", case.name, #filed, #dropped))
     end
 

@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Изымите пронумерованные следы",
   "RELEVE DES TRACES": "СБОР СЛЕДОВ",
   "Relevez les traces numerotees, a pied.": "Изымите пронумерованные следы пешком.",
-  "Abandonner le dossier": "Оставить дело"
+  "Abandonner le dossier": "Оставить дело",
+  "Ordinateur de police": "Полицейский компьютер",
+  "ORDINATEUR DE POLICE": "ПОЛИЦЕЙСКИЙ КОМПЬЮТЕР",
+  "Ordinateur de police indisponible.": "Полицейский компьютер недоступен.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Откройте {1} в браузере или через рацию.",
+  "rapport d'arrestation": "рапорт об аресте",
+  "Plaque inconnue du fichier.": "Этого номера нет в базе.",
+  "Photo enregistree.": "Фото сохранено.",
+  "Photo impossible.": "Фото невозможно.",
+  "Transmis.": "Передано.",
+  "Outstanding warrant ({1})": "Действующий ордер ({1})"
 }

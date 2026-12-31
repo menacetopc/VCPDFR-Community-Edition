@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "提取编号线索",
   "RELEVE DES TRACES": "提取线索",
   "Relevez les traces numerotees, a pied.": "请步行提取编号线索。",
-  "Abandonner le dossier": "放弃案件"
+  "Abandonner le dossier": "放弃案件",
+  "Ordinateur de police": "警用电脑",
+  "ORDINATEUR DE POLICE": "警用电脑",
+  "Ordinateur de police indisponible.": "警用电脑不可用。",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "在网页中打开 {1}，或使用无线电。",
+  "rapport d'arrestation": "逮捕报告",
+  "Plaque inconnue du fichier.": "没有此车牌的记录。",
+  "Photo enregistree.": "照片已保存。",
+  "Photo impossible.": "无法拍照。",
+  "Transmis.": "已发送。",
+  "Outstanding warrant ({1})": "未履行的认股权证 ({1})"
 }

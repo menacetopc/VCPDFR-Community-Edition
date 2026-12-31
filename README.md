@@ -74,6 +74,14 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Too little evidence for the crime: no charges and no reward, not even for the arrest. The same when the car burns with the evidence
 - After a shooting: secure weapons and cartridge cases at numbered markers and take a photo of the scene
 
+### Police computer (MDT)
+
+- A web page beside the game: second screen, phone or tablet, in eight languages
+- Case files with charges, pictures of the evidence, crime scene photos and the verdict
+- Lookup of people and cars, plate reader, calls, evidence, statistics
+- Reports filled in by the game, and report types of your own
+- The whole radio as buttons. [How it works](docs/MDT.md)
+
 ### Make it your own
 
 - All settings of all scripts can be changed in one file that no update touches

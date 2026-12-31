@@ -1,5 +1,14 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vehicule du camp"] = "Vehículo del campamento",
+        ["vehicule recherche"] = "VEHÍCULO BUSCADO",
+        ["vehicule recherche retrouve"] = "vehículo buscado encontrado",
+        ["vehicule remorque. continuez le controle de la personne."] = "Vehículo remolcado. Continúe el control de la persona.",
+        ["vehicule repere"] = "VEHÍCULO LOCALIZADO",
+        ["vehicule reserve au service swat."] = "Vehículo reservado al servicio SWAT.",
+        ["vehicule vole"] = "Vehículo robado",
+        ["vent de mer, visibilite parfaite. profitez-en."] = "Brisa marina, visibilidad perfecta. Disfrute.",
+        ["verification d'identite"] = "CONTROL DE IDENTIDAD",
         ["verification de la modification en cours."] = "Verificando la modificación.",
         ["verification des plaques"] = "CONTROL DE MATRÍCULA",
         ["verification du conducteur"] = "CONTROL DEL CONDUCTOR",

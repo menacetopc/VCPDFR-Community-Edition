@@ -34,11 +34,11 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     local function plain(list: { any }): { any }
         local out = {}
-        for _, item in list do table.insert(out, { id = item.id, name = item.name, who = item.who, token = item.token, scene = item.scene }) end
+        for _, item in list do table.insert(out, { id = item.id, name = item.name, who = item.who, token = item.token, scene = item.scene, uid = item.uid }) end
         return out
     end
     local function save()
-        store.set("evidence", if #bag.hand + #bag.trunk + #cases > 0
+        store.set("evidence", if next_token > 0 -- the numbers never start again: the case files know them
             then { hand = plain(bag.hand), trunk = plain(bag.trunk), cases = cases, arrived = arrived, scenes = scenes, next = next_token } else nil)
     end
     do
@@ -50,7 +50,7 @@ return function(M: any)
             for _, part in { "hand", "trunk" } do
                 for _, item in (if type(saved[part]) == "table" then saved[part] else {}) do
                     if type(item) == "table" and type(item.id) == "string" and #bag[part] < 60 then
-                        table.insert(bag[part], { id = item.id, name = tostring(item.name or Items.NAMES[item.id] or item.id), who = item.who, token = item.token, scene = item.scene })
+                        table.insert(bag[part], { id = item.id, name = tostring(item.name or Items.NAMES[item.id] or item.id), who = item.who, token = item.token, scene = item.scene, uid = item.uid })
                     end
                 end
             end
@@ -80,8 +80,9 @@ return function(M: any)
             r.evidence = tostring(next_token)
         end
         for _, e in entries do
-            table.insert(bag.hand, { id = e.id, name = e.name, token = if r ~= nil then r.evidence else nil, scene = scene,
-                who = if r ~= nil then r.name else nil })
+            local item: any = { id = e.id, name = e.name, token = if r ~= nil then r.evidence else nil, scene = scene, who = if r ~= nil then r.name else nil }
+            if V.file_evidence ~= nil then item.uid = V.file_evidence(item, e.photo) end -- radio/mdt.luau
+            table.insert(bag.hand, item)
         end
         if scene ~= nil and scenes[scene] ~= nil then scenes[scene].secured += #entries end
         save()
@@ -183,6 +184,7 @@ return function(M: any)
         local items = bag.hand
         bag.hand = {}
         log(string.format("evidence: %d handed in", #items))
+        if V.tell ~= nil then V.tell("evidence", items, "station") end
         for _, item in items do
             if item.token ~= nil then arrived[item.token] = (arrived[item.token] or 0) + 1 end
         end
@@ -204,6 +206,7 @@ return function(M: any)
     end
 
     local function lost(items: { any })
+        if V.tell ~= nil then V.tell("evidence", items, "lost") end
         for _, item in items do
             if item.scene ~= nil and scenes[item.scene] ~= nil then
                 scenes[item.scene].secured -= 1
@@ -300,6 +303,7 @@ return function(M: any)
         if gone then return end
         if w.what == "store" then
             for _, item in bag.hand do table.insert(bag.trunk, item) end
+            if V.tell ~= nil then V.tell("evidence", bag.hand, "trunk") end
             bag.hand, bag.car = {}, w.car
             hint("PREUVES", "Les preuves sont dans le coffre. Deposez-les au commissariat.", 5)
         else

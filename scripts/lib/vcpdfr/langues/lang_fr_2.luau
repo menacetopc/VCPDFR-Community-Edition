@@ -1,5 +1,14 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["validez pour liberer cette unite."] = "Validez pour libérer cette unité.",
+        ["validez puis appuyez sur la nouvelle touche, avec les modificateurs souhaites."] = "Validez puis appuyez sur la nouvelle touche, avec les modificateurs souhaités.",
+        ["vandalisme"] = "Vandalisme",
+        ["vcpdfr - en service"] = "VCPDFR - EN SERVICE",
+        ["vcpdfr : appels de test"] = "VCPDFR : appels de test",
+        ["vcpdfr : lieux"] = "VCPDFR : Lieux",
+        ["vcpdfr : outils de tests"] = "VCPDFR : Outils de tests",
+        ["vcpdfr : parametres"] = "VCPDFR : Paramètres",
+        ["vcpdfr : tester une mission"] = "VCPDFR : Tester une mission",
         ["vcpdfr : xp et argent"] = "VCPDFR : XP et argent",
         ["vedette"] = "Vedette",
         ["vedettes hostiles"] = "Vedettes hostiles",

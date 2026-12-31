@@ -36,6 +36,7 @@ modules! {
     gate,
     group,
     locker,
+    mdt,
     shop,
     teleport,
     voice,
@@ -83,20 +84,20 @@ unsafe extern "system" fn largest(window: *mut c_void, out: isize) -> i32 {
     unsafe {
         GetWindowThreadProcessId(window, &mut pid);
         if pid == std::process::id() && IsWindowVisible(window) != 0 && GetClientRect(window, &mut rect) != 0 {
-            let best = &mut *(out as *mut (i32, i32));
-            if i64::from(rect[2]) * i64::from(rect[3]) > i64::from(best.0) * i64::from(best.1) {
-                *best = (rect[2], rect[3]);
+            let best = &mut *(out as *mut (*mut c_void, i32, i32));
+            if i64::from(rect[2]) * i64::from(rect[3]) > i64::from(best.1) * i64::from(best.2) {
+                *best = (window, rect[2], rect[3]);
             }
         }
     }
     1
 }
 
-/// Client size of the game's biggest window.
-fn window_size() -> Option<(i32, i32)> {
-    let mut best = (0i32, 0i32);
+/// The game's biggest window and the size of its inside.
+pub fn game_window() -> Option<(*mut c_void, i32, i32)> {
+    let mut best = (std::ptr::null_mut(), 0i32, 0i32);
     unsafe { EnumWindows(largest, (&raw mut best) as isize) };
-    (best.0 >= 320 && best.1 >= 200).then_some(best)
+    (best.1 >= 320 && best.2 >= 200).then_some(best)
 }
 
 unsafe extern "C" fn on_tick(_user: *mut c_void, dt: f64) {
@@ -125,7 +126,7 @@ unsafe extern "C" fn on_event(_user: *mut c_void, name: Str, payload: Str) {
         let ready: Vec<&str> = s.modules.iter().filter(|slot| slot.ready).map(|slot| slot.module.name()).collect();
         send(s.host, "vcpdfr.core.pong", &format!("\"{}\"", ready.join(" ")));
         // VISE 0.9 overlay reports 0x0, the game 3840x2160: the pictures need the window itself
-        if let Some((w, h)) = window_size() {
+        if let Some((_, w, h)) = game_window() {
             send(s.host, "vcpdfr.core.screen", &format!("\"{w}x{h}\""));
         }
         return;

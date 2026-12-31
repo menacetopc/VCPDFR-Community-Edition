@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-82 modules, 508 shared functions.
+83 modules, 521 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -653,6 +653,7 @@ VCPDFR: what dispatch can do for you over the radio, beyond the calls. advice   
 
 | Function | What it does |
 | --- | --- |
+| `read_plate(veh: string, asked_for: boolean?): boolean` |  |
 | `known_kind(kind: any, veh: string): any` | begin_stop asks both: a car that was checked (or is searched for) keeps its file, and a guilty driver may run |
 | `known_record(kind: any, veh: string): any` |  |
 | `clear_bolo(why: string?, keep: boolean?)` | keep = the car now belongs to a stop |
@@ -663,12 +664,31 @@ VCPDFR: what dispatch can do for you over the radio, beyond the calls. advice   
 | `update_central(me: string, dt: number)` | --------------------------------------------------------------------------- Every tick on duty, and the end of the shift --------------------------------------------------------------------------- |
 | `central_off()` |  |
 
+## `radio/mdt.luau`
+
+VCPDFR: the police computer (MDT) in the browser, the side of the game. The plugin vcpdfr_core runs the page and keeps the files (plugins-source/vcpdfr_core/src/mdt); this module tells it what happens and carries out what the page asks for. out   facts, one small event each: people, cars, cases, evidence, calls, photos, shifts and what is true right now in    orders. A button on the page is a row of the radio: the same check, the same action, nothing the radio cannot do The page only knows what the officer found out: papers after the ID check, a car after its plate was run. Other modules report through V.tell(what, ...); it is missing without this module, so they ask first. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `show_license(r: any)` |  |
+| `show_registration(r: any)` |  |
+| `make_case(r: any): any` |  |
+| `tell(what: string, ...: any)` |  |
+| `file_evidence(item: any, shot: string?): string` | a piece of evidence gets its number (evidence.luau); shot = the photo taken of it |
+| `take_picture(): string?` | the game's picture as it is now; returns its number |
+| `note(event: string, a: any, b: any)` |  |
+| `mdt_open(): string` | the row in the radio |
+| `mdt_message(title: string, text: string)` | for other mods (technique/api.luau): a line in the journal, with a notice on the page |
+| `update_mdt(me: string?, dt: number)` | every tick, on duty or not |
+
 ## `radio/radio.luau`
 
 VCPDFR: a single handheld police radio using VISE's own UI kit. The UI handler only records a selection. The gameplay tick verifies and executes it once.
 
 | Function | What it does |
 | --- | --- |
+| `radio_page(category: string): (string?, { any }?, string?)` | The same pages for the police computer (mdt.luau), and a press on one of their rows: checked again here, then carried out. |
+| `radio_press(category: string, index: any, id: any, value: any, me: string): (boolean, string?)` |  |
 | `radio_message(t: any)` |  |
 | `radio_draw_panel(w: number, h: number): boolean` |  |
 | `open_radio(category: string?): boolean` |  |
@@ -948,7 +968,7 @@ VCPDFR: driver types on top of the mood (V.roll_mood) and the persona (talk.luau
 
 ## `technique/api.luau`
 
-VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
+VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, mdt, mdt_message vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.mdt.report Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
 
 | Function | What it does |
 | --- | --- |

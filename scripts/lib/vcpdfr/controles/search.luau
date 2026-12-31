@@ -78,6 +78,7 @@ return function(M: any)
     -- record, key: whose things they are and from where, the illegal ones go into the evidence bag once
     local function shown(f: any)
         if f.record ~= nil then
+            if V.tell ~= nil then V.tell("search", f.record, f.title, f.items) end
             local mark = "bagged_" .. tostring(f.key)
             local take = {}
             for _, entry in f.items do

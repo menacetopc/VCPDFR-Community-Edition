@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Saved values
 
-80 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
+83 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
 
 | Value | Read in | Written in |
 | --- | --- | --- |
@@ -34,6 +34,9 @@
 | `language` | `commandes/controls.luau`, `langues/locale.luau` | `langues/locale.luau` |
 | `layout_checked` | `commandes/controls.luau` | `commandes/controls.luau` |
 | `light_mode` | `technique/spawn.luau` | `vcpdfr.luau` |
+| `mdt_alpr` | `radio/mdt.luau` | `radio/mdt.luau` |
+| `mdt_reports` | `radio/mdt.luau` | `radio/mdt.luau` |
+| `mdt_session` | `radio/mdt.luau` | `radio/mdt.luau` |
 | `measure_performance` | `technique/measure.luau`, `vcpdfr.luau` | `vcpdfr.luau` |
 | `menu_gen` | `affichage/menu.luau` | `affichage/menu.luau` |
 | `mil_actors` | `militaire/acteurs.luau` | `militaire/acteurs.luau` |

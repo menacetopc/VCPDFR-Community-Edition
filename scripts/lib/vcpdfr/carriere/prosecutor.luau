@@ -57,10 +57,12 @@ return function(M: any)
         log(string.format("prosecution: %s, severity %d, %d of %d pieces, complete %s", case.name, severity, pieces, need, tostring(complete)))
         if pieces < need then
             V.note("case", false)
+            if V.tell ~= nil then V.tell("verdict", case, "dismissed", severity) end
             hint("PARQUET", string.format("Pas de poursuites contre %s : %d preuves sur %d necessaires. Aucune prime.", case.name, pieces, need), 9)
             return
         end
         V.note("case", true, complete)
+        if V.tell ~= nil then V.tell("verdict", case, if complete then "charged" else "part", severity) end
         local bonus, pay = C.CASE_BONUS[severity], case.pay or 0
         if complete then
             M.add_xp(pay + bonus, "dossier complet contre " .. case.name)

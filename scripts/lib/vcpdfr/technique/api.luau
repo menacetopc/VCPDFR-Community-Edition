@@ -1,13 +1,13 @@
 -- VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own.
---   vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action
---   vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready
+--   vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, mdt, mdt_message
+--   vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.mdt.report
 -- Everything is described with examples in docs/API.md; change both together. The number below grows when something is
 -- added, its first part when something old stops working.
 -- Functions called by another mod only note what to do: V.update_api does it on our own tick.
 return function(M: any)
     local C: any, V: any, log = M.C, M.V, M.log
 
-    C.API_VERSION = "1.1"
+    C.API_VERSION = "1.2"
     C.API_LOOK_S = 0.25 -- how often the state is compared for the events
     C.API_CALLOUTS = 64 -- of other mods together
     C.API_NOTICES = 4 -- waiting at the same time
@@ -165,6 +165,8 @@ return function(M: any)
         }
     end
 
+    V.api_state = state -- radio/mdt.luau
+
     -- ---------------------------------------------------------------------
     -- Self check: which parts answer. "wait" for the first seconds, then "missing".
     -- ---------------------------------------------------------------------
@@ -209,6 +211,16 @@ return function(M: any)
             return if type(value) == "table" or type(value) == "function" then nil else value
         end,
         remove_callout = remove,
+        -- the police computer in the browser
+        mdt = function()
+            local m = V.mdt
+            return { running = m ~= nil and m.url ~= nil, url = if m ~= nil then m.url else nil, watched = m ~= nil and m.watched == true }
+        end,
+        mdt_message = function(title: any, text: any)
+            if type(title) ~= "string" or type(text) ~= "string" or V.mdt_message == nil then return false end
+            table.insert(todo, function() V.mdt_message(title, text) end)
+            return true
+        end,
         -- the call starts as if the player had picked it in the radio; false when that is not possible now
         request_callout = function(id: any)
             local free = M.on_duty() and not V.mil_on and activity() == "patrol"

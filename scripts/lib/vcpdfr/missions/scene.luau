@@ -710,6 +710,7 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
         a.cited = true
         local right = i == sc.fault_i
         V.note("ticket", right, right and a.examined)
+        if V.tell ~= nil then V.tell("ticket", a.rec, "Non-controle du vehicule", C.SCENE_FINE, right) end
         V.add_prior(a.car, "Non-controle du vehicule")
         hint("CONTRAVENTION", string.format("%s : non-controle du vehicule ($%d).%s", a.rec.name, C.SCENE_FINE,
             if right then "" else " (the other driver was at fault)"), 6)
@@ -808,6 +809,7 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
                 elseif index == 10 then
                     a.arrested = true
                     V.note("arrest", a.rec.breath_tested == true)
+                    if V.tell ~= nil then V.tell("arrest", a.rec, a.rec.breath_tested == true, nil) end
                     add_xp(if a.rec.breath_tested then 80 else 20, "Arrestation pour conduite en etat d'ebriete lors d'un accident")
                     hint("ARRESTATION", a.rec.name .. " est emporte par transport.", 5)
                     release_ped(a.ped)

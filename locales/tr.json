@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Numaralı izleri topla",
   "RELEVE DES TRACES": "İZ TOPLAMA",
   "Relevez les traces numerotees, a pied.": "Numaralı izleri yaya olarak toplayın.",
-  "Abandonner le dossier": "Dosyayı bırak"
+  "Abandonner le dossier": "Dosyayı bırak",
+  "Ordinateur de police": "Polis bilgisayarı",
+  "ORDINATEUR DE POLICE": "POLİS BİLGİSAYARI",
+  "Ordinateur de police indisponible.": "Polis bilgisayarı kullanılamıyor.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Tarayıcınızda veya telsizden {1} adresini açın.",
+  "rapport d'arrestation": "tutuklama raporu",
+  "Plaque inconnue du fichier.": "Bu plaka kayıtlarda yok.",
+  "Photo enregistree.": "Fotoğraf kaydedildi.",
+  "Photo impossible.": "Fotoğraf çekilemiyor.",
+  "Transmis.": "İletildi.",
+  "Outstanding warrant ({1})": "Hakkında arama kararı ({1})"
 }

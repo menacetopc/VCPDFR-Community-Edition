@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | [API.md](API.md) | authors of other mods | add your own calls, read the officer's state, listen to events |
 | [CUSTOMIZE.md](CUSTOMIZE.md) | everyone who wants it different | your own settings and modules, safe from updates |
+| [MDT.md](MDT.md) | players, authors | the police computer in the browser |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | everyone who changes VCPDFR | how the parts work together and why they are built that way |
 | [PLUGINS.md](PLUGINS.md) | everyone who changes a plugin | every message between the scripts and the three plugins |
 | [TESTING.md](TESTING.md) | everyone who can play | what still has to be tried in the game |

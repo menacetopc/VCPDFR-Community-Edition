@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Recoge los indicios numerados",
   "RELEVE DES TRACES": "RECOGIDA DE INDICIOS",
   "Relevez les traces numerotees, a pied.": "Recoge a pie los indicios numerados.",
-  "Abandonner le dossier": "Abandonar el caso"
+  "Abandonner le dossier": "Abandonar el caso",
+  "Ordinateur de police": "Ordenador policial",
+  "ORDINATEUR DE POLICE": "ORDENADOR POLICIAL",
+  "Ordinateur de police indisponible.": "El ordenador policial no está disponible.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Abre {1} en tu navegador o desde la radio.",
+  "rapport d'arrestation": "informe de arresto",
+  "Plaque inconnue du fichier.": "Esa matrícula no consta en el fichero.",
+  "Photo enregistree.": "Foto guardada.",
+  "Photo impossible.": "No se puede hacer la foto.",
+  "Transmis.": "Transmitido.",
+  "Outstanding warrant ({1})": "Orden pendiente ({1})"
 }

@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Relevez les traces numérotées",
   "RELEVE DES TRACES": "RELEVÉ DES TRACES",
   "Relevez les traces numerotees, a pied.": "Relevez les traces numérotées, à pied.",
-  "Abandonner le dossier": "Abandonner le dossier"
+  "Abandonner le dossier": "Abandonner le dossier",
+  "Ordinateur de police": "Ordinateur de police",
+  "ORDINATEUR DE POLICE": "ORDINATEUR DE POLICE",
+  "Ordinateur de police indisponible.": "Ordinateur de police indisponible.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Ouvrez {1} dans votre navigateur, ou depuis la radio.",
+  "rapport d'arrestation": "rapport d'arrestation",
+  "Plaque inconnue du fichier.": "Plaque inconnue du fichier.",
+  "Photo enregistree.": "Photo enregistrée.",
+  "Photo impossible.": "Photo impossible.",
+  "Transmis.": "Transmis.",
+  "Outstanding warrant ({1})": "Mandat en cours ({1})"
 }

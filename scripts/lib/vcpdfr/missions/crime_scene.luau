@@ -103,12 +103,12 @@ return function(M: any)
         return true
     end
 
-    local function done(point: any)
+    local function done(point: any, shot: string?)
         point.done = true
         local id = if point.kind == "gun" then "pistol" else point.kind
         local entry = { id = id, name = NAMES[point.kind], illegal = false, trace = true }
         V.show_finds({ title = "SCENE DE CRIME", name = "", items = { entry }, work = 0.7 })
-        V.seize({ { id = id, name = NAMES[point.kind] } }, nil, V.crime_scene.id)
+        V.seize({ { id = id, name = NAMES[point.kind], photo = if shot ~= "" then shot else nil } }, nil, V.crime_scene.id)
         local left = 0
         for _, p in V.crime_scene.points do
             if not p.done then left += 1 end
@@ -136,7 +136,9 @@ return function(M: any)
             elseif w.t >= (if photo then C.PHOTO_S else C.TRACE_WORK_S) then
                 V.taking = nil
                 if not photo then call("TASK::CLEAR_PED_TASKS", "h,b->", me, true) end
-                done(w.point)
+                done(w.point, w.shot)
+            elseif photo and w.shot == nil and w.t >= 0.25 and V.take_picture ~= nil then -- before the flash
+                w.shot = V.take_picture() or ""
             end
         end
         local scene = V.crime_scene

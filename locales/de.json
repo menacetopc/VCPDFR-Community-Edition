@@ -2999,5 +2999,15 @@
   "Relevez les traces numerotees": "Nummerierte Spuren sichern",
   "RELEVE DES TRACES": "SPURENSICHERUNG",
   "Relevez les traces numerotees, a pied.": "Sichere die nummerierten Spuren zu Fuß.",
-  "Abandonner le dossier": "Fall aufgeben"
+  "Abandonner le dossier": "Fall aufgeben",
+  "Ordinateur de police": "Polizeicomputer",
+  "ORDINATEUR DE POLICE": "POLIZEICOMPUTER",
+  "Ordinateur de police indisponible.": "Der Polizeicomputer ist nicht verfügbar.",
+  "Ouvrez {1} dans votre navigateur, ou depuis la radio.": "Öffne {1} in deinem Browser oder über das Funkgerät.",
+  "rapport d'arrestation": "Festnahmebericht",
+  "Plaque inconnue du fichier.": "Dieses Kennzeichen ist nicht bekannt.",
+  "Photo enregistree.": "Foto gespeichert.",
+  "Photo impossible.": "Foto nicht möglich.",
+  "Transmis.": "Übermittelt.",
+  "Outstanding warrant ({1})": "Offener Haftbefehl ({1})"
 }

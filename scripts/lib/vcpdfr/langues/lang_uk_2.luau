@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["remplit le reservoir de votre vehicule de patrouille a l'exterieur."] = "Заправляє ваше патрульне авто біля дільниці.",
+        ["rendez les commandes au pilote. tout de suite."] = "Поверніть керування пілотові. Негайно.",
+        ["rendez-vous d'abord a la base mile zero."] = "Спершу вирушайте на базу Mile Zero.",
+        ["rendez-vous dans un commissariat ou au bureau du sherif pour prendre votre service. ils sont indiques sur la carte."] = "Щоб почати зміну, їдьте до дільниці або до шерифа (позначені на карті).",
         ["rendre l'appareil et reprendre vos vetements."] = "Здати борт і повернути свій одяг.",
         ["rendre la recherche au central."] = "Передати пошук диспетчеру.",
         ["renfort de police"] = "Підкріплення поліції",
@@ -304,6 +308,7 @@ return {
         ["trafic de stupefiants presume"] = "Підозра на збут наркотиків",
         ["trafic radio"] = "Радіообмін",
         ["trafic radio des autres unites"] = "Радіообмін інших екіпажів",
+        ["transmis."] = "Передано.",
         ["transmission"] = "ПЕРЕДАЧА",
         ["transmissions radio"] = "РАДІОПЕРЕДАЧІ",
         ["transport de detenus"] = "транспорт для затриманих",

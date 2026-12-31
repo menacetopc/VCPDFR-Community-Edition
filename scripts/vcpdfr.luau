@@ -1346,6 +1346,7 @@ local function judge_arrest(s: any): any
         add_xp(-50, "arrestation injustifiee, " .. r.name .. " n'avait rien fait pour le justifier")
         V.note("arrest", false)
     end
+    if V.tell ~= nil then V.tell("arrest", r, case ~= nil, case) end
     return case
 end
 
@@ -1393,6 +1394,7 @@ local function finish_with_citation(s: Stop, o: any)
         add_xp(-10, string.format("ticket pour %s, %s le contestera", string.lower(o.text), r.name))
         V.note("ticket", false)
     end
+    if V.tell ~= nil then V.tell("ticket", r, o.text, o.fine, o.applies(r, s.kind)) end
     if arrest_justified(r) then
         hint("DISPATCH", "Attention : " .. r.name .. " aurait du etre arrete.", 6)
     end
@@ -1418,6 +1420,7 @@ local function finish_with_release(s: Stop)
         add_xp(15, "arret poli, " .. r.name .. " etait propre")
         V.note("release", "clean")
     end
+    if V.tell ~= nil then V.tell("release", r) end
     V.radio_clear()
     clear_stop(true)
 end
@@ -3254,6 +3257,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
         elseif id == "decline" then V.want_decline = true
         elseif id == "callout" then want_callout_now = true
         elseif id == "mission" then V.test = { kind = value, label = value, dispatch = true }
+        elseif id == "mdt" then return V.mdt_open()
         elseif id == "end" then want_end = true
         elseif id == "stop" then want_stop = true
         elseif id == "command" then V.pick_n, V.want_command = value, true
@@ -4206,9 +4210,16 @@ end
 vise.on_tick(MT.watch("military", function(dt: number)
     V.mil_tick(dt)
 end))
+-- The police computer in the browser. Last, so that it hears what every other module reports: lib/vcpdfr/radio/mdt.luau
+require("vcpdfr/radio/mdt")({ C = C, V = V, log = log, hint = hint, valid = valid, vehicle_of = vehicle_of, driver_of = driver_of, dist_between = dist_between,
+    nearby_vehicles = nearby_vehicles, rand_int = rand_int, add_xp = add_xp, on_duty = function() return on_duty end, stop = function() return stop end,
+    offer = function() return offer end })
 -- other mods: their orders in, our news out; modules of the player
 vise.on_tick(MT.watch("api", function(dt: number)
     V.update_api(dt)
+end))
+vise.on_tick(MT.watch("mdt", function(dt: number)
+    if V.update_mdt ~= nil then V.update_mdt(V.tick_me, dt) end
 end))
 vise.on_tick(MT.watch("custom", function(dt: number)
     V.custom_tick(V.tick_me, dt)
