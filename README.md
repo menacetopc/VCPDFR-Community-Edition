@@ -32,3 +32,5 @@ Die Launcher der Spieler finden diese Version automatisch. Mehr zum Code steht i
 ## Lizenz
 
 [GPL-3.0](LICENSE), siehe [Credits](CREDITS.md). Unabhängiges Community-Projekt, nicht mit Rockstar Games verbunden.
+
+Powered by Claude
