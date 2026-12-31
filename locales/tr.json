@@ -3056,5 +3056,7 @@
   "Zone : tout Leonida. Validez pour y continuer votre carriere.": "Bölge: tüm Leonida. Kariyerinize orada devam etmek için onaylayın.",
   "Highway Patrol Bike": "Highway Patrol Motosiklet",
   "Gauche / droite : choisir une autre piece de votre service.": "Sol / sağ: biriminizin başka bir parçasını seçin.",
-  "Les tenues de votre service.": "Biriminizin üniformaları."
+  "Les tenues de votre service.": "Biriminizin üniformaları.",
+  "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT görevi: bu birimde {1} rütbesinden itibaren. {2} XP kaldı.",
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT görevi bu birimde artık size açık."
 }

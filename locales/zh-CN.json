@@ -3056,5 +3056,7 @@
   "Zone : tout Leonida. Validez pour y continuer votre carriere.": "区域：整个 Leonida。确认后在那里继续。",
   "Highway Patrol Bike": "Highway Patrol 摩托警察",
   "Gauche / droite : choisir une autre piece de votre service.": "左/右:选择本部门的其他部件。",
-  "Les tenues de votre service.": "本部门的制服。"
+  "Les tenues de votre service.": "本部门的制服。",
+  "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT 任务：需要在本部门达到 {1} 等级。还需要 {2} XP。",
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "你现在可以在本部门执行 SWAT 任务。"
 }

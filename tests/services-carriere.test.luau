@@ -14,7 +14,7 @@ local function world(keep: boolean?)
     if not keep then wipe() end
     local w: any = { hints = {}, duty = false, prisoners = {}, put = {}, db = {}, orders = {}, answers = {} }
     base = w
-    local C: any = { BUILTIN_STATIONS = { { builtin = "vice_city_pd", x = 0, y = 0 }, { builtin = "vice_beach_pd", x = 1000, y = 0 }, { builtin = "leonida_highway_patrol", x = 0, y = 100 } }, REP_START = 50, PAY_START = 750, UNIFORMS = { { name = "Key Lento Patrol", dept = "key_lento" }, { name = "Kelly Sheriff Patrol", dept = "kelly" }, { name = "NOOSE SWAT", tac = true }, { name = "Vice City Patrol", dept = "vice_city" }, { name = "Vice City Bike", dept = "vice_city" }, { name = "Mariana Sheriff Patrol", dept = "mariana" }, { name = "Vice Beach Patrol", dept = "vice_beach" } },
+    local C: any = { BUILTIN_STATIONS = { { builtin = "vice_city_pd", x = 0, y = 0 }, { builtin = "vice_beach_pd", x = 1000, y = 0 }, { builtin = "leonida_highway_patrol", x = 0, y = 100 } }, RANKS = { { xp = 0, name = "Cadet" }, { xp = 3750, name = "Sergeant" } }, REP_START = 50, PAY_START = 750, UNIFORMS = { { name = "Key Lento Patrol", dept = "key_lento" }, { name = "Kelly Sheriff Patrol", dept = "kelly" }, { name = "NOOSE SWAT", tac = true }, { name = "Vice City Patrol", dept = "vice_city" }, { name = "Vice City Bike", dept = "vice_city" }, { name = "Mariana Sheriff Patrol", dept = "mariana" }, { name = "Vice Beach Patrol", dept = "vice_beach" } },
         SHOP = { { id = "full" }, { id = "hat" }, { id = "vest", only = "vest" } } }
     local V: any = { new_shift = function() return { secs = 0, xp = 0 } end, forget_orders = function() w.forgot = true end, mil_career = function() w.mil = store.get("mil_xp") end, note = function() end,
         mdt_put = function(into, id, v)
@@ -214,4 +214,23 @@ T.test("services: chaque service a sa propre tenue, pour les deux personnages", 
         end
     end
     for id, n in known do T.truthy(n > 0, id) end
+end)
+
+T.test("services: le SWAT demande un haut grade, dans chaque service", function()
+    local w, V, C = world()
+    V.start_career({ builtin = "vice_city_pd" })
+    T.equal(V.swat_refusal(), "Service SWAT : a partir du grade Sergeant dans ce service. Encore 3750 XP.")
+    w.earn(3749, 100)
+    T.truthy(V.swat_refusal() ~= nil)
+    w.earn(3750, 100)
+    T.equal(V.swat_refusal(), nil)
+    V.change_department("capri")
+    T.truthy(V.swat_refusal() ~= nil, "Sergeant ailleurs ne compte pas")
+    V.change_department("vice_city")
+    T.equal(V.swat_refusal(), nil)
+    V.show_careers()
+    T.equal({ w.put.capri.swat_rank, w.put.capri.swat_xp }, { "Sergeant", 3750 } :: any)
+    C.SWAT_RANK = "Cadet"
+    V.change_department("capri")
+    T.equal(V.swat_refusal(), nil, "reglable")
 end)

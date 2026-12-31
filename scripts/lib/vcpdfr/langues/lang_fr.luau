@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "le secteur",
         ["le secteur n'est pas accessible. intervention close."] = "Le secteur n'est pas accessible. Intervention close.",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "Le service se prend à la base Mile Zero Air Station. Elle est indiquée sur votre GPS.",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "Le service SWAT vous est maintenant ouvert dans ce service.",
         ["le sud"] = "le sud",
         ["le sud-est"] = "le sud-est",
         ["le sud-ouest"] = "le sud-ouest",
@@ -2479,9 +2480,6 @@ return {
         ["une lumiere verte s'allume. on vole droit !"] = "Une lumière verte s'allume. On vole droit !",
         ["une patrouille est prise sous le feu de plusieurs suspects. portez assistance aux policiers pieges."] = "Une patrouille est prise sous le feu de plusieurs suspects. Portez assistance aux policiers piégés.",
         ["une personne alcoolisee perturbe les passants."] = "Une personne alcoolisée perturbe les passants.",
-        ["une personne armee en attaque une autre (5 s)"] = "Une personne armée en attaque une autre (5 s)",
-        ["une personne armee m'attaque (5 s)"] = "Une personne armée m'attaque (5 s)",
-        ["une personne au comportement suspect est signalee."] = "Une personne au comportement suspect est signalée.",
     },
     prefixes = {
         [" "] = {
@@ -2645,6 +2643,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "Arrivé sur place : {1}, mais l'accident a déjà été dégagé. Appel clos." },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "Sélectionnez à nouveau « Ajouter {1} ici » dans les 5 s pour confirmer." },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "Arrivé sur place : {1}. Le central localise le suspect..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "Service SWAT : à partir du grade {1} dans ce service. Encore {2} XP." },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "Mandat d'arrêt actif ({1}). Soyez prudent." },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "Seulement {1}. Continuez la fouille." },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "Suspects actifs : {1}" },

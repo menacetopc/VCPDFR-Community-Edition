@@ -586,7 +586,8 @@ return function(M: any)
         for i, entry in entries do
             local label = if type(entry) == "table" then entry.text else entry
             local enabled = type(entry) ~= "table" or entry.enabled ~= false
-            table.insert(list, row(tostring(label), "dialog", if enabled then "Selectionnez pour executer cette action." else "Action momentanement indisponible.", enabled, i))
+            table.insert(list, row(tostring(label), "dialog", (type(entry) == "table" and entry.info) or (if enabled then "Selectionnez pour executer cette action." else "Action momentanement indisponible."), enabled, i,
+                if type(entry) == "table" then entry.badge else nil))
         end
         if reuse then
             local p = active

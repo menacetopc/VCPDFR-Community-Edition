@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une pile d'amendes impayees"] = "ein paar unbezahlte Strafzettel",
+        ["une pile de fausses pieces d'identite"] = "ein Stapel gefälschter Ausweise",
+        ["une pile de plaques d'immatriculation volees"] = "mehrere gestohlene Kennzeichen",
+        ["une seule tong"] = "Ein einzelner Flip-Flop",
         ["une unite aerienne est deja engagee."] = "Eine Lufteinheit ist schon im Einsatz.",
         ["une unite recherche le vehicule d'un braquage."] = "Eine Einheit sucht das Fluchtfahrzeug nach einem Überfall.",
         ["une unite signale un refus d'obtemperer en cours."] = "Eine Einheit meldet einen Fahrer, der nicht anhält.",

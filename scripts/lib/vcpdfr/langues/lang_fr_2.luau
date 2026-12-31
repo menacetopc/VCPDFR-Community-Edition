@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une personne armee en attaque une autre (5 s)"] = "Une personne armée en attaque une autre (5 s)",
+        ["une personne armee m'attaque (5 s)"] = "Une personne armée m'attaque (5 s)",
+        ["une personne au comportement suspect est signalee."] = "Une personne au comportement suspect est signalée.",
         ["une personne ivre derange les gens."] = "Une personne ivre dérange les gens.",
         ["une pile d'amendes impayees"] = "une pile d'amendes impayées",
         ["une pile de fausses pieces d'identite"] = "une pile de fausses pièces d'identité",

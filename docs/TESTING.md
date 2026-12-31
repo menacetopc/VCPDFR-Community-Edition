@@ -61,6 +61,7 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The career so far belongs to the department of the uniform
 - [ ] At another station the duty menu offers its department: Cadet, $750, its uniform
 - [ ] Back again: rank, money, weapons and uniform are as before, also after a restart
+- [ ] As a Cadet the SWAT patrol is grey and names the rank, as a Sergeant it works
 - [ ] The locker shows only the uniforms of the department
 - [ ] Highway Patrol: patrol and motorcycle uniform
 - [ ] New stations: Belville, Waning Sands, Kelly County (state prison), Lummox County (in the building of the Highway Patrol)

@@ -1,5 +1,7 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["regardez bien par le hublot, pilote. c'est l'histoire."] = "Дивіться уважно у вікно, пілоте. Це історія.",
+        ["regardez la chaussee, les gens conduisent comme si c'etait une piste de course."] = "Стежте за дорогою, тут їздять як на перегонах.",
         ["regardez sauve. en service, vous obtenez desormais exactement ce look (jusqu'au redemarrage du jeu)."] = "Вигляд збережено. На службі ви матимете саме такий вигляд (до перезапуску гри).",
         ["reglages et raccourcis modifiables."] = "Змінювані налаштування та клавіші.",
         ["reglement de comptes"] = "Розбірка банд",

@@ -227,10 +227,29 @@ T.test("radio: ouverture F6 et manette depuis le mod en jeu simule", function()
     T.wait(150)
     T.pad_press("A")
     T.wait(400)
-    T.logged("on duty: weapons cleared")
+    T.equal(T.log_count("on duty: weapons cleared"), 0, "un Cadet ne prend pas de service SWAT")
+    -- le meme chemin avec le grade
     T.wait(12000) -- la sauvegarde part par petites ecritures, plus espacees si le disque est lent
+    local saved = T.storage_read("vcpdfr")
+    saved.xp = 3750
+    T.storage_seed("vcpdfr", saved)
+    T.equal(T.reload("vcpdfr.luau"), 1)
+    T.wait(12500)
+    T.pad_hold("LB")
+    T.wait(100)
+    T.pad_press("DPAD_DOWN")
+    T.wait(100)
+    T.pad_release("LB")
+    T.wait(350)
+    for _, key in { "A", "A", "DPAD_DOWN", "A" } do
+        T.pad_press(key)
+        T.wait(150)
+    end
+    T.wait(400)
+    T.logged("on duty: weapons cleared")
+    T.wait(12000)
     T.equal(T.storage_read("vcpdfr").duty_mode, "swat")
-    T.equal(T.log_count("panel: radio open"), 2)
+    T.equal(T.log_count("panel: radio open"), 3)
     T.equal(T.log_count("panel radio failed"), 0)
 end)
 

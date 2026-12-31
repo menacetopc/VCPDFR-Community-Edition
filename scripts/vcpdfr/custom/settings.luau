@@ -8,6 +8,7 @@ return {
         -- WHEEL_HINT_X = 420,        -- the radio hint beside the weapon wheel: larger = further right
         -- FINDS_KEEP_S = 9,          -- how long the finds of a search stay on the screen, seconds
         -- STATION_RADIUS_M = 30,     -- how close to the station you go on duty, metres
+        -- SWAT_RANK = "Lieutenant",  -- SWAT duty from this rank on ("Cadet": for everybody)
         -- REP = { arrest_ok = 3 },   -- tables can be changed in part
     },
     -- Files of yours in the same folder, without .luau. See docs/CUSTOMIZE.md.

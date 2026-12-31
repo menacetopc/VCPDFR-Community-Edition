@@ -168,6 +168,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 
 ### SWAT / NOOSE
 
+- Has to be earned: from the rank of Sergeant on, in each department on its own
 - High-risk calls only
 - Heavy and light tactical outfits
 - Carbine with attachments and a service pistol

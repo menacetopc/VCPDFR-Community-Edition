@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-520 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+521 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -179,6 +179,7 @@
 | `OFFICER_NAME` | `"Jason Duval"` |  |
 | `ZONES_ON` | `true` | false: calls everywhere, whatever the department |
 | `ZONE_WAIT_S` | `6` | outside for this long before dispatch says so |
+| `SWAT_RANK` | `"Sergeant"` | SWAT duty from this rank on, in the department being played. A name of C.RANKS; "Cadet": for everybody |
 | `CONFIRM_S` | `12` | a reset has to be confirmed within this time |
 | `DEPARTMENTS` | `{ { id = "vice_city", name = "Vice City Police Department", short =...` | station: C.BUILTIN_STATIONS (vcpdfr.luau). The uniforms name their department themselves: C.UNIFORMS (uniform.luau) |
 

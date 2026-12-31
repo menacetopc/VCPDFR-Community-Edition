@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "el área",
         ["le secteur n'est pas accessible. intervention close."] = "El sector no es accesible. Intervención cerrada.",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "El servicio empieza en Mile Zero Air Station. Está en su GPS.",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "El servicio SWAT ya está abierto para ti en este departamento.",
         ["le sud"] = "el sur",
         ["le sud-est"] = "el sureste",
         ["le sud-ouest"] = "el suroeste",
@@ -2492,9 +2493,6 @@ return {
         ["une unite signale un refus d'obtemperer en cours."] = "Una unidad señala una negativa a cumplir en curso.",
         ["une unite tactique noose vient en renfort."] = "Una unidad táctica de NOOSE acude en apoyo.",
         ["une unite vient vous assister."] = "Una unidad vendrá a ayudarle.",
-        ["une vedette a atteint la base."] = "Una lancha llegó a la base.",
-        ["une vehicule de patrouille a ete amenee derriere vous."] = "Han traído un coche patrulla detrás de usted.",
-        ["une voiture declaree volee a ete apercue."] = "Se avistó un automóvil reportado como robado.",
     },
     prefixes = {
         [" "] = {
@@ -2658,6 +2656,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "En el lugar: {1}, pero el accidente ya está despejado. Aviso cerrado." },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "Seleccione \"Agregar {1} aquí\" nuevamente dentro de 5 s para confirmar." },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "En el lugar: {1}. La central está localizando al sospechoso..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "Servicio SWAT: desde el rango {1} en este departamento. Faltan {2} XP." },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "Orden de arresto activa ({1}). Tenga cuidado." },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "Solo {1}. Continúe el registro." },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "Sospechosos activos: {1}" },

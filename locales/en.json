@@ -3056,5 +3056,7 @@
   "Zone : tout Leonida. Validez pour y continuer votre carriere.": "Zone: all of Leonida. Confirm to go on with your career there.",
   "Highway Patrol Bike": "Highway Patrol Bike",
   "Gauche / droite : choisir une autre piece de votre service.": "Left / right: choose another piece of your department.",
-  "Les tenues de votre service.": "The uniforms of your department."
+  "Les tenues de votre service.": "The uniforms of your department.",
+  "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT duty: from the rank of {1} in this department. {2} XP to go.",
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT duty is now open to you in this department."
 }

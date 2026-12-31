@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "该地区",
         ["le secteur n'est pas accessible. intervention close."] = "该扇区不可访问。干预结束。",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "请前往 Mile Zero Air Station 上勤。已在 GPS 上标出。",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "你现在可以在本部门执行 SWAT 任务。",
         ["le sud"] = "南",
         ["le sud-est"] = "东南",
         ["le sud-ouest"] = "西南",
@@ -2682,10 +2683,6 @@ return {
         ["yellow"] = "黄色",
         ["yes ! j'ai un helico de l'armee ! trop facile !"] = "耶！我搞到军用直升机了！太简单了！",
         ["yes, i've had it for years."] = "是的,我已经拥有它很多年了。",
-        ["yes, it's mine."] = "是的,它是我的。",
-        ["yes. the registration is in the glove box."] = "是的。行驶证在手套箱里。",
-        ["you took too long. call reassigned to another unit."] = "你花了太长时间。警情已重新分配给另一个单位。",
-        ["your partner"] = "你的伙伴",
     },
     prefixes = {
         [" "] = {
@@ -2849,6 +2846,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "已到达{1},但事故已经清理完毕。警情结束。" },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "在5秒内再次选择“在此处添加{1}”进行确认。" },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "已到达{1}。指挥中心正在寻找嫌疑人..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "SWAT 任务：需要在本部门达到 {1} 等级。还需要 {2} XP。" },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "对象有有效逮捕令({1})。请小心。" },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "只有{1}，继续搜查。" },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "活跃嫌疑人:{1}" },

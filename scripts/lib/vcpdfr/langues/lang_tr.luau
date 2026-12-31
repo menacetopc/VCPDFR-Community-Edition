@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "bölge",
         ["le secteur n'est pas accessible. intervention close."] = "Bölgeye ulaşılamıyor. Çağrı kapandı.",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "Göreve Mile Zero Hava Üssü'nde başla. GPS'inde işaretli.",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "SWAT görevi bu birimde artık size açık.",
         ["le sud"] = "güney",
         ["le sud-est"] = "güneydoğu",
         ["le sud-ouest"] = "güneybatı",
@@ -2594,10 +2595,6 @@ return {
         ["voleur"] = "HIRSIZ",
         ["vom feuer vf5"] = "Vom Feuer VF5",
         ["vos menaces ne changent rien. la cible est choisie."] = "Tehditleriniz hiçbir şeyi değiştirmez. Hedef belli.",
-        ["vos positions, garage automobile, gares, teleportation."] = "Konumların, garaj, karakollar, ışınlanma.",
-        ["votre appareil arrive"] = "Uçağın geliyor",
-        ["votre grade : "] = "Rütben: ",
-        ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Konumun okunamadı. Tekrar dene.",
     },
     prefixes = {
         [" "] = {
@@ -2761,6 +2758,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "Olay yerinde: {1}, ama kaza çoktan temizlenmiş. Çağrı kapandı." },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "Onaylamak için 5 sn içinde \"Buraya {1} ekle\" seçeneğini tekrar seç." },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "Olay yerinde: {1}. Merkez şüphelinin yerini buluyor..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "SWAT görevi: bu birimde {1} rütbesinden itibaren. {2} XP kaldı." },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "Kişi hakkında arama kararı var ({1}). Dikkatli ol." },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "Sadece {1}. Aramaya devam et." },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "Etkin şüpheliler: {1}" },

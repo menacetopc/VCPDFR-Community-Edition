@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-87 modules, 554 shared functions.
+87 modules, 555 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -217,6 +217,7 @@ VCPDFR: the career of Jason Duval, one for each department. Whoever starts in Vi
 | `in_zone(x: number?, y: number?): boolean` | does the department being played answer calls here? |
 | `reset_career(id: any): (boolean, string)` | --------------------------------------------------------------------- Starting again --------------------------------------------------------------------- id of a department, or "all". The last single one can be taken back. |
 | `undo_reset(): (boolean, string)` |  |
+| `swat_refusal(): string?` | nil: allowed. Else the reason, in words for the player |
 | `career_card(): any` | for other mods and plugins: a copy, changing it changes nothing |
 | `note(event: string, a: any, b: any)` |  |
 | `tell(what: string, ...: any)` |  |

@@ -1,5 +1,12 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["weapon request rejected"] = "weapon request rejected",
+        ["weapon request timed out"] = "weapon request timed out",
+        ["weapon unavailable"] = "weapon unavailable",
+        ["weaves and brakes for no reason."] = "Weaves and brakes for no reason.",
+        ["what? no."] = "What? No.",
+        ["white"] = "WHITE",
+        ["witnessed "] = "witnessed ",
         ["wrings their hands"] = "wrings their hands",
         ["wrong driver cited"] = "wrong driver cited",
         ["y a rien a voir ici ! je peche, c'est tout !"] = "Nothing to see here! I'm fishing, that's all!",

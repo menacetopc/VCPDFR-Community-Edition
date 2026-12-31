@@ -3056,5 +3056,7 @@
   "Zone : tout Leonida. Validez pour y continuer votre carriere.": "Зона: вся Леонида. Подтвердите, чтобы продолжить карьеру там.",
   "Highway Patrol Bike": "Мотопатруль Highway Patrol",
   "Gauche / droite : choisir une autre piece de votre service.": "Влево / вправо: другая деталь формы вашего управления.",
-  "Les tenues de votre service.": "Форма вашего управления."
+  "Les tenues de votre service.": "Форма вашего управления.",
+  "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "Служба SWAT: со звания {1} в этом управлении. Ещё {2} XP.",
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "Служба SWAT в этом управлении теперь вам доступна."
 }

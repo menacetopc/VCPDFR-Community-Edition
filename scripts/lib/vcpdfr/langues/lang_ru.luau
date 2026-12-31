@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "район",
         ["le secteur n'est pas accessible. intervention close."] = "До района не добраться. Вызов закрыт.",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "Начать службу можно на базе Mile Zero Air Station. Она отмечена на GPS.",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "Служба SWAT в этом управлении теперь вам доступна.",
         ["le sud"] = "юг",
         ["le sud-est"] = "юго-восток",
         ["le sud-ouest"] = "юго-запад",
@@ -1987,10 +1988,6 @@ return {
         ["recherche abandonnee."] = "Поиск прекращён.",
         ["recherche annulee."] = "Поиск отменён.",
         ["recherche confiee a une autre unite."] = "Поиск продолжит другой экипаж.",
-        ["recherche de voiture"] = "Обыск машины",
-        ["recommencer dans ce service"] = "Начать заново здесь",
-        ["recommencer dans un service ou partout."] = "Начать заново в одном управлении или везде.",
-        ["reconnaissance"] = "Разведка",
     },
     prefixes = {
         [" "] = {
@@ -2154,6 +2151,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "На месте: {1}, но последствия ДТП уже устранены. Вызов закрыт." },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "Снова выберите «Добавить {1} здесь» в течение 5 с для подтверждения." },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "На месте: {1}. Диспетчер ищет подозреваемого..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "Служба SWAT: со звания {1} в этом управлении. Ещё {2} XP." },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "На человека есть ордер ({1}). Будьте осторожны." },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "Только {1}. Ищите дальше." },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "Подозреваемых: {1}" },

@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vos positions, garage automobile, gares, teleportation."] = "Konumların, garaj, karakollar, ışınlanma.",
+        ["votre appareil arrive"] = "Uçağın geliyor",
+        ["votre grade : "] = "Rütben: ",
+        ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Konumun okunamadı. Tekrar dene.",
         ["votre progression a ete retablie depuis la base de donnees."] = "İlerlemeniz veritabanından geri yüklendi.",
         ["votre service : service, appels, secours, radio."] = "Vardiyan: görev, çağrılar, destek, telsiz.",
         ["votre service actuel."] = "Şu anki biriminiz.",

@@ -1358,6 +1358,7 @@ return {
         ["le secteur"] = "район",
         ["le secteur n'est pas accessible. intervention close."] = "До району не дістатися. Виклик закрито.",
         ["le service se prend a la base mile zero air station. elle est indiquee sur votre gps."] = "Почати службу можна на базі Mile Zero Air Station. Її позначено на GPS.",
+        ["le service swat vous est maintenant ouvert dans ce service."] = "Служба SWAT у цьому управлінні тепер вам доступна.",
         ["le sud"] = "південь",
         ["le sud-est"] = "південний схід",
         ["le sud-ouest"] = "південний захід",
@@ -2004,8 +2005,6 @@ return {
         ["refuser l'appel en attente"] = "Відхилити виклик в очікуванні",
         ["refuser la mission"] = "Відмовитися від завдання",
         ["refuser un appel"] = "Відхилити виклик",
-        ["regardez bien par le hublot, pilote. c'est l'histoire."] = "Дивіться уважно у вікно, пілоте. Це історія.",
-        ["regardez la chaussee, les gens conduisent comme si c'etait une piste de course."] = "Стежте за дорогою, тут їздять як на перегонах.",
     },
     prefixes = {
         [" "] = {
@@ -2169,6 +2168,7 @@ return {
             { "^Sur scene a (.-), mais l'accident a deja ete eclairci%. Appel ferme%.$", ", mais l'accident a deja ete eclairci. Appel ferme.", "На місці: {1}, але наслідки ДТП вже усунено. Виклик закрито." },
             { "^Selectionnez \"Ajouter (.-) ici\" a nouveau dans les 5 s pour confirmer%.$", " ici\" a nouveau dans les 5 s pour confirmer.", "Знову оберіть «Додати {1} тут» упродовж 5 с для підтвердження." },
             { "^Sur scene a (.-)%. La depeche localise le suspect%.%.%.$", ". La depeche localise le suspect...", "На місці: {1}. Диспетчер шукає підозрюваного..." },
+            { "^Service SWAT : a partir du grade (.-) dans ce service%. Encore (.-) XP%.$", "Service SWAT : a partir du grade ", "Служба SWAT: зі звання {1} у цьому управлінні. Ще {2} XP." },
             { "^Subject has an active warrant %((.-)%)%. Use caution%.$", "Subject has an active warrant (", "На людину є ордер ({1}). Будьте обережні." },
             { "^Seulement (.-)%. Continuez la fouille%.$", ". Continuez la fouille.", "Лише {1}. Шукайте далі." },
             { "^Suspects actifs : (.-)$", "Suspects actifs : ", "Підозрюваних: {1}" },

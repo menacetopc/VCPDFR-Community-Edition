@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une vedette a atteint la base."] = "Una lancha llegó a la base.",
+        ["une vehicule de patrouille a ete amenee derriere vous."] = "Han traído un coche patrulla detrás de usted.",
+        ["une voiture declaree volee a ete apercue."] = "Se avistó un automóvil reportado como robado.",
         ["une voiture est partie apres un accident."] = "Un coche abandonado tras un accidente.",
         ["une voiture quitte les lieux d'un vol. retrouvez-la avant que le conducteur ne disparaisse."] = "Un coche abandona el lugar de un robo. Encuéntrela antes de que el conductor desaparezca.",
         ["uniforme"] = "TIENDA DE UNIFORMES",

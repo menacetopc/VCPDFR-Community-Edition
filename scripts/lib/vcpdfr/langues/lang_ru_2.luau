@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["recherche de voiture"] = "Обыск машины",
+        ["recommencer dans ce service"] = "Начать заново здесь",
+        ["recommencer dans un service ou partout."] = "Начать заново в одном управлении или везде.",
+        ["reconnaissance"] = "Разведка",
         ["recours a la force"] = "применение силы",
         ["recours a la force a l'etude"] = "применение силы проверяется",
         ["recours injustifie a la force meurtriere"] = "необоснованное применение смертельной силы",

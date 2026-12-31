@@ -17,6 +17,7 @@ return function(M: any)
     C.OFFICER_NAME = "Jason Duval"
     C.ZONES_ON = true -- false: calls everywhere, whatever the department
     C.ZONE_WAIT_S = 6 -- outside for this long before dispatch says so
+    C.SWAT_RANK = "Sergeant" -- SWAT duty from this rank on, in the department being played. A name of C.RANKS; "Cadet": for everybody
     C.CONFIRM_S = 12 -- a reset has to be confirmed within this time
 
     -- station: C.BUILTIN_STATIONS (vcpdfr.luau). The uniforms name their department themselves: C.UNIFORMS (uniform.luau)
@@ -329,6 +330,22 @@ return function(M: any)
         return true, "Progression retablie."
     end
 
+    -- ---------------------------------------------------------------------
+    -- SWAT duty has to be earned
+    -- ---------------------------------------------------------------------
+    local function swat_xp(): number
+        for _, r in C.RANKS or {} do
+            if r.name == C.SWAT_RANK then return r.xp end
+        end
+        return 0
+    end
+    -- nil: allowed. Else the reason, in words for the player
+    function V.swat_refusal(): string?
+        local missing = swat_xp() - M.xp()
+        if missing <= 0 then return nil end
+        return string.format("Service SWAT : a partir du grade %s dans ce service. Encore %d XP.", C.SWAT_RANK, missing)
+    end
+
     -- for other mods and plugins: a copy, changing it changes nothing
     function V.career_card(): any
         return { name = C.OFFICER_NAME, department = all.active, department_name = V.department.name, rank = M.rank(), xp = M.xp(), money = V.pay, reputation = V.rep,
@@ -475,7 +492,7 @@ return function(M: any)
                 shown[d.id] = mark
                 V.mdt_put("departments", d.id, { name = d.name, short = d.short, order = i, active = d.id == all.active, xp = c.xp or 0, money = c.money or C.PAY_START, rep = c.rep or C.REP_START,
                     rank = M.rank_of(c.xp or 0), undo = parts[5] == "true", figures = figures,
-                    x = if at[d.id] ~= nil then math.floor(at[d.id].x) else nil, y = if at[d.id] ~= nil then math.floor(at[d.id].y) else nil, everywhere = d.everywhere == true, uniforms = uniforms[d.id] })
+                    x = if at[d.id] ~= nil then math.floor(at[d.id].x) else nil, y = if at[d.id] ~= nil then math.floor(at[d.id].y) else nil, everywhere = d.everywhere == true, swat_rank = C.SWAT_RANK, swat_xp = swat_xp(), uniforms = uniforms[d.id] })
             end
         end
     end

@@ -624,6 +624,7 @@ end
 
 local function add_xp(amount: number, why: string)
     local before = rank_of(xp)
+    local no_swat = V.swat_refusal ~= nil and V.swat_refusal() ~= nil
     xp = math.max(0, xp + amount)
     V.store.set("xp", xp)
     local after = rank_of(xp)
@@ -639,6 +640,7 @@ local function add_xp(amount: number, why: string)
     if after ~= before then
         if amount >= 0 then
             hint("AVANCEMENT", "Vous avez ete promu a " .. after .. "!", 8)
+            if no_swat and V.swat_refusal() == nil then hint("SWAT", "Le service SWAT vous est maintenant ouvert dans ce service.", 8) end
         else
             hint("RETROMINATION", "Vous avez ete retrograde a " .. after .. ".", 8)
         end
@@ -2404,6 +2406,11 @@ local function toggle_duty(me: string, mode: string?)
         hint("PATROUILLE", "Rendez-vous dans un commissariat ou au bureau du sherif pour prendre votre service. Ils sont indiques sur la carte.", 6)
         return
     end
+    local no_swat = V.swat_refusal() -- a high rank first (carriere/departments.luau)
+    if not on_duty and mode == "swat" and no_swat ~= nil then -- whatever way it was asked
+        hint("SWAT", no_swat, 6)
+        return
+    end
     if on_duty then
         if mode == nil then
             set_duty(me, false)
@@ -2415,7 +2422,7 @@ local function toggle_duty(me: string, mode: string?)
     -- not V.talk_open: a menu the game closed by itself leaves it on, and the duty key did nothing from then on
     elseif V.radio_may_open_dialog() or (V.panel == nil and not V.ui_busy and not GameUI.is_menu_open()) then
         -- the station of another department: go on duty there with the career you have there
-        local rows, others = { "Patrouille classique", "Patrouille SWAT" }, {}
+        local rows, others = { "Patrouille classique", if no_swat == nil then "Patrouille SWAT" else { text = "Patrouille SWAT", enabled = false, info = no_swat, badge = C.SWAT_RANK } } :: { any }, {}
         for _, d in V.departments_at(stations[(nearest_station(me)) or 0]) do
             if d.id ~= V.department.id and not V.career_fresh() then
                 table.insert(others, d.id)
