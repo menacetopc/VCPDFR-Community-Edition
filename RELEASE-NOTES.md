@@ -16,6 +16,8 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 - 17 departments with a career, a patrol zone and uniforms of their own, and a database that keeps your progress.
 - Prisoner transport: the van stops on the road next to the prisoner and takes them along, even from a yard or without a rear seat.
 - Officers hold a prisoner by the arm, with the cuffed steps of the game. You can do it too.
+- Hand on the holster: a warning between talking and drawing. People calm down, get nervous, give up or draw.
+- Flashlight: part of the equipment, shows at night what lies open in a stopped car.
 - SWAT duty has to be earned: from the rank of Sergeant on, in each department on its own.
 - A plugin SDK laid out like LSPDFR: others can write callouts and plugins for VCPDFR.
 - Your own settings and modules, in a folder no update touches.

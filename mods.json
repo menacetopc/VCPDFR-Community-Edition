@@ -42,6 +42,7 @@
     "scripts/lib/vcpdfr/controles/evidence.luau",
     "scripts/lib/vcpdfr/controles/interactions.luau",
     "scripts/lib/vcpdfr/controles/items.luau",
+    "scripts/lib/vcpdfr/controles/readiness.luau",
     "scripts/lib/vcpdfr/controles/search.luau",
     "scripts/lib/vcpdfr/controles/talk.luau",
     "scripts/lib/vcpdfr/garage/kits.luau",

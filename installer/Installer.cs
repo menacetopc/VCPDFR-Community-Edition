@@ -1067,6 +1067,7 @@ class MainForm : Form
         new[] { "transport", LauncherLocale.T("Transport de détenus"), "Alt+T", LauncherLocale.T("RB + croix droite") },
         new[] { "backup", LauncherLocale.T("Renforts en patrouille"), "Alt+B", LauncherLocale.T("Radio → Renforts") },
         new[] { "command", LauncherLocale.T("Donner un ordre en visant"), "Alt+G", "X" },
+        new[] { "holster", LauncherLocale.T("Main sur l'étui"), KeyboardLayout.Azerty ? "W" : "Z", LauncherLocale.T("LB + croix droite") },
         new[] { "hud", LauncherLocale.T("Afficher / masquer le HUD"), "Alt+H", LauncherLocale.T("Menu F4") },
         new[] { "lights", LauncherLocale.T("Gyrophares"), KeyboardLayout.Azerty ? "A" : "Q", LauncherLocale.T("L3 / RB + croix haut") },
         new[] { "pattern", LauncherLocale.T("Changer le mode lumineux"), KeyboardLayout.Azerty ? "Shift+A" : "Shift+Q", LauncherLocale.T("Radio → Véhicule") },

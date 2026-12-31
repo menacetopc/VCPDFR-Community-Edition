@@ -3,7 +3,7 @@ return function(M: any)
     local C, V = M.C, M.V
     C.KEYBIND_DEFAULTS = {
         radio = "F6", duty = "Alt+P", accept = "Alt+Y", decline = "Alt+N", stop = "Alt+R", finish = "Alt+X",
-        backup = "Alt+B", transport = "Alt+T", command = "Alt+G", hud = "Alt+H", lights = "A", pattern = "Shift+A",
+        backup = "Alt+B", transport = "Alt+T", command = "Alt+G", hud = "Alt+H", lights = "A", pattern = "Shift+A", holster = "W",
     }
 
     -- `A` is a free key on AZERTY and "steer left" on QWERTY: there the light bar went on and off in the bends. The
@@ -14,6 +14,7 @@ return function(M: any)
     end
     if layout == "qwerty" then
         C.KEYBIND_DEFAULTS.lights, C.KEYBIND_DEFAULTS.pattern = "Q", "Shift+Q"
+        C.KEYBIND_DEFAULTS.holster = "Z" -- on AZERTY that is "walk ahead"
         -- once: the old default saved with the other keys. A later choice of A is kept.
         local old = vise.storage.get("keybinds")
         if vise.storage.get("layout_checked") ~= true then
@@ -124,7 +125,7 @@ return function(M: any)
 
     function V.binding_layout(layout: string): string
         local key = if layout == "azerty" then "A" else "Q"
-        local _, message = apply({ lights = key, pattern = "Shift+" .. key })
+        local _, message = apply({ lights = key, pattern = "Shift+" .. key, holster = if layout == "azerty" then "W" else "Z" })
         return message
     end
 

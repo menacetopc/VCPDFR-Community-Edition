@@ -481,6 +481,7 @@ return function(M: any)
         end
         return rows
     end
+    C.FLASHLIGHT = true -- handed out at the start of every shift, free
     C.LOADOUT_SETTLE_S = 2.0 -- quiet time after a pick or a body switch
     C.LOADOUT_CLEAR_S = 1.0 -- between taking the old weapons and giving the new ones
 
@@ -521,6 +522,7 @@ return function(M: any)
         if #guns == 0 then
             return
         end
+        if C.FLASHLIGHT then table.insert(guns, 1, "flashlight") end -- first: nothing else is thrown out for it, and it is not left in the hand
         local gen = V.loadout_gen
         log("weapon store: loadout " .. table.concat(guns, " "))
         local function step(i: number)
@@ -544,7 +546,7 @@ return function(M: any)
             local function next_gun()
                 step(i + 1)
             end
-            if not V.native_give(me, guns[i], { on_done = next_gun, fit = if guns[i] == "taser" then "keep" else nil }) then
+            if not V.native_give(me, guns[i], { on_done = next_gun, fit = if guns[i] == "taser" or guns[i] == "flashlight" then "keep" else nil }) then
                 next_gun()
             end
         end

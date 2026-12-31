@@ -140,7 +140,7 @@ function V.vehicle_search_menu(s: Stop, reopen: any)
     local rows = {}
     local r: any = s.record
     for _, area in C.SEARCH_ORDER do
-        table.insert(rows, { text = C.SEARCH_AREAS[area], enabled = not r.searched and not (r.areas and r.areas[area]) })
+        table.insert(rows, { text = C.SEARCH_AREAS[area], badge = if r.seen_area == area then "VU" else nil, enabled = not r.searched and not (r.areas and r.areas[area]) })
     end
     local ok = V.radio_dialog("FOUILLER LE VEHICULE", rows, {
         valid = function() return M.stop() == s and not s.foot and s.stage == "stopped" end,

@@ -41,6 +41,7 @@ return function(M: any)
         { "finish", "Terminer une intervention" }, { "command", "Donner un ordre" },
         { "backup", "Renforts" }, { "transport", "Transport de detenus" },
         { "lights", "Gyrophares" }, { "pattern", "Mode lumineux" }, { "hud", "Afficher le HUD" },
+        { "holster", "Main sur l'etui" },
     }
 
     local function row(label: string, id: string, description: string, enabled: boolean?, value: any?, badge: string?): any

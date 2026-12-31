@@ -151,6 +151,8 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 
 ### Traffic stops and arrests
 
+- Hand on the holster as a warning: people calm down, get nervous, give up or draw
+- A flashlight at the windows of a stopped car shows at night what lies open in it
 - Pull vehicles over, and the driver parks at the side of the road
 - Check ID, license, plate and warrants
 - Ask questions, run a breath test
@@ -189,6 +191,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 - Light bars, light patterns, siren and traffic that makes way
 - Armory with attachments
 - Locker room with uniforms, body armor, healing and ammunition
+- A flashlight at the start of every shift, free
 - Quick repair on the spot for $100
 
 ### Languages and performance
@@ -242,6 +245,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 | Give an order, arrest at close range (while aiming) | X | Alt + G |
 | Backup | by radio | Alt + B |
 | Prisoner transport | RB + D-pad right | Alt + T |
+| Hand on the holster | LB + D-pad right | Z (AZERTY: W) |
 | End a call | LB + D-pad left | Alt + X |
 | Emergency lights | RB + D-pad up or L3 | Q (AZERTY: A) |
 | Siren | RB + D-pad down | G |

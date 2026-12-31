@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-533 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+548 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -200,6 +200,7 @@
 | `FUEL_CAR_M` | `7` |  |
 | `LOCKER` | `{ { id = "armour", text = "Gilet pare-balles", price = 150, info = ...` | --------------------------------------------------------------------- The menu --------------------------------------------------------------------- |
 | `ARMORY` | `{ { id = "pistol", text = "Klose K17", slot = "side", rank = 1, pri...` | order = card order of the design (sidearm, taser, long guns, melee); id = picture name |
+| `FLASHLIGHT` | `true` | handed out at the start of every shift, free |
 | `LOADOUT_SETTLE_S` | `2.0` | quiet time after a pick or a body switch |
 | `LOADOUT_CLEAR_S` | `1.0` | between taking the old weapons and giving the new ones |
 
@@ -382,6 +383,25 @@
 | --- | --- | --- |
 | `SEARCH_ORDER` | `{ "driver", "passenger", "rear", "trunk" }` | Physical searches are completed one compartment at a time; the result is only recorded when the officer stays next to the vehicle during the search. |
 | `SEARCH_AREAS` | `{ driver = "Siege conducteur", passenger = "Siege passager", rear =...` |  |
+
+## `controles/readiness.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `HOLSTER_DICT` | `0x587B440D` | the game's officer waiting with a hand on the gun |
+| `HOLSTER_CLIP` | `0x71C21326` | the game's officer waiting with a hand on the gun |
+| `HOLSTER_MAX_SPEED` | `2.8` | faster than a walk: the hand comes off |
+| `HOLSTER_SEEN_M` | `12` |  |
+| `HOLSTER_SEEN_S` | `1.2` | this long near somebody before they react |
+| `HOLSTER_FREE` | `2` | harmless people per shift it may be shown to without a complaint |
+| `HOLSTER_REP` | `-1` |  |
+| `HOLSTER_GIVE_UP` | `0.5` | an armed person gives up this often, else they draw |
+| `HOLSTER_CALM` | `{ polite = 0.95, chatty = 0.9, tired = 0.9, annoyed = 0.7, drunk = ...` | how often a person becomes cooperative, by personality |
+| `LAMP_M` | `3.4` | from the middle of the car |
+| `LAMP_S` | `1.2` | this long at one window |
+| `LAMP_FROM_H` | `20` |  |
+| `LAMP_TO_H` | `6` |  |
+| `LAMP_OPEN` | `0.65` | what is in the car lies open this often |
 
 ## `controles/search.luau`
 

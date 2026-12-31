@@ -50,6 +50,8 @@ return function(M: any)
         buffer.writef32(p, 0x50, -1)
         return V.ai("escort", "TASK::PLAY_ENTITY_SCRIPTED_ANIM", "h,sbuf->", ped, p)
     end
+    -- a clip on the right arm only; also for the hand on the holster (controles/readiness.luau)
+    function V.play_arm(ped: string, dict: number, clip: number, phase: number, speed: number): boolean return play(ped, dict, clip, phase, speed, true) end
     local function playing(ped: string, dict: number, clip: number): boolean return yes("ENTITY::IS_ENTITY_PLAYING_ANIM", "h,u32,u32,i32->b", ped, dict, clip, 1) end
 
     local function ready(g: any, dt: number): boolean

@@ -20,6 +20,7 @@
 --   Alt+R  pull over / stop      LB + D-pad Up
 --   Alt+X  end current callout   LB + D-pad Left
 --   Alt+T  call prisoner transport   RB + D-pad Right
+--   Z      hand on the holster       LB + D-pad Right
 --   A      emergency lights (AZERTY) L3 once in a car (or RB + D-pad Up)
 --   Shift+A next light pattern       G = the game's own siren key
 --   Alt+H  show / hide the HUD       (F4 menu; RB + D-pad Left opens it)
@@ -405,6 +406,7 @@ C.CONTROLS = {
     command = { "Alt+G", "X" },
     backup = { "Alt+B", "LB + D-pad Down" },
     hud = { "Alt+H", "LB + D-pad Down" },
+    holster = { "Z", "LB + D-pad Right" },
 }
 
 local function ctl(name: string): string
@@ -2292,6 +2294,7 @@ local function set_duty(me: string, on: boolean)
         V.clear_shootout(me, nil)
         V.clear_services(true)
         V.escort_clear()
+        V.drop_holster()
         V.central_off()
         -- their updates only run on duty, so their markers would stay on the map
         V.end_event("off duty")
@@ -3205,6 +3208,9 @@ require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint 
 -- A hand on the prisoner's arm: lib/vcpdfr/controles/escort.luau
 require("vcpdfr/controles/escort")({ C = C, V = V, call = call, log = log, valid = valid, pos = pos, dist_between = dist_between, vehicle_of = vehicle_of,
     is_dead = is_dead, speed = speed, prisoners = function() return prisoners end })
+-- Hand on the holster, and what the flashlight shows: lib/vcpdfr/controles/readiness.luau
+require("vcpdfr/controles/readiness")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, dist_between = dist_between, vehicle_of = vehicle_of,
+    is_dead = is_dead, speed = speed, rand = rand, pick = pick, stop = function() return stop end })
 -- Handcuffing somebody who is down after a fight, dead or knocked out; an ambulance takes them: lib/vcpdfr/controles/downed.luau
 require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, dist_between = dist_between,
     vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, stop = function() return stop end, judge = judge_arrest,
@@ -3757,6 +3763,7 @@ V.tick_body = function(dt: number)
         -- RB + right also opens ViceHook's menu: without a prisoner the chord stays silent
         if key_transport() or (#prisoners > 0 and pad_chord_rb("DPAD_RIGHT")) then want_transport = true end
         if V.key_backup() and on_duty then V.want_backup = true end
+        if on_duty and (V.bind_hit("holster") or pad_chord("DPAD_RIGHT")) then V.want_holster = true end
         if on_duty and (key_command() or (V.threat ~= nil and V.pad_plain("X"))) then
             V.want_command = true
         end
@@ -4185,6 +4192,7 @@ V.tick_body = function(dt: number)
         MT.timed("stop", update_stop, me, step)
         MT.timed("prisoners", update_prisoners, me, step)
         V.update_escorts(step)
+        V.update_readiness(me, step)
         V.update_partner(me, step) -- also keeps nearby officers calm (V.calm_cops)
     else
         V.calm_off_duty(me, step)
@@ -4437,6 +4445,7 @@ end)
 local function cleanup(reason: string?)
     pcall(V.mil_unload, reason)
     pcall(V.escort_clear) -- nobody stays attached to somebody
+    pcall(V.drop_holster)
     V.drop_command_prompt()
     V.drop_officers()
     if reason == "reload" then

@@ -1,13 +1,13 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-88 modules, 562 shared functions.
+89 modules, 566 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
-VCPDFR Community Edition: play as a police officer in GTA VI (VISE Luau mod) Based on Leonida Dispatch by Fritix (GPL-3.0). Changes: README.md, CREDITS.md voice clips per character, 2026-12-17d (pursuit units patrol first) (scene map symbols)  Go on duty at your police station, take dispatch callouts, pull drivers over, check licenses, search cars, write citations, chase suspects who run, arrest them and drive them back to the station for booking. You earn XP and ranks.  Needs VISE 0.8.0 or newer on game build 1.0.2.1. Suspects and officers are spawned; a real driver from the traffic is the fallback. Only natives with verified 1.0.2.1 signatures are called.  This file wires the modules in lib/ together (C constants, V shared state, M what a module is given) and runs the tick. VISE refuses a script over 262144 bytes: a new system belongs in its own module, listed in mods.json.  Keyboard (hold Alt)          Controller (hold LB) F6     police radio          LB + D-pad Down Alt+P  go on / off duty      radio > Service Alt+B  open backup menu      radio > Renforts Alt+Y  accept a callout      by radio: hold LB, then D-pad Down Alt+R  pull over / stop      LB + D-pad Up Alt+X  end current callout   LB + D-pad Left Alt+T  call prisoner transport   RB + D-pad Right A      emergency lights (AZERTY) L3 once in a car (or RB + D-pad Up) Shift+A next light pattern       G = the game's own siren key Alt+H  show / hide the HUD       (F4 menu; RB + D-pad Left opens it) At a stopped car or a suspect, walk up and use the game's interact button on the "PARLER" prompt. Everything is also in F4 -> Extensions & Custom Menus.
+VCPDFR Community Edition: play as a police officer in GTA VI (VISE Luau mod) Based on Leonida Dispatch by Fritix (GPL-3.0). Changes: README.md, CREDITS.md voice clips per character, 2026-12-17d (pursuit units patrol first) (scene map symbols)  Go on duty at your police station, take dispatch callouts, pull drivers over, check licenses, search cars, write citations, chase suspects who run, arrest them and drive them back to the station for booking. You earn XP and ranks.  Needs VISE 0.8.0 or newer on game build 1.0.2.1. Suspects and officers are spawned; a real driver from the traffic is the fallback. Only natives with verified 1.0.2.1 signatures are called.  This file wires the modules in lib/ together (C constants, V shared state, M what a module is given) and runs the tick. VISE refuses a script over 262144 bytes: a new system belongs in its own module, listed in mods.json.  Keyboard (hold Alt)          Controller (hold LB) F6     police radio          LB + D-pad Down Alt+P  go on / off duty      radio > Service Alt+B  open backup menu      radio > Renforts Alt+Y  accept a callout      by radio: hold LB, then D-pad Down Alt+R  pull over / stop      LB + D-pad Up Alt+X  end current callout   LB + D-pad Left Alt+T  call prisoner transport   RB + D-pad Right Z      hand on the holster       LB + D-pad Right A      emergency lights (AZERTY) L3 once in a car (or RB + D-pad Up) Shift+A next light pattern       G = the game's own siren key Alt+H  show / hide the HUD       (F4 menu; RB + D-pad Left opens it) At a stopped car or a suspect, walk up and use the game's interact button on the "PARLER" prompt. Everything is also in F4 -> Extensions & Custom Menus.
 
 | Function | What it does |
 | --- | --- |
@@ -410,6 +410,7 @@ VCPDFR: a hand on the arm. The officer leads a cuffed prisoner: they go a step a
 
 | Function | What it does |
 | --- | --- |
+| `play_arm(ped: string, dict: number, clip: number, phase: number, speed: number): boolean return play(ped, dict, clip, phase, speed, true) end` | a clip on the right arm only; also for the hand on the holster (controles/readiness.luau) |
 | `escort_start(leader: string, person: string)` | --------------------------------------------------------------------- For the others --------------------------------------------------------------------- |
 | `escort_stop(person: string)` |  |
 | `escort_clear()` |  |
@@ -454,6 +455,16 @@ Citizen movement, removal of restraints, physical vehicle search, and towing.
 ## `controles/items.luau`
 
 VCPDFR: the objects a search can find. Every id has a picture, scripts/vcpdfr/items/<id>.png (tools/build-items.py). The texts are the source texts of locales/*.json.
+
+## `controles/readiness.luau`
+
+VCPDFR: the step between talking and drawing, and the flashlight. Hand on the holster: one press, and the officer's right hand rests on the holster while everything else goes on. People see it: most show their hands, a nervous one gets more nervous, an armed one gives up or draws. Doing it to harmless people costs some reputation in the end. Flashlight: part of the equipment (carriere/locker.luau). At night it shows what lies open in a stopped car. The arm is a clip of the game, held by the right arm only, as in controles/escort.luau. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `hand_ready(): boolean return hand ~= nil and hand.shown == true end` |  |
+| `drop_holster() take_off("cleared") end` |  |
+| `update_readiness(me: string, dt: number)` | every frame on duty |
 
 ## `controles/search.luau`
 

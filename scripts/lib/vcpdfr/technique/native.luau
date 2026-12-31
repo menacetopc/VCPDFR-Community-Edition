@@ -22,6 +22,7 @@ return function(M: any)
         baton = { key = 0x304358ED, name = "Baton", ammo = 1 },
         -- the script give refuses it for Jason and Lucia: it goes through the inventory (vcpdfr_gear)
         taser = { key = 0xF591E1D5, name = "Coil Shocker", ammo = 20, via = "inv" },
+        flashlight = { key = 0xEBA4BBDE, name = "Flashlight", ammo = 1 }, -- the game's own, from the tools of vise-menu
     }
     C.NATIVE_GIVE_TIMEOUT_S = 8
     C.ACQUIRE_WAIT_S = 2.5 -- not in the inventory by then: the normal give

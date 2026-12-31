@@ -415,7 +415,7 @@ return function(M: any)
         { "EN SERVICE" },
         { "Entrer en/hors service", "duty" }, { "Accepter un appel", "accept" }, { "Refuser un appel", "decline" }, { "Arretez-vous, parlez", "stop" },
         { "Terminer l'intervention ou le controle", "finish" }, { "Levez les mains (visez d'abord)", "command" },
-        { "Transport de prisonniers", "transport" }, { "Appel de secours", "backup" },
+        { "Transport de prisonniers", "transport" }, { "Appel de secours", "backup" }, { "Main sur l'etui", "holster" },
         { "DANS LA VOITURE" },
         { "Lumieres", "lights" }, { "Lumieres et sirene", "siren" },
         { "AFFICHAGE" },

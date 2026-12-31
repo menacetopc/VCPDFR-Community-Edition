@@ -65,6 +65,10 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] Prisoner transport: the van stops on the road, the officer fetches the prisoner, both get in, it leaves. Once on the street, once in a yard. If not: the lines with `transport:` and `scene: van unit` in the log
 - [ ] The transport officer holds the prisoner's arm on the way to the van
 - [ ] Radio, "Hold the prisoner's arm": hand on the arm, they walk, run and stop with you. At a wall or in a doorway they go behind you, then the arm is taken again. Into the car: they let go and get in
+- [ ] Hand on the holster (Z, LB + D-pad right): the right hand is at the holster, the legs walk normally. Running, a car or a drawn weapon ends it
+- [ ] LB + D-pad right does nothing else in the game
+- [ ] Flashlight in the weapon wheel after the start of the shift, the pistol is still there
+- [ ] At night with the flashlight in the hand at the windows of a stopped car: a message for each window
 - [ ] The locker shows only the uniforms of the department
 - [ ] Highway Patrol: patrol and motorcycle uniform
 - [ ] New stations: Belville, Waning Sands, Kelly County (state prison), Lummox County (in the building of the Highway Patrol)

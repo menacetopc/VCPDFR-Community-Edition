@@ -89,6 +89,9 @@ return function(M: any)
         else
             rate *= 0.5
         end
+        if V.hand_ready ~= nil and V.hand_ready() and d < C.MIND_CLOSE_M then
+            rate += if guilty or m.persona == "panicked" then 5 else 1 -- they see the hand on the holster (controles/readiness.luau)
+        end
         if m.persona == "panicked" then
             rate *= 1.4
         elseif m.persona == "tired" then
