@@ -2,224 +2,222 @@
 
 ![VCPDFR Community Edition](installer/logo.png)
 
-**Der kostenlose Polizei-Mod für GTA VI auf dem PC.** Tritt deinen Dienst an, fahr Streife, nimm Einsätze über Funk an, kontrolliere Fahrzeuge und verfolge Verdächtige. Dazu kommen SWAT-Einsätze und ein eigener Militärdienst.
+**The free police mod for GTA VI on PC.** Go on duty, patrol the streets, take calls over the radio, pull drivers over and chase suspects. SWAT operations and a separate military service are included.
 
-*Free police mod for GTA VI on PC: patrols, radio dispatch, traffic stops, pursuits, SWAT and military service. The game texts and the launcher are available in eight languages.*
+[Download](https://github.com/menacetopc/VCPDFR-Community-Edition/releases) · [Report a problem](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) · [Credits](CREDITS.md)
 
-[Download](https://github.com/menacetopc/VCPDFR-Community-Edition/releases) · [Problem melden](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) · [Credits](CREDITS.md)
+> **Status:** version 1.0.0 is in preparation. The changes in this edition have not been fully tested in the game yet.
 
-> **Stand:** Version 1.0.0 ist in Vorbereitung. Die Änderungen dieser Edition sind noch nicht vollständig im Spiel getestet.
+## Contents
 
-## Inhalt
-
-- [Was ist neu in dieser Edition?](#was-ist-neu-in-dieser-edition)
-- [Alle Features](#alle-features)
+- [What is new in this edition?](#what-is-new-in-this-edition)
+- [All features](#all-features)
 - [Launcher](#launcher)
-- [Installieren](#installieren)
-- [Erste Schritte im Spiel](#erste-schritte-im-spiel)
-- [Bedienung](#bedienung)
-- [Hilfe bei Problemen](#hilfe-bei-problemen)
-- [Für Entwickler](#für-entwickler)
+- [Installation](#installation)
+- [First steps in the game](#first-steps-in-the-game)
+- [Controls](#controls)
+- [Troubleshooting](#troubleshooting)
+- [For developers](#for-developers)
 
-## Was ist neu in dieser Edition?
+## What is new in this edition?
 
-Diese Edition baut auf Leonida Dispatch 1.1.12-fr.3.50 von Fritix auf. Das wurde geändert:
+This edition is built on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. These things have changed:
 
-### Festnahmen
+### Arrests
 
-| Vorher | Jetzt |
+| Before | Now |
 | --- | --- |
-| Der Verdächtige war falsch gedreht, die Animationen passten nicht zusammen. | Beide Figuren stehen in der richtigen Position und im richtigen Winkel. |
-| Beide standen schon vor der Animation ineinander und stiessen sich weg. | Sie werden erst direkt vor dem Start hingestellt und stossen sich nicht mehr ab. |
-| Eine Bewegung konnte die Animation abbrechen. | Laufen, Zielen und Schiessen sind währenddessen gesperrt, die Kamera bleibt frei. |
-| Die Festnahme begann aus bis zu 3 m Entfernung. | Du gehst bis auf 1,8 m heran, sonst erscheint ein Hinweis. |
-| Bei einem Abbruch blieben die Figuren ineinander stehen. | Beide gehen auf ihren Platz zurück, die Handschellen werden trotzdem angelegt. |
+| The suspect faced the wrong way and the animations did not match. | Both characters stand in the right place, at the right angle. |
+| They stood inside each other before the animation and pushed each other away. | They are placed right before the start and no longer push each other. |
+| Moving could cancel the animation. | Walking, aiming and shooting are blocked while it plays. The camera stays free. |
+| An arrest could start from up to 3 m away. | You step up to 1.8 m. If you are too far away, a hint tells you. |
+| If the animation was cut off, the characters stayed inside each other. | Both return to where they stood, and the handcuffs still go on. |
 
-### Funk und Einsätze
+### Radio and calls
 
-- **Anzeige am Waffenrad:** Hältst du LB oder Tab, zeigt ein Funk-Symbol rechts neben dem Rad, wie du den Funk öffnest.
-- **Automatische Erkennung:** Die Anzeige wechselt zwischen Controller und Tastatur und zeigt deine eigene Tastenbelegung.
-- **Einsätze über Funk:** Am Controller nimmst du Einsätze über das Funkgerät an. Es öffnet sich direkt beim wartenden Einsatz.
-- **Kombination gleichzeitig drücken:** LB und Steuerkreuz funktionieren auch, wenn du beide zusammen drückst.
+- **Hint beside the weapon wheel:** hold LB or Tab, and a radio icon to the right of the wheel shows how to open the radio.
+- **Automatic detection:** the hint switches between controller and keyboard and shows your own key bindings.
+- **Calls by radio:** on the controller, you answer calls with the radio. It opens directly on the waiting call.
+- **Buttons pressed together:** LB and the D-pad also work when you press both at the same time.
 
-### Drehwinkel
+### Headings
 
-Das Spiel rechnet Winkel in Radiant, der Mod übergab sie an vielen Stellen in Grad. Korrigiert sind:
+The game measures angles in radians, but the mod passed degrees in many places. This is fixed for:
 
-- Verstärkung, Abschleppwagen, Ambulanz und absichernde Streifenwagen
-- Strassensperren, Nagelbänder und geparkte Einheiten
-- Helikopter, Unfallszenen sowie Boote und Flugzeuge im Militärdienst
-- Fahrzeuge in der Garage und dein herbeigerufenes Auto
-- deine Figur beim Durchsuchen eines Fahrzeugs
+- backup units, tow trucks, ambulances and units that secure the lane
+- roadblocks, spike strips and parked units
+- helicopters, accident scenes, and the boats and aircraft of the military service
+- vehicles in the garage and the car you have brought to you
+- your character while searching a vehicle
 
 ### Launcher
 
-- Neues Design mit Seitenleiste, eigenem Logo und eigenem Titelbild
-- Updates kommen aus diesem Repository
-- Einstellungen aus dem Launcher von Leonida Dispatch werden übernommen
+- New design with a sidebar, its own logo and its own picture
+- Updates come from this repository
+- Settings from the Leonida Dispatch launcher are carried over
 
-## Alle Features
+## All features
 
-### Streife und Karriere
+### Patrol and career
 
-- Dienstantritt auf der Wache, wahlweise als normale Streife oder SWAT-Einheit
-- 9 Ränge vom Cadet bis zum Captain, mit Erfahrung, Geld und Ruf
-- Freie Streife, Aufgaben für die Schicht und ein Bericht am Dienstende
-- Regeln für den Einsatz von Gewalt: Unberechtigte Festnahmen kosten Erfahrung
-- Partner, der mitfährt, aussteigt und in Gefechten hilft
+- Go on duty at a police station, as a regular patrol or a SWAT unit
+- 9 ranks from Cadet to Captain, with experience, money and reputation
+- Free patrol, goals for each shift and a report at the end of your duty
+- Rules on the use of force: unjustified arrests cost experience
+- A partner who rides along, gets out with you and helps in shootouts
 
-### Funk und Zentrale
+### Radio and dispatch
 
-- Handfunkgerät als Menü für Zentrale, Bürger, Verstärkung, Dienst, Fahrzeug und Einstellungen
-- Einsätze annehmen, ablehnen, anfordern oder gezielt auswählen
-- Funkcodes, Verfügbarkeit und Verlauf der letzten Meldungen
-- Kennzeichenabfrage, Fahndungen und Notruf für Officers in Gefahr
-- Meldungen während der Anfahrt, die den Einsatz verändern können
+- A hand-held radio as the menu for dispatch, citizens, backup, duty, vehicle and settings
+- Accept, decline or request calls, or pick a specific one
+- Radio codes, availability and a history of recent messages
+- Plate checks, wanted vehicles and a distress call for officers in danger
+- Updates on the way to a call that can change the situation
 
-### 39 Einsatzarten
+### 39 types of calls
 
-| Bereich | Beispiele |
+| Area | Examples |
 | --- | --- |
-| Verkehr | Rotlichtverstoss, Raser, Alkohol am Steuer, Geisterfahrer, illegales Rennen, Unfall, Fahrerflucht |
-| Fahndung | gestohlenes Fahrzeug, gesuchte Person, Fluchtwagen, laufende Verfolgung |
-| Zu Fuss | Ladendiebstahl, Entreissdiebstahl, Ruhestörung, Betrunkene, verdächtige oder bewaffnete Personen, Einbruch |
-| Bewaffnete Lagen | Bankalarm, Schiesserei an Tankstelle oder Geschäft, Bandenkrieg, Hinterhalt, Officer in Not |
+| Traffic | red light violation, reckless driver, drunk driver, wrong-way driver, street race, accident, hit and run |
+| Wanted | stolen vehicle, fugitive, getaway car, pursuit in progress |
+| On foot | shoplifting, snatch theft, disturbance, public intoxication, suspicious or armed person, trespassing |
+| Armed | bank alarm, shooting at a gas station or shop, gang shootout, ambush, officer in distress |
 
-Situationen laufen nicht immer gleich ab: Verdächtige ergeben sich, fliehen erneut, greifen an oder laufen zu Fuss davon. In Gefechten können weitere Gegner und Schützen auf Dächern auftauchen.
+Situations do not always play out the same way. Suspects may surrender, flee again, attack or run off on foot. More enemies and rooftop shooters can appear in shootouts.
 
-### Verkehrskontrollen und Festnahmen
+### Traffic stops and arrests
 
-- Fahrzeuge anhalten, der Fahrer parkt am Strassenrand
-- Ausweis, Führerschein, Kennzeichen und Haftbefehle prüfen
-- Befragen, Alkoholtest, Person und Fahrzeug durchsuchen
-- Verwarnen, Bussgeld ausstellen, festnehmen oder laufen lassen
-- Mit der Waffe zielen und Befehle geben
-- Gefangene selbst zur Wache fahren oder abholen lassen
+- Pull vehicles over, and the driver parks at the side of the road
+- Check ID, license, plate and warrants
+- Ask questions, run a breath test, search people and vehicles
+- Give a warning, write a ticket, make an arrest or let the driver go
+- Aim your weapon and give orders
+- Drive prisoners to the station yourself or call a transport
 
-### Verstärkung und Rettungskräfte
+### Backup and emergency services
 
-- Streifen, Verfolgungseinheiten und SWAT
-- Helikopter und Strassensperren mit Nagelbändern *(experimentell)*
-- Ambulanz, Abschleppwagen und Gefangenentransport
-- Einheiten, die am Einsatzort bleiben und dir bei Ortswechseln folgen
+- Patrol units, pursuit units and SWAT
+- Helicopter and roadblocks with spike strips *(experimental)*
+- Ambulance, tow truck and prisoner transport
+- Units that stay at the scene and follow you when it moves
 
 ### SWAT / NOOSE
 
-- Nur gefährliche Einsätze
-- Schwere und leichte Einsatzkleidung
-- Karabiner mit Zubehör und Dienstpistole
-- Gepanzerte Fahrzeuge mit wählbarer Lackierung
+- High-risk calls only
+- Heavy and light tactical outfits
+- Carbine with attachments and a service pistol
+- Armored vehicles with a choice of liveries
 
-### Militärdienst *(experimentell)*
+### Military service *(experimental)*
 
-- Eigener Dienst auf der Mile Zero Air Station mit eigenen Rängen und eigener Anzeige
-- Kampfjet und drei Helikopter
-- 18 Missionen, zum Beispiel Eskorte, Seenotrettung, Luftkampf, Aufklärung und entführte Flugzeuge
-- Funkverhandlungen, deren Ausgang du beeinflusst
+- A separate service at Mile Zero Air Station, with its own ranks and HUD
+- A fighter jet and three helicopters
+- 18 missions, such as escort, sea rescue, air combat, reconnaissance and hijacked aircraft
+- Radio negotiations whose outcome depends on you
 
-### Garage, Waffen und Kleidung
+### Garage, weapons and clothing
 
-- Polizeifahrzeuge in mehreren Kategorien, inklusive Motorrad
-- Vorschau vor dem Kauf, Lackierungen und Anbauteile
-- Lichtbalken, Lichtmuster, Sirene und ausweichender Verkehr
-- Waffenkammer mit Zubehör
-- Umkleide mit Uniformen, Schutzweste, Heilung und Munition
-- Schnellreparatur vor Ort für 100 $
+- Police vehicles in several categories, including a motorcycle
+- Preview before you buy, liveries and parts
+- Light bars, light patterns, siren and traffic that makes way
+- Armory with attachments
+- Locker room with uniforms, body armor, healing and ammunition
+- Quick repair on the spot for $100
 
-### Sprachen und Leistung
+### Languages and performance
 
-- Texte: Deutsch, Englisch, Französisch, Spanisch, Vereinfachtes Chinesisch, Russisch, Ukrainisch und Türkisch
-- Funkstimmen: Deutsch, Englisch, Französisch, Spanisch und Chinesisch, getrennt wählbar
-- Modus für schwache PCs mit weniger Verdächtigen und Einheiten
+- Texts: English, German, French, Spanish, Simplified Chinese, Russian, Ukrainian and Turkish
+- Radio voices: English, German, French, Spanish and Chinese, chosen separately
+- Low-end PC mode with fewer suspects and units
 
 ## Launcher
 
-![Startseite](docs/launcher.png)
+![Home page](docs/launcher.png)
 
-- Installiert, aktualisiert und entfernt den Mod, deine Karriere bleibt erhalten
-- Richtet VISE automatisch ein, wenn es fehlt
-- Findet den Ordner deines Builds und erklärt, was nicht passt
-- Prüft Downloads vor dem Installieren
-- Stellt Optionen, Tasten, Text- und Funksprache ein
+- Installs, updates and removes the mod, and keeps your career
+- Sets up VISE automatically when it is missing
+- Finds the folder of your build and explains what is wrong if it does not fit
+- Verifies downloads before installing them
+- Sets options, keys, text language and voice language
 
-| Einstellungen | Steuerung |
+| Settings | Controls |
 | --- | --- |
-| ![Einstellungen](docs/launcher-einstellungen.png) | ![Steuerung](docs/launcher-steuerung.png) |
+| ![Settings](docs/launcher-settings.png) | ![Controls](docs/launcher-controls.png) |
 
-## Installieren
+## Installation
 
-**Voraussetzungen:** Windows, GTA VI in der Version `1.0.2.1` und ein unterstützter Build wie LARP oder Vodka. [VISE](https://github.com/letilav0/VISE) ab 0.8.0 installiert der Launcher bei Bedarf.
+**Requirements:** Windows, GTA VI version `1.0.2.1` and a supported build such as LARP or Vodka. The launcher installs [VISE](https://github.com/letilav0/VISE) 0.8.0 or newer if needed.
 
-1. Lade den Launcher aus den [Releases](https://github.com/menacetopc/VCPDFR-Community-Edition/releases) herunter und schliess das Spiel.
-2. Wähle Textsprache, Funksprache und Tastatur.
-3. Wähle den Ordner deines **Builds**. Das ist nicht der Ordner von GTA VI, sondern der mit `larp.exe`, `vodka.exe` oder dem Programm deines Builds.
-4. Klick auf **Mod installieren**, dann auf **Spiel starten**.
+1. Download the launcher from the [releases](https://github.com/menacetopc/VCPDFR-Community-Edition/releases) and close the game.
+2. Choose the text language, the voice language and your keyboard.
+3. Choose the folder of your **build**. This is not the GTA VI folder, but the one with `larp.exe`, `vodka.exe` or your build's own program.
+4. Click **Install mod**, then **Launch game**.
 
-**Du hast Leonida Dispatch schon installiert?** Installiere einfach darüber. Beide Mods nutzen dieselben Dateien und können nicht gleichzeitig laufen.
+**Already using Leonida Dispatch?** Install over it. Both mods use the same files and cannot run side by side.
 
-## Erste Schritte im Spiel
+## First steps in the game
 
-1. Fahr zu einer Polizeiwache, öffne den Funk und tritt den Dienst an.
-2. Wähle Streife, Uniform, Waffen und Fahrzeug.
-3. Warte auf einen Funkspruch oder fordere selbst einen Einsatz an.
-4. Folge der Markierung und kläre die Lage. Verstärkung rufst du über Funk.
-5. Schliess den Einsatz ab und steig im Rang auf.
+1. Drive to a police station, open the radio and go on duty.
+2. Choose your patrol type, uniform, weapons and vehicle.
+3. Wait for a call or request one yourself.
+4. Follow the marker and handle the situation. Call backup by radio.
+5. Finish the call and rise through the ranks.
 
-## Bedienung
+## Controls
 
-| Aktion | Controller | Tastatur |
+| Action | Controller | Keyboard |
 | --- | --- | --- |
-| Funk öffnen | LB halten, dann Steuerkreuz unten | F6 |
-| Einsatz annehmen | über Funk, erste Zeile | Alt + Y |
-| Einsatz ablehnen | über Funk, zweite Zeile | Alt + N |
-| Fahrzeug anhalten, ansprechen | Steuerkreuz links | Alt + R |
-| Person in der Nähe ansprechen | Y | Alt + R |
-| Befehl geben, aus der Nähe festnehmen (beim Zielen) | X | Alt + G |
-| Verstärkung | über Funk | Alt + B |
-| Gefangenentransport | RB + Steuerkreuz rechts | Alt + T |
-| Einsatz beenden | LB + Steuerkreuz links | Alt + X |
-| Warnlichter | RB + Steuerkreuz hoch oder L3 | Q (AZERTY: A) |
-| Sirene | RB + Steuerkreuz unten | G |
+| Open the radio | hold LB, then D-pad down | F6 |
+| Accept a call | by radio, first line | Alt + Y |
+| Decline a call | by radio, second line | Alt + N |
+| Pull over, interact | D-pad left | Alt + R |
+| Talk to a person nearby | Y | Alt + R |
+| Give an order, arrest at close range (while aiming) | X | Alt + G |
+| Backup | by radio | Alt + B |
+| Prisoner transport | RB + D-pad right | Alt + T |
+| End a call | LB + D-pad left | Alt + X |
+| Emergency lights | RB + D-pad up or L3 | Q (AZERTY: A) |
+| Siren | RB + D-pad down | G |
 
-**Im Militärdienst**
+**In military service**
 
-| Aktion | Controller | Tastatur |
+| Action | Controller | Keyboard |
 | --- | --- | --- |
-| Mission annehmen | Steuerkreuz rechts | Alt + Y |
-| Mission ablehnen | LB + Steuerkreuz links | Alt + N |
-| Täuschkörper | RB + Steuerkreuz unten | Alt + B |
-| Per Funk antworten | Steuerkreuz links, hoch oder rechts | 1, 2 oder 3 |
+| Accept a mission | D-pad right | Alt + Y |
+| Decline a mission | LB + D-pad left | Alt + N |
+| Flares | RB + D-pad down | Alt + B |
+| Answer by radio | D-pad left, up or right | 1, 2 or 3 |
 
-Die Tasten der Tastatur änderst du im Launcher oder im Funk unter **Einstellungen**. Für den Funk am Controller stehen auch LB + R3 und LB + View zur Wahl.
+You can change the keyboard keys in the launcher or in the radio under **Settings**. For the radio on the controller, LB + R3 and LB + View are also available.
 
-## Hilfe bei Problemen
+## Troubleshooting
 
-- **Mod lädt nicht:** Prüf im Launcher, ob der richtige Build-Ordner gewählt ist, und installiere den Mod neu.
-- **Funk-Symbol liegt falsch:** Position und Taste des Waffenrads stehen oben in `scripts/lib/leonida_dispatch/affichage/roue.luau`.
-- **Fehler melden:** Erstell ein [Issue](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) mit deinem Build, der Mod-Version, den Schritten zum Fehler und der Datei `vise.log`. Entferne vorher persönliche Angaben und Pfade.
-- **Virenscanner:** Einzelne Scanner können den Launcher melden. Der Quellcode liegt offen in diesem Repository, nur das Plugin `leonida_native.asi` stammt fertig kompiliert aus dem ursprünglichen Projekt.
+- **The mod does not load:** check in the launcher that the right build folder is selected, then reinstall the mod.
+- **The radio icon is in the wrong place:** its position and the weapon wheel key are at the top of `scripts/lib/leonida_dispatch/affichage/roue.luau`.
+- **Reporting a bug:** open an [issue](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) with your build, the mod version, the steps to reproduce it and your `vise.log`. Remove personal details and paths first.
+- **Antivirus:** some scanners may flag the launcher. The source code is open in this repository. Only the plugin `leonida_native.asi` comes precompiled from the original project.
 
-## Für Entwickler
+## For developers
 
-| Ordner | Inhalt |
+| Folder | Contents |
 | --- | --- |
-| `scripts/` | der Mod in Luau, mit Bildern und Funkstimmen |
-| `plugins/`, `plugins-source/` | die Plugins und ihr Quellcode |
-| `locales/` | alle Übersetzungen |
-| `installer/` | der Launcher |
-| `tests/`, `tools/` | Tests und Werkzeuge |
+| `scripts/` | the mod in Luau, with pictures and radio voices |
+| `plugins/`, `plugins-source/` | the plugins and their source code |
+| `locales/` | all translations |
+| `installer/` | the launcher |
+| `tests/`, `tools/` | tests and tools |
 
-Ordner und Dateien im Mod heissen weiterhin `leonida_dispatch`, weil die Plugins und die gespeicherte Karriere diesen Namen brauchen. Mehr steht in der [Anleitung zum Mod](GUIDE-DU-MOD.md) (Französisch).
+Folders and files inside the mod are still named `leonida_dispatch`, because the plugins and the saved career need that name. The [mod guide](GUIDE-DU-MOD.md) explains more (in French).
 
-**Neue Version veröffentlichen**
+**Publishing a new version**
 
-1. Trag die neue Nummer in `mods.json` ein und beschreib die Änderungen in `RELEASE-NOTES.md`.
-2. Erstell einen Tag mit derselben Nummer, zum Beispiel `v1.0.1`. GitHub baut dann den Launcher und veröffentlicht ihn.
+1. Enter the new number in `mods.json` and describe the changes in `RELEASE-NOTES.md`.
+2. Create a tag with the same number, for example `v1.0.1`. GitHub then builds and publishes the launcher.
 
-## Lizenz und Credits
+## License and credits
 
-[GPL-3.0](LICENSE). Diese Edition basiert auf [Leonida Dispatch](https://github.com/Fritix8477/leonida-dispatch) von **Fritix**, das aus Leonida Patrol von **Zockernext** entstanden ist. Alle Beteiligten stehen in den [Credits](CREDITS.md).
+[GPL-3.0](LICENSE). This edition is based on [Leonida Dispatch](https://github.com/Fritix8477/leonida-dispatch) by **Fritix**, which grew out of Leonida Patrol by **Zockernext**. Everyone involved is listed in the [credits](CREDITS.md).
 
-Unabhängiges Community-Projekt, nicht mit Rockstar Games oder Take-Two Interactive verbunden.
+An independent community project, not affiliated with Rockstar Games or Take-Two Interactive.
 
 Powered by Claude
