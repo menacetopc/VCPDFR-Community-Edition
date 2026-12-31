@@ -142,7 +142,7 @@ local function game(w: any): any
         return true, nil
     end
     local blip = 0
-    require("leonida_dispatch/militaire/service")({ C = C, V = V, log = function(m) w.last_log = m; if string.find(m, "error") then error(m) end end,
+    require("vcpdfr/militaire/service")({ C = C, V = V, log = function(m) w.last_log = m; if string.find(m, "error") then error(m) end end,
         hint = function(title, body, _s, prompt)
             table.insert(w.titles, title)
             table.insert(w.hints, title .. " | " .. body)

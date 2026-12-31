@@ -23,9 +23,9 @@ local function fixture()
         show_hud = function() return w.hud end, icon_draws = function() return {} end, stop = function() return nil end,
         offer = function() return w.offer end, offer_timer = function() return 0 end, valid = function() return true end,
         pos = function() return 0, 0, 0 end }
-    require("leonida_dispatch/affichage/hud")(M)
-    require("leonida_dispatch/affichage/hud_unit")(M)
-    require("leonida_dispatch/affichage/roue")(M)
+    require("vcpdfr/affichage/hud")(M)
+    require("vcpdfr/affichage/hud_unit")(M)
+    require("vcpdfr/affichage/roue")(M)
     function w.frame(dt)
         w.clock += dt or 0.05
         w.images, w.icons = {}, {}

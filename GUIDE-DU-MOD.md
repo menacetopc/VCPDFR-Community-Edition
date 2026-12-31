@@ -1,6 +1,6 @@
 # Comprendre le mod
 
-Ce guide indique où se trouve chaque partie de Leonida Dispatch et quel fichier ouvrir pour changer quelque chose.
+Ce guide indique où se trouve chaque partie de VCPDFR et quel fichier ouvrir pour changer quelque chose.
 
 ## Les dossiers du projet
 
@@ -20,13 +20,13 @@ Ce guide indique où se trouve chaque partie de Leonida Dispatch et quel fichier
 
 | Emplacement | Rôle |
 | --- | --- |
-| `leonida_dispatch.luau` | Le chef d'orchestre. VISE lance ce fichier, qui charge tous les autres |
-| `lib/leonida_dispatch/` | Tous les systèmes du mod, rangés par thème (détail plus bas) |
-| `leonida_dispatch/` | Les voix, les images et les icônes |
+| `vcpdfr.luau` | Le chef d'orchestre. VISE lance ce fichier, qui charge tous les autres |
+| `lib/vcpdfr/` | Tous les systèmes du mod, rangés par thème (détail plus bas) |
+| `vcpdfr/` | Les voix, les images et les icônes |
 
 ## Les systèmes, thème par thème
 
-Tous ces dossiers sont dans `scripts/lib/leonida_dispatch/`.
+Tous ces dossiers sont dans `scripts/lib/vcpdfr/`.
 
 ### `commandes/` : manette et clavier
 
@@ -177,7 +177,7 @@ Un service à part, avec sa propre boucle : une erreur ici n'arrête pas la poli
 | Les voitures et uniformes des renforts | `renforts/backup_crew.luau` : `C.BACKUP_FLEET` |
 | Le prix ou l'expérience demandée pour une voiture | `garage/showroom.luau` |
 | Le prix du gilet, des soins ou des munitions | `carriere/locker.luau` |
-| Les grades | `scripts/leonida_dispatch.luau` : `C.RANKS` |
+| Les grades | `scripts/vcpdfr.luau` : `C.RANKS` |
 | Les raccourcis clavier par défaut | `commandes/controls.luau` : `C.KEYBIND_DEFAULTS` |
 | Un texte ou une traduction | `locales/*.json`, puis `python tools/build-locales.py` |
 | Le dessin ou les lettres du HUD | `tools/build-hud.mjs`, puis `node tools/build-hud.mjs` |
@@ -188,12 +188,12 @@ Un service à part, avec sa propre boucle : une erreur ici n'arrête pas la poli
 
 Après un changement, lancez `.\tools\verifier.ps1` : il contrôle tout le mod en moins d'une minute.
 
-## Le nom `leonida_dispatch`
+## Le nom `vcpdfr`
 
-Le script, son dossier, ses modules et la sauvegarde (`scripts/.data/leonida_dispatch.json`) portent le même nom, et deux plugins lisent cette sauvegarde. Si vous changez ce nom, changez-le partout : dans `scripts/`, dans `plugins-source/leonida_fr_swat/src/main.cpp`, dans `tools/adapter-plugin-natif.py` et dans `installer/`.
+Le script, son dossier, ses modules et la sauvegarde (`scripts/.data/vcpdfr.json`) portent le même nom, et deux plugins lisent cette sauvegarde. Si vous changez ce nom, changez-le partout : dans `scripts/`, dans `plugins-source/leonida_fr_swat/src/main.cpp`, dans `tools/adapter-plugin-natif.py` et dans `installer/`.
 
-Jusqu'à la FR.3.36, tout s'appelait `leonida_patrol`. Le launcher renomme la sauvegarde d'un joueur pendant la mise à jour et garde une copie de l'originale à côté.
+Jusqu'à la version 1.0.0 de VCPDFR, tout s'appelait `leonida_dispatch`, et avant la FR.3.37 `leonida_patrol`. Le launcher renomme la sauvegarde d'un joueur pendant la mise à jour et garde une copie de l'originale à côté.
 
 ## Origine
 
-Leonida Dispatch est une version modifiée de Leonida Patrol, de Zockernext et ses contributeurs, sous licence [GPL-3.0](LICENSE). Jusqu'à la FR.3.36, les modules étaient tous dans `scripts/lib/` et s'appelaient `leonida_patrol_<nom>.luau`. Ils ont gardé leur `<nom>`, ce qui permet de les comparer avec le projet d'origine. Voir les [crédits](https://fritix8477.github.io/leonida-dispatch/credits/).
+VCPDFR Community Edition est une version modifiée de Leonida Dispatch, de Fritix. Leonida Dispatch est une version modifiée de Leonida Patrol, de Zockernext et ses contributeurs, sous licence [GPL-3.0](LICENSE). Jusqu'à la FR.3.36, les modules étaient tous dans `scripts/lib/` et s'appelaient `leonida_patrol_<nom>.luau`. Ils ont gardé leur `<nom>`, ce qui permet de les comparer avec le projet d'origine. Voir les [crédits](https://fritix8477.github.io/leonida-dispatch/credits/).

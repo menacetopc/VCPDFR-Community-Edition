@@ -1,5 +1,5 @@
 local T = require("vise_test")
-local install = require("leonida_dispatch/missions/shootout")
+local install = require("vcpdfr/missions/shootout")
 
 local function fixture()
     local V, tasks, messages, dead = {}, {}, {}, {}
@@ -212,7 +212,7 @@ end)
 
 T.test("suspect: un sol couvert par un toit est refuse, un sol degage est garde", function()
     local V: any, C: any = {}, {}
-    require("leonida_dispatch/suspects/suspect")(setmetatable({ C = C, V = V }, { __index = function() return function() end end }))
+    require("vcpdfr/suspects/suspect")(setmetatable({ C = C, V = V }, { __index = function() return function() end end }))
     local roof: number? = nil
     V.ground_z = function(_, _, zref) return if zref > 100 then roof or 3 else 3 end
     T.equal({ V.foot_ground_z(0, 0, 3) }, { 3 })
@@ -225,7 +225,7 @@ end)
 
 T.test("suspect: un toit bas et plat convient a un tireur, pas un arbre ni une tour", function()
     local V: any = {}
-    require("leonida_dispatch/suspects/suspect")(setmetatable({ C = {}, V = V }, { __index = function() return function() end end }))
+    require("vcpdfr/suspects/suspect")(setmetatable({ C = {}, V = V }, { __index = function() return function() end end }))
     local height, slope = 6, 0
     V.ground_z = function(x) return height + x * slope end
     T.equal(V.roof_z(0, 0, 0), 6)

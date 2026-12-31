@@ -17,7 +17,7 @@ local function world()
             return true, true
         end,
     }
-    require("leonida_dispatch/gyrophares/lights")(M)
+    require("vcpdfr/gyrophares/lights")(M)
     V.engine_start = function() end
     return V, calls, hints, function(c: string?) car = c end
 end

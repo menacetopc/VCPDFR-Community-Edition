@@ -11,6 +11,6 @@ VCPDFR Community Edition is a modified version of [Leonida Dispatch](https://git
 - Launcher picture: provided by menacetopc
 - Fonts: Noto Sans CJK SC, Source Sans 3, Inter, Barlow Condensed
 
-Full texts: [third-party notices](scripts/leonida_dispatch/third_party_notices.txt).
+Full texts: [third-party notices](scripts/vcpdfr/third_party_notices.txt).
 
 This is an independent community project. It is not affiliated with Fritix, Rockstar Games or Take-Two Interactive.

@@ -5,7 +5,7 @@ local T = require("vise_test")
 local function world()
     local w: any = { x = 0, t = 10, frame = 0, control = false, busy = false, made = 0, live = {}, gone = false }
     local V: any = {}
-    require("leonida_dispatch/affichage/reperes")({ C = {}, V = V, log = function() end,
+    require("vcpdfr/affichage/reperes")({ C = {}, V = V, log = function() end,
         clock = function() return w.t end,
         pos = function() return w.x, 0, 0 end,
         call = function(name)
@@ -103,7 +103,7 @@ end)
 
 T.test("reperes: hors service, le poste le plus proche reste indique", function()
     local V: any = {}
-    require("leonida_dispatch/affichage/reperes")({ C = {}, V = V, log = function() end, clock = function() return 1 end,
+    require("vcpdfr/affichage/reperes")({ C = {}, V = V, log = function() end, clock = function() return 1 end,
         pos = function() return 0, 0, 0 end, call = function() return true, 1 end })
     V.read_places("me", false, 0.02)
     local far, further = { x = 3000, y = 0 }, { x = 5000, y = 0 }

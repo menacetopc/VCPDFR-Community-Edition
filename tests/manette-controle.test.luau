@@ -23,15 +23,15 @@ local function combo(held: string, key: string)
 end
 
 local function resume_stop()
-    local saved = T.storage_read("leonida_dispatch")
+    local saved = T.storage_read("vcpdfr")
     saved.on_duty_saved, saved.duty_mode, saved.session_ms, saved.callouts_enabled = true, "patrol", 0, false
     saved.work = { stop = { kind = "self", stage = "stopped", veh = hex(T.handle(CAR)), drv = hex(T.handle(DRIVER)),
         record = { name = "Alice Dupont", age = 29, address = "Key Lento", license = "Valid", registration = "Valid",
             insurance = "Valid", priors = {}, plate = "LP123", owner = "Alice Dupont", bac = 0, drugs = false } } }
-    T.storage_seed("leonida_dispatch", saved)
-    T.equal(T.reload("leonida_dispatch.luau"), 1)
+    T.storage_seed("vcpdfr", saved)
+    T.equal(T.reload("vcpdfr.luau"), 1)
     T.wait(2500)
-    T.equal(T.storage_read("leonida_dispatch").on_duty_saved, true) -- le journal, limite a 16 lignes par tick, perd ce message
+    T.equal(T.storage_read("vcpdfr").on_duty_saved, true) -- le journal, limite a 16 lignes par tick, perd ce message
 end
 
 T.test("manette: Y parle au conducteur arrete, une seule fois par pression", function()

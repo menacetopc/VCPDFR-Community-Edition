@@ -11,7 +11,7 @@ Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem, 
 $zipPath = Join-Path $tmp "payload.zip"
 $zip = [IO.Compression.ZipFile]::Open($zipPath, "Create")
 $src = Join-Path $root "scripts"
-Get-ChildItem $src -Recurse -File | Where-Object { $_.Name -notin "lengths.txt", "fritix-version.txt" -and $_.FullName -notmatch '__pycache__' } | ForEach-Object {
+Get-ChildItem $src -Recurse -File | Where-Object { $_.Name -notin "lengths.txt", "vcpdfr-version.txt" -and $_.FullName -notmatch '__pycache__' } | ForEach-Object {
     $rel = $_.FullName.Substring($src.Length + 1).Replace('\', '/')
     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, "Optimal") | Out-Null
 }

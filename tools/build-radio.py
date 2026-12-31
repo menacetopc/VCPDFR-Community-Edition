@@ -1,4 +1,4 @@
-"""Render the hand-held radio (body only, its screen stays black) for scripts/leonida_dispatch/radio/.
+"""Render the hand-held radio (body only, its screen stays black) for scripts/vcpdfr/radio/.
 
     pip install bpy            (Blender as a Python module, 5.x)
     python tools/build-radio.py [--samples 256] [--out FOLDER] [--only police|military]
@@ -288,7 +288,7 @@ def render(name, folder, samples):
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("--samples", type=int, default=256)
-    args.add_argument("--out", type=pathlib.Path, default=ROOT / "scripts" / "leonida_dispatch" / "radio")
+    args.add_argument("--out", type=pathlib.Path, default=ROOT / "scripts" / "vcpdfr" / "radio")
     args.add_argument("--only", choices=LOOKS)
     args = args.parse_args(sys.argv[1:])
     for name in [args.only] if args.only else LOOKS:

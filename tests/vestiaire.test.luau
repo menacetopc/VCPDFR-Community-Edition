@@ -16,13 +16,13 @@ local function world(rows: any)
         input = { pressed = function(a) return w.keys[a] == true end } }
     V.block_controls = function() end
     V.locker_rows = function() return rows end
-    V.locale = require("leonida_dispatch/langues/locale")
+    V.locale = require("vcpdfr/langues/locale")
     local M: any = { C = C, V = V, log = function(s) w.log = s end, toasts = {}, clock_s = function() return 0 end,
         on_duty = function() return w.on_duty end, show_hud = function() return true end, icon_draws = function() return {} end,
         get_xp = function() return 0 end, vehicle_of = function() end }
-    require("leonida_dispatch/affichage/hud")(M)
-    require("leonida_dispatch/affichage/ownui")(M)
-    require("leonida_dispatch/affichage/screens")(M)
+    require("vcpdfr/affichage/hud")(M)
+    require("vcpdfr/affichage/ownui")(M)
+    require("vcpdfr/affichage/screens")(M)
     V.piece_label = function() return "Police" end
     function w.press(key)
         local p = V.panel
@@ -55,7 +55,7 @@ T.test("vestiaire: une lame inclinee et une icone par ligne", function()
     local w = world({ { id = "armour", text = "Gilet", price = 150, info = "i" }, { id = "inconnu", text = "?", closes = true, info = "i" } })
     w.V.open_panel("locker", 1)
     w.press("none")
-    local art = "leonida_dispatch/vestiaire/"
+    local art = "vcpdfr/vestiaire/"
     T.equal({ w.drawn[art .. "panneau.png"], w.drawn[art .. "lame.png"], w.drawn[art .. "shield.png"], w.drawn[art .. "partner.png"] }, { 1, 2, 1, 1 })
     T.equal(w.V.panel_off, false, w.log)
 end)
@@ -66,8 +66,8 @@ T.test("vestiaire: trop de texte pour leonida_ui, le jeu dessine et rien ne cass
     w.V.open_panel("locker", 1)
     w.press("none")
     w.V.ui_flush(0.1)
-    T.equal(w.drawn["leonida_dispatch/vestiaire/lame.png"], nil)
+    T.equal(w.drawn["vcpdfr/vestiaire/lame.png"], nil)
     w.press("none")
     w.V.ui_flush(0.1)
-    T.equal(w.drawn["leonida_dispatch/vestiaire/lame.png"], 1)
+    T.equal(w.drawn["vcpdfr/vestiaire/lame.png"], 1)
 end)

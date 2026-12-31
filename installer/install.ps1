@@ -1,10 +1,10 @@
 <#
-Leonida Dispatch Launcher (script mode).
+VCPDFR Community Edition Launcher (script mode).
 
 Finds a VISE install (any game runner, any folder: the folder that holds
 vise_core.dll and vise.ini), copies the mod's scripts into its scripts
 folder and sets the vise.ini values the mod needs. Your saved mod data
-(scripts\.data\leonida_dispatch.json) is kept; the file of FR.3.36 and older is renamed.
+(scripts\.data\vcpdfr.json) is kept; the file of Leonida Dispatch or Leonida Patrol is renamed.
 
   VCPDFR-Launcher.exe                       find VISE, ask which one, install
   VCPDFR-Launcher.exe -Target "D:\Game"     install into that folder
@@ -20,10 +20,10 @@ param(
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $Source = Join-Path $RepoRoot "scripts"
-$ModFiles = @("leonida_dispatch.luau")
-$ModDirs = @("leonida_dispatch")
-$OldName = "leonida_patrol" # name of the script, its folder and its saved data up to FR.3.36
-$LibDir = "leonida_dispatch" # the mod's require() modules in scripts\lib
+$ModFiles = @("vcpdfr.luau")
+$ModDirs = @("vcpdfr")
+$OldNames = @("leonida_dispatch", "leonida_patrol") # the mods it comes from: script, folder and saved data, newest first
+$LibDir = "vcpdfr" # the mod's require() modules in scripts\lib
 $OldLibPattern = "leonida_patrol_*.luau" # the same modules up to FR.3.36, flat in scripts\lib
 $IniValues = [ordered]@{ "enable_overlay" = "true"; "max_source_bytes" = "262144"; "tick_hz" = "144" }
 
@@ -112,9 +112,9 @@ function Set-ViseIni([string]$ini, $values) {
 
 # --- where to install ---------------------------------------------------------
 Say ""
-Say "  LEONIDA DISPATCH  -  police mod for GTA VI (VISE)" "White"
+Say "  VCPDFR COMMUNITY EDITION  -  police mod for GTA VI (VISE)" "White"
 Say ""
-if (-not (Test-Path -LiteralPath (Join-Path $Source "leonida_dispatch.luau"))) {
+if (-not (Test-Path -LiteralPath (Join-Path $Source "vcpdfr.luau"))) {
     Say "The mod files are missing next to the installer ($Source)." "Red"
     exit 1
 }
@@ -159,8 +159,10 @@ function Move-OldPlugin([string]$PluginFile) {
 }
 
 function Remove-Modules {
-    foreach ($p in (Join-Path $Scripts "$OldName.luau"), (Join-Path $Scripts $OldName)) {
-        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+    foreach ($name in $OldNames) {
+        foreach ($p in (Join-Path $Scripts "$name.luau"), (Join-Path $Scripts $name), (Join-Path $Scripts "lib\$name")) {
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+        }
     }
     Get-ChildItem -Path (Join-Path $Scripts "lib") -Filter $OldLibPattern -File -ErrorAction SilentlyContinue | Remove-Item -Force
     $p = Join-Path $Scripts "lib\$LibDir"
@@ -169,9 +171,9 @@ function Remove-Modules {
 
 # career and settings: VISE names the file after the script; the untouched original stays beside it
 function Move-Store {
-    $now = Join-Path $Scripts ".data\leonida_dispatch.json"
-    $old = Join-Path $Scripts ".data\$OldName.json"
-    if ((Test-Path -LiteralPath $now) -or -not (Test-Path -LiteralPath $old)) { return }
+    $now = Join-Path $Scripts ".data\vcpdfr.json"
+    $old = $OldNames | ForEach-Object { Join-Path $Scripts ".data\$_.json" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ((Test-Path -LiteralPath $now) -or -not $old) { return }
     Copy-Item -LiteralPath $old -Destination "$now.avant-renommage" -Force
     Move-Item -LiteralPath $old -Destination $now
     if ((Test-Path -LiteralPath "$old.bak") -and -not (Test-Path -LiteralPath "$now.bak")) { Move-Item -LiteralPath "$old.bak" -Destination "$now.bak" }
@@ -183,13 +185,13 @@ if ($Uninstall) {
     foreach ($d in $ModDirs) { $p = Join-Path $Scripts $d; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force } }
     Remove-Modules
     foreach ($name in $PluginNames) { Move-OldPlugin (Join-Path $Target ("plugins\" + $name)) }
-    Say "Leonida Dispatch removed from $Scripts (your saved data in scripts\.data is kept)." "Green"
+    Say "VCPDFR removed from $Scripts (your saved data in scripts\.data is kept)." "Green"
     exit 0
 }
 
 # --- install --------------------------------------------------------------------
 if (-not $Yes) {
-    $ok = Read-Host "Install Leonida Dispatch into $Scripts ? [Y/n]"
+    $ok = Read-Host "Install VCPDFR into $Scripts ? [Y/n]"
     if ($ok -match '^[nN]') { Say "Nothing was changed."; exit 0 }
 }
 New-Item -ItemType Directory -Force -Path $Scripts | Out-Null
@@ -219,8 +221,8 @@ Remove-Modules
 Copy-Item -LiteralPath (Join-Path $Source "lib\$LibDir") -Destination $libDest -Recurse -Force
 $libFiles = @(Get-ChildItem -LiteralPath (Join-Path $libDest $LibDir) -Recurse -File)
 Set-ViseIni (Join-Path $Target "vise.ini") $IniValues
-$count = (Get-ChildItem -LiteralPath (Join-Path $Scripts "leonida_dispatch") -Recurse -File).Count + $ModFiles.Count + $libFiles.Count
+$count = (Get-ChildItem -LiteralPath (Join-Path $Scripts "vcpdfr") -Recurse -File).Count + $ModFiles.Count + $libFiles.Count
 Say ""
 Say "Installed: $count files in $Scripts" "Green"
-Say "Start the game (or keep it running: the script reloads itself) and look for 'leonida_dispatch: loaded' in $Target\vise.log."
+Say "Start the game (or keep it running: the script reloads itself) and look for 'vcpdfr: loaded' in $Target\vise.log."
 exit 0

@@ -2,7 +2,7 @@
 //
 //   node tools/build-hud.mjs
 //
-// Ecrit scripts/leonida_dispatch/hud/atlas.png et scripts/lib/leonida_dispatch/affichage/hud_atlas.luau.
+// Ecrit scripts/vcpdfr/hud/atlas.png et scripts/lib/vcpdfr/affichage/hud_atlas.luau.
 // Il faut Node et Microsoft Edge ou Google Chrome (LEONIDA_BROWSER pour un autre chemin) : le navigateur dessine, sans fenetre.
 // Police : Barlow Condensed (SIL OFL 1.1), le fichier du site. Une unite du HUD (ecran de 1080 lignes) fait 2 pixels ici,
 // donc l'image est nette jusqu'en 4K.
@@ -239,10 +239,10 @@ const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++
 const crc = (b) => { let c = 0xffffffff; for (const v of b) c = table[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 const chunk = (type, data) => { const t = Buffer.concat([Buffer.from(type), data]), o = Buffer.alloc(data.length + 12); o.writeUInt32BE(data.length, 0); t.copy(o, 4); o.writeUInt32BE(crc(t), data.length + 8); return o; };
 const head = Buffer.alloc(13); head.writeUInt32BE(r.W, 0); head.writeUInt32BE(r.H, 4); head.set([8, 6, 0, 0, 0], 8);
-mkdirSync(join(root, "scripts/leonida_dispatch/hud"), { recursive: true });
-writeFileSync(join(root, "scripts/leonida_dispatch/hud/atlas.png"), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+mkdirSync(join(root, "scripts/vcpdfr/hud"), { recursive: true });
+writeFileSync(join(root, "scripts/vcpdfr/hud/atlas.png"), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk("IHDR", head), chunk("IDAT", deflateSync(rows, { level: 9 })), chunk("IEND", Buffer.alloc(0))]));
-copyFileSync(join(root, "docs/assets/fonts/barlowcondensed-OFL.txt"), join(root, "scripts/leonida_dispatch/hud/OFL.txt"));
+copyFileSync(join(root, "docs/assets/fonts/barlowcondensed-OFL.txt"), join(root, "scripts/vcpdfr/hud/OFL.txt"));
 
 // --- coordonnees
 const n = (v) => String(Math.round(v * 100) / 100);
@@ -257,5 +257,5 @@ for (const [k, f] of Object.entries(r.fonts)) {
     lua.push("    } },");
 }
 lua.push("} }", "");
-writeFileSync(join(root, "scripts/lib/leonida_dispatch/affichage/hud_atlas.luau"), lua.join("\n"));
+writeFileSync(join(root, "scripts/lib/vcpdfr/affichage/hud_atlas.luau"), lua.join("\n"));
 console.log(`atlas ${r.W} x ${r.H}, ${r.used} lignes utilisees, ${Object.keys(r.sprites).length} pieces`);

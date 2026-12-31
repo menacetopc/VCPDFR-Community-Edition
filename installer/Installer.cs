@@ -810,9 +810,9 @@ static class GamePreferences
         try
         {
             if (folder.Length > 0)
-                foreach (string name in new[] { "leonida_dispatch.json", "leonida_patrol.json" })
+                foreach (string name in new[] { "vcpdfr", "leonida_dispatch", "leonida_patrol" })
                 {
-                    string path = Path.Combine(folder, "scripts", ".data", name);
+                    string path = Path.Combine(folder, "scripts", ".data", name + ".json");
                     var st = File.Exists(path) ? StoreFile.Load(path) : null;
                     if (st != null && st.Get(key) != null) return st.Get(key).Trim('"');
                 }
@@ -1634,7 +1634,7 @@ class MainForm : Form
         folders.Text = target;
         if (!IsVise(Target) && !IsRunner(Target)) { operationFailed = true; Say(GameFolder.Problem(Target)); }
         else if (uninstall) Remove(); else Install();
-        try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "leonida-installer.log"), log.Text); } catch { }
+        try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "vcpdfr-installer.log"), log.Text); } catch { }
         return operationFailed ? 1 : 0;
     }
 
@@ -1897,7 +1897,7 @@ class MainForm : Form
     {
         if (searching) return;
         bool vise = IsVise(Target), runner = IsRunner(Target), ok = vise || runner;
-        bool installed = vise && (File.Exists(Path.Combine(Target, "scripts", "leonida_dispatch.luau")) || File.Exists(Path.Combine(Target, "scripts", OldName + ".luau")));
+        bool installed = vise && new[] { ModName }.Concat(OldNames).Any(n => File.Exists(Path.Combine(Target, "scripts", n + ".luau")));
         btnInstall.Enabled = ok && !installing;
         btnRemove.Enabled = installed && !installing;
         btnBrowse.Enabled = btnSearch.Enabled = folders.Enabled = !installing;
@@ -1922,14 +1922,15 @@ class MainForm : Form
         btnInstall.Invalidate(); btnStart.Invalidate();
     }
 
-    const string OldName = "leonida_patrol"; // name of the script, its folder and its saved data up to FR.3.36
-    static string VersionMarker(string target) { return Path.Combine(target, "scripts", "leonida_dispatch", "fritix-version.txt"); }
+    const string ModName = "vcpdfr"; // name of the script, its folders and its saved data
+    static readonly string[] OldNames = { "leonida_dispatch", "leonida_patrol" }; // the mods it comes from, newest first
+    static string VersionMarker(string target) { return Path.Combine(target, "scripts", ModName, "vcpdfr-version.txt"); }
     static string InstalledVersion(string target)
     {
         try
         {
             string marker = VersionMarker(target);
-            if (!File.Exists(marker)) marker = Path.Combine(target, "scripts", OldName, "fritix-version.txt");
+            foreach (string name in OldNames) if (!File.Exists(marker)) marker = Path.Combine(target, "scripts", name, "fritix-version.txt");
             return File.Exists(marker) ? File.ReadAllText(marker).Trim() : null;
         }
         catch { return null; }
@@ -2022,23 +2023,23 @@ class MainForm : Form
 
     static void DeleteModFiles(string scripts, bool formerOnly = false)
     {
-        foreach (string name in formerOnly ? new[] { OldName } : new[] { "leonida_dispatch", OldName }) // both would run side by side
+        foreach (string name in formerOnly ? OldNames : new[] { ModName }.Concat(OldNames)) // two of them would run side by side
         {
             string f = Path.Combine(scripts, name + ".luau"), d = Path.Combine(scripts, name);
             if (File.Exists(f)) File.Delete(f);
             if (Directory.Exists(d)) Directory.Delete(d, true);
         }
         string lib = Path.Combine(scripts, "lib");
-        if (Directory.Exists(lib))
-            foreach (var l in Directory.GetFiles(lib, OldName + "_*.luau")) File.Delete(l); // up to FR.3.36, one flat folder
-        string modules = Path.Combine(lib, "leonida_dispatch");
-        if (!formerOnly && Directory.Exists(modules)) Directory.Delete(modules, true);
+        if (!Directory.Exists(lib)) return;
+        foreach (var l in Directory.GetFiles(lib, "leonida_patrol_*.luau")) File.Delete(l); // one flat folder at that time
+        foreach (string name in formerOnly ? new[] { "leonida_dispatch" } : new[] { ModName, "leonida_dispatch" })
+            if (Directory.Exists(Path.Combine(lib, name))) Directory.Delete(Path.Combine(lib, name), true);
     }
 
     // The new files, already complete in "fresh", take the place of the old ones by renaming. Can be run again after a failure.
     static void SwapModFiles(string fresh, string scripts)
     {
-        foreach (string name in new[] { "leonida_dispatch", @"lib\leonida_dispatch", "leonida_dispatch.luau" }) // the version file leaves first
+        foreach (string name in new[] { ModName, @"lib\" + ModName, ModName + ".luau" }) // the version file leaves first
         {
             string from = Path.Combine(fresh, name), to = Path.Combine(scripts, name);
             if (!Directory.Exists(from) && !File.Exists(from)) continue;
@@ -2052,8 +2053,9 @@ class MainForm : Form
     // The untouched original stays beside it, so a problem can never cost the career.
     static void MoveStore(string target)
     {
-        string dir = Path.Combine(target, "scripts", ".data"), now = Path.Combine(dir, "leonida_dispatch.json"), old = Path.Combine(dir, OldName + ".json");
-        if (File.Exists(now) || !File.Exists(old)) return;
+        string dir = Path.Combine(target, "scripts", ".data"), now = Path.Combine(dir, ModName + ".json");
+        string old = OldNames.Select(n => Path.Combine(dir, n + ".json")).FirstOrDefault(File.Exists);
+        if (File.Exists(now) || old == null) return;
         string keep = now + ".avant-renommage";
         File.Copy(old, keep, true);
         File.Copy(old, now);
@@ -2119,16 +2121,17 @@ class MainForm : Form
                 Say(LauncherLocale.T("Attention : scripts\\lib\\ui_kit.luau est absent. Vérifiez VISE."));
             // LARP 0.9 moved the game from bin to the root: the career follows
             string data = Path.Combine(scripts, ".data"), before = Path.Combine(target, "bin", "scripts", ".data");
-            string career = new[] { "leonida_dispatch.json", OldName + ".json" }.FirstOrDefault(n => File.Exists(Path.Combine(before, n)));
+            var careers = new[] { ModName }.Concat(OldNames).Select(n => n + ".json").ToArray();
+            string career = careers.FirstOrDefault(n => File.Exists(Path.Combine(before, n)));
             if (career != null)
             {
-                if (File.Exists(Path.Combine(data, "leonida_dispatch.json")) || File.Exists(Path.Combine(data, OldName + ".json")))
+                if (careers.Any(n => File.Exists(Path.Combine(data, n))))
                     Say(LauncherLocale.T("Une ancienne carrière reste dans ") + Path.Combine(before, career));
                 else { Directory.CreateDirectory(data); File.Copy(Path.Combine(before, career), Path.Combine(data, career)); }
             }
             MoveStore(target);
             // Beside the installed mod first: a launcher closed during the copy leaves the previous version whole.
-            string fresh = Path.Combine(scripts, ".leonida-dispatch");
+            string fresh = Path.Combine(scripts, ".vcpdfr");
             if (Directory.Exists(fresh)) Unfrozen(() => Directory.Delete(fresh, true));
             int count = 0;
             using (var res = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
@@ -2162,7 +2165,7 @@ class MainForm : Form
                 // Existing saves keep their selected game language during updates.
                 if (LauncherLocale.Current != "fr")
                 {
-                    string dataPath = Path.Combine(target, "scripts", ".data", "leonida_dispatch.json");
+                    string dataPath = Path.Combine(target, "scripts", ".data", ModName + ".json");
                     var store = StoreFile.Load(dataPath);
                     if (store != null && store.Get("language") == null)
                     {
@@ -2172,7 +2175,7 @@ class MainForm : Form
                 }
             }
             // The light bar key follows the keyboard; keys the player chose are not touched.
-            string keysPath = Path.Combine(target, "scripts", ".data", "leonida_dispatch.json");
+            string keysPath = Path.Combine(target, "scripts", ".data", ModName + ".json");
             var keys = StoreFile.Load(keysPath);
             if (keys != null && keys.Get("keyboard_layout") == null)
             {
@@ -2272,8 +2275,8 @@ class MainForm : Form
     {
         get
         {
-            string dir = Path.Combine(Path.GetFullPath(Target), "scripts", ".data"), now = Path.Combine(dir, "leonida_dispatch.json"), old = Path.Combine(dir, OldName + ".json");
-            return !File.Exists(now) && File.Exists(old) ? old : now;
+            string dir = Path.Combine(Path.GetFullPath(Target), "scripts", ".data"), now = Path.Combine(dir, ModName + ".json");
+            return File.Exists(now) ? now : OldNames.Select(n => Path.Combine(dir, n + ".json")).FirstOrDefault(File.Exists) ?? now;
         }
     }
 

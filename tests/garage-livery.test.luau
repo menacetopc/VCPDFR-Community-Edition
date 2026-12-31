@@ -3,7 +3,7 @@ local T = require("vise_test")
 T.test("garage: old OFF livery does not remove a selected police preset", function()
     local C,V = {},{hex=function(s)return s end,unhex=function(s)return s end}
     local parts = { [0x805D8F10]=0x95751F71, [0x8AC08784]=0x9D6D6B4C, [0xFDB508CB]=0x07446F7B }
-    require("leonida_dispatch/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
+    require("vcpdfr/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
         call=function(name,_,_,slot)
             if name == "VEHICLE::_GET_CURRENT_MOD_ITEM_IN_SLOT_ON_VEHICLE" then return true,parts[slot] or 0 end
             return true,true
@@ -21,7 +21,7 @@ end)
 T.test("garage: Montagne exposes the original 22 liveries even when the slot is unreadable", function()
     local C,V = {},{hex=function(s)return s end,unhex=function(s)return s end,
         shop_offer=function() return {name="Montagne"} end,show_aim=function() end}
-    require("leonida_dispatch/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
+    require("vcpdfr/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
         call=function(name)
             if name == "VEHICLE::_GET_CURRENT_MOD_ITEM_IN_SLOT_ON_VEHICLE" then return true,0 end
             return true,true
@@ -42,12 +42,12 @@ end)
 T.test("garage: the police motorcycle gets its department's parts, and the civilian ones come off", function()
     local C, V = {}, { hex = function(s) return s end, unhex = function(s) return s end }
     local parts = { [0x983BA8FD] = 0x84B22D05, [0xFDB508CB] = 0x11111111 } -- a random bike with panniers
-    require("leonida_dispatch/garage/shop")({ C = C, V = V, log = function() end, hint = function() end, valid = function() return true end,
+    require("vcpdfr/garage/shop")({ C = C, V = V, log = function() end, hint = function() end, valid = function() return true end,
         call = function(name, _, _, slot)
             if name == "VEHICLE::_GET_CURRENT_MOD_ITEM_IN_SLOT_ON_VEHICLE" then return true, parts[slot] or 0 end
             return true, true
         end })
-    local bikes, liveries = require("leonida_dispatch/garage/perso").bikes, {}
+    local bikes, liveries = require("vcpdfr/garage/perso").bikes, {}
     T.equal(#bikes, 7)
     for _, bike in bikes do
         local job, put, off = V.shop_dress_show("bike", "0x9E726DFFC8D22DEC", bike.kit), {}, {}
@@ -68,7 +68,7 @@ end)
 
 T.test("garage: the service parts of the Montagne keep the livery and the paint of the chosen recipe", function()
     local C,V = {MODCMP_KEEP={0xD418625E}},{hex=function(s)return s end,unhex=function(s)return s end}
-    require("leonida_dispatch/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
+    require("vcpdfr/garage/shop")({C=C,V=V,log=function()end,hint=function()end,valid=function()return true end,
         call=function()return true,true end})
     local job = V.shop_dress_service("car","0xAB8A9425D879B1C4")
     local bar = false
@@ -84,7 +84,7 @@ end)
 -- police preset keeps the paint slot locked.
 local PAINT = 0xFDB508CB
 local function shop_world(preset: boolean, model: string?)
-    local perso = require("leonida_dispatch/garage/perso")
+    local perso = require("vcpdfr/garage/perso")
     local key = model or "D879B1C4"
     local w: any = { parts = {}, queue = {}, slot_of = {}, hexed = function(n) return string.format("%08X", n) end, said = {}, charged = 0 }
     local C, V
@@ -98,7 +98,7 @@ local function shop_world(preset: boolean, model: string?)
         if name == "VEHICLE::_REMOVE_MOD_ITEM_FROM_VEHICLE" then table.insert(w.queue, { false, a }) end
         return true, true
     end
-    require("leonida_dispatch/garage/shop")({ C = C, V = V, log = function() end, hint = function() end, driver_of = function() return nil end,
+    require("vcpdfr/garage/shop")({ C = C, V = V, log = function() end, hint = function() end, driver_of = function() return nil end,
         valid = function() return true end, call = call })
     for _, row in C.SHOP_ROWS do
         for k, options in perso.options do

@@ -60,7 +60,7 @@ local function fixture()
     V.record_for = function(car, kind)
         return { stolen = kind.stolen == true, warrant = false, registration = "Valid", insurance = "Valid", plate = V.plate_of(car) }
     end
-    require("leonida_dispatch/radio/central")(M)
+    require("vcpdfr/radio/central")(M)
     return V, w, C
 end
 
@@ -232,7 +232,7 @@ T.test("conseil: la premiere ligne de la radio suit la situation", function()
 end)
 
 T.test("traductions: les phrases du central et du HUD existent dans les quatre langues", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     local dynamic = {
         ["Plaque KZT B42 : vehicule signale vole. Interceptez-le."] = { fr = "Plaque KZT B42 : véhicule signalé volé. Interceptez-le.",
             en = "Plate KZT B42: vehicle reported stolen. Stop it.", es = "Matrícula KZT B42: vehículo robado. Deténgalo." },

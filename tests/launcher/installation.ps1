@@ -15,7 +15,7 @@ function Launch([string]$target) {
     $i.UseShellExecute = $false
     $i.EnvironmentVariables["TEMP"] = $tmp; $i.EnvironmentVariables["TMP"] = $tmp
     $i.EnvironmentVariables["PSExecutionPolicyPreference"] = "Restricted" # Windows par defaut
-    [pscustomobject]@{ Target = $target; Log = (Join-Path $tmp "leonida-installer.log"); Process = [Diagnostics.Process]::Start($i) }
+    [pscustomobject]@{ Target = $target; Log = (Join-Path $tmp "vcpdfr-installer.log"); Process = [Diagnostics.Process]::Start($i) }
 }
 function Done($run) { if (-not $run.Process.WaitForExit(240000)) { $run.Process.Kill(); throw "toujours ouvert : $($run.Target)" }; $run.Process.ExitCode }
 $lock = $null; $acl = $null
@@ -33,7 +33,7 @@ try {
     $accent = "; clavier de L$([char]0xE9)o"
     [IO.File]::WriteAllText("$deja\vise.ini", "[vise]`r`n$accent`r`n", (New-Object Text.UTF8Encoding $false))
     New-Item -ItemType Directory "$deja\scripts\.data" | Out-Null
-    [IO.File]::WriteAllText("$deja\scripts\.data\leonida_dispatch.json", '{"xp":1234,"keyboard_layout":"qwerty"}')
+    [IO.File]::WriteAllText("$deja\scripts\.data\vcpdfr.json", '{"xp":1234,"keyboard_layout":"qwerty"}')
     $lock = [IO.File]::Open("$deja\vise_core.dll", "Open", "Read", "Read")
 
     # 3. la copie du mod s'arrete en route : lib refuse les nouveaux dossiers
@@ -48,14 +48,14 @@ try {
     $a = Launch $neuf; $b = Launch $deja; $c = Launch $coupe
     Is "sans VISE, Windows par defaut : installe" (Done $a) 0
     Is "sans VISE : chargeur en place" (Test-Path "$neuf\xinput1_4.dll") $true
-    Is "sans VISE : version ecrite" (Get-Content "$neuf\scripts\leonida_dispatch\fritix-version.txt" -ErrorAction SilentlyContinue) $version
-    Is "sans VISE : modules" (Test-Path "$neuf\scripts\lib\leonida_dispatch\technique\store.luau") $true
+    Is "sans VISE : version ecrite" (Get-Content "$neuf\scripts\vcpdfr\vcpdfr-version.txt" -ErrorAction SilentlyContinue) $version
+    Is "sans VISE : modules" (Test-Path "$neuf\scripts\lib\vcpdfr\technique\store.luau") $true
     Is "VISE deja la, mise a jour impossible : mod installe quand meme" (Done $b) 0
-    Is "VISE deja la : version ecrite" (Get-Content "$deja\scripts\leonida_dispatch\fritix-version.txt" -ErrorAction SilentlyContinue) $version
+    Is "VISE deja la : version ecrite" (Get-Content "$deja\scripts\vcpdfr\vcpdfr-version.txt" -ErrorAction SilentlyContinue) $version
     Is "vise.ini : accents gardes" ([IO.File]::ReadAllText("$deja\vise.ini").Contains($accent)) $true
-    Is "carriere gardee" ([IO.File]::ReadAllText("$deja\scripts\.data\leonida_dispatch.json") -match '"xp":\s*1234') $true
+    Is "carriere gardee" ([IO.File]::ReadAllText("$deja\scripts\.data\vcpdfr.json") -match '"xp":\s*1234') $true
     Is "installation coupee : echec annonce" (Done $c) 1
-    Is "installation coupee : pas de version" (Test-Path "$coupe\scripts\leonida_dispatch\fritix-version.txt") $false
+    Is "installation coupee : pas de version" (Test-Path "$coupe\scripts\vcpdfr\vcpdfr-version.txt") $false
     if ($script:bad) { foreach ($r in $a, $b, $c) { "--- $($r.Target)"; Get-Content $r.Log -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 15 } }
 }
 finally {

@@ -1,7 +1,7 @@
 local T = require("vise_test")
 
 T.test("localization: every language, dynamic values, glyphs and persistence", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     T.truthy(L.select("en"))
     T.equal(L.text("Vehicule vole"), "Stolen vehicle")
     T.equal(L.text("PRISE DE SERVICE"), "GO ON DUTY")
@@ -21,7 +21,7 @@ T.test("localization: every language, dynamic values, glyphs and persistence", f
     local lines = L.wrap("警务指挥中心与任务", 6)
     T.equal(#lines, 3)
     T.equal(table.concat(lines), "警务指挥中心与任务")
-    local glyphs = require("leonida_dispatch/langues/locale_glyphs").glyphs
+    local glyphs = require("vcpdfr/langues/locale_glyphs").glyphs
     for _, ch in L.characters(L.text("Vehicule vole")) do T.truthy(glyphs[ch[2]] ~= nil) end
     T.equal(L.text("Nolan 123"), "Nolan 123")
     T.equal(L.needs_images(), true)
@@ -63,7 +63,7 @@ T.test("localization: radio selects Spanish and keeps controller navigation", fu
     pad("DPAD_DOWN") -- Spanish
     pad("A")
     T.wait(1500)
-    T.equal(T.storage_read("leonida_dispatch").language, "es")
+    T.equal(T.storage_read("vcpdfr").language, "es")
     pad("B")
     pad("DPAD_DOWN")
     pad("DPAD_DOWN")
@@ -73,8 +73,8 @@ T.test("localization: radio selects Spanish and keeps controller navigation", fu
     pad("DPAD_DOWN") -- "same as the texts", French, English
     pad("A")
     T.wait(12000)
-    T.equal(T.storage_read("leonida_dispatch").voice_language, "en")
-    T.equal(T.storage_read("leonida_dispatch").language, "es")
+    T.equal(T.storage_read("vcpdfr").voice_language, "en")
+    T.equal(T.storage_read("vcpdfr").language, "es")
     pad("B")
     pad("B")
     pad("DPAD_UP")
@@ -83,13 +83,13 @@ T.test("localization: radio selects Spanish and keeps controller navigation", fu
     pad("A")
     pad("A")
     T.wait(400)
-    T.equal(T.storage_read("leonida_dispatch").duty_mode, "patrol")
+    T.equal(T.storage_read("vcpdfr").duty_mode, "patrol")
     T.equal(T.log_count("panel radio failed"), 0)
 end)
 
 T.test("localization: Chinese glyphs draw through the mod atlas with correct UV coordinates", function()
-    local L = require("leonida_dispatch/langues/locale")
-    local font = require("leonida_dispatch/langues/locale_font")(L)
+    local L = require("vcpdfr/langues/locale")
+    local font = require("vcpdfr/langues/locale_font")(L)
     local drawn = 0
     local draw = {
         backend = function() return "record" end,
@@ -107,7 +107,7 @@ T.test("localization: Chinese glyphs draw through the mod atlas with correct UV 
 end)
 
 T.test("localization: messages that used to stay in English or had the wrong meaning", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     T.truthy(L.select("fr"))
     T.equal(L.text("Subject has an active warrant (parole violation). Use caution."),
         "Mandat d'arrêt actif (parole violation). Soyez prudent.")
@@ -124,7 +124,7 @@ T.test("localization: messages that used to stay in English or had the wrong mea
 end)
 
 T.test("localization: texts that stayed in French in every other language", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     T.truthy(L.select("de"))
     -- pieces joined by the interface are translated one by one
     T.equal(L.text("CITOYEN  ·  VEHICULE"), L.text("CITOYEN") .. "  ·  " .. L.text("VEHICULE"))
@@ -140,7 +140,7 @@ T.test("localization: texts that stayed in French in every other language", func
 end)
 
 T.test("localization: a message made of several texts is translated whole", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     for _, item in L.languages do
         if item.id ~= "fr" then
             T.truthy(L.select(item.id))
@@ -155,7 +155,7 @@ T.test("localization: a message made of several texts is translated whole", func
 end)
 
 T.test("localization: the list of citations is translated with its prices", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     T.truthy(L.select("en"))
     T.equal(L.text("Exces de vitesse ($180)"), "Speeding ($180)")
     T.equal(L.text("Conduite desordonnee ($300)"), "Disorderly conduct ($300)")
@@ -170,7 +170,7 @@ T.test("localization: the list of citations is translated with its prices", func
 end)
 
 T.test("localization: every language has the same messages and keeps names and numbers", function()
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     local count = {}
     for _, item in L.languages do
         local n = 0

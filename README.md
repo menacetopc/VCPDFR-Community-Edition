@@ -56,6 +56,11 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Updates come from this repository
 - Settings from the Leonida Dispatch launcher are carried over
 
+### Name
+
+- Script, folders, menus and saved career are named VCPDFR
+- The launcher takes over an existing career, keeps a copy of the original and removes the old mod files
+
 ## All features
 
 ### Patrol and career
@@ -153,7 +158,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 3. Choose the folder of your **build**. This is not the GTA VI folder, but the one with `larp.exe`, `vodka.exe` or your build's own program.
 4. Click **Install mod**, then **Launch game**.
 
-**Already using Leonida Dispatch?** Install over it. Both mods use the same files and cannot run side by side.
+**Already using Leonida Dispatch?** Install over it with the launcher. It takes over your career and removes the old mod files, because both mods cannot run side by side.
 
 ## First steps in the game
 
@@ -193,7 +198,7 @@ You can change the keyboard keys in the launcher or in the radio under **Setting
 ## Troubleshooting
 
 - **The mod does not load:** check in the launcher that the right build folder is selected, then reinstall the mod.
-- **The radio icon is in the wrong place:** its position and the weapon wheel key are at the top of `scripts/lib/leonida_dispatch/affichage/roue.luau`.
+- **The radio icon is in the wrong place:** its position and the weapon wheel key are at the top of `scripts/lib/vcpdfr/affichage/roue.luau`.
 - **Reporting a bug:** open an [issue](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) with your build, the mod version, the steps to reproduce it and your `vise.log`. Remove personal details and paths first.
 - **Antivirus:** some scanners may flag the launcher. The source code is open in this repository. Only the plugin `leonida_native.asi` comes precompiled from the original project.
 
@@ -207,7 +212,7 @@ You can change the keyboard keys in the launcher or in the radio under **Setting
 | `installer/` | the launcher |
 | `tests/`, `tools/` | tests and tools |
 
-Folders and files inside the mod are still named `leonida_dispatch`, because the plugins and the saved career need that name. The [mod guide](GUIDE-DU-MOD.md) explains more (in French).
+The script, its folders and the saved career are named `vcpdfr`. The four plugins keep their `leonida_*` names: those are compiled in, and an older copy is replaced this way instead of being loaded twice. The [mod guide](GUIDE-DU-MOD.md) explains more (in French).
 
 **Publishing a new version**
 

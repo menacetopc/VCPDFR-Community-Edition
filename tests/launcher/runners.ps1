@@ -16,7 +16,7 @@ function Launch($case) {
     $i.UseShellExecute = $false
     $i.EnvironmentVariables["TEMP"] = $tmp; $i.EnvironmentVariables["TMP"] = $tmp
     $i.EnvironmentVariables["PSExecutionPolicyPreference"] = "Restricted" # Windows par defaut
-    $case.Log = Join-Path $tmp "leonida-installer.log"
+    $case.Log = Join-Path $tmp "vcpdfr-installer.log"
     $case.Process = [Diagnostics.Process]::Start($i)
 }
 function Wait-Done($case) {
@@ -49,9 +49,9 @@ try {
             Is "$($c.Name) : installe" (Wait-Done $c) 0
             Is "$($c.Name) : VISE" ((Test-Path "$d\vise_core.dll") -and (Test-Path "$d\plugins\vise-luau.asi") -and (Test-Path "$d\profiles\1.0.2.1.json") -and (Test-Path "$d\scripts\lib\ui_kit.luau")) $true
             Is "$($c.Name) : chargeur de VISE" ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$d\xinput1_4.dll")).Contains("vise_xinput_")) $true
-            Is "$($c.Name) : version" (Get-Content "$d\scripts\leonida_dispatch\fritix-version.txt" -ErrorAction SilentlyContinue) $version
-            Is "$($c.Name) : mod et plugins" ((Test-Path "$d\scripts\leonida_dispatch.luau") -and (Test-Path "$d\scripts\lib\leonida_dispatch\technique\store.luau") -and (Test-Path "$d\plugins\leonida_ui.asi")) $true
-            Is "$($c.Name) : aucun reste de copie" (Test-Path "$d\scripts\.leonida-dispatch") $false
+            Is "$($c.Name) : version" (Get-Content "$d\scripts\vcpdfr\vcpdfr-version.txt" -ErrorAction SilentlyContinue) $version
+            Is "$($c.Name) : mod et plugins" ((Test-Path "$d\scripts\vcpdfr.luau") -and (Test-Path "$d\scripts\lib\vcpdfr\technique\store.luau") -and (Test-Path "$d\plugins\leonida_ui.asi")) $true
+            Is "$($c.Name) : aucun reste de copie" (Test-Path "$d\scripts\.vcpdfr") $false
             if ($c.Kept) { Is "$($c.Name) : autre chargeur garde" ([IO.File]::ReadAllText("$d\$($c.Kept)")) "MZ" }
             if ($c.Says) { Is "$($c.Name) : message" ((Get-Content $c.Log -Raw -Encoding UTF8) -match $c.Says) $true }
             if ($script:bad -gt $before) { Get-Content $c.Log -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 15 }
@@ -61,21 +61,21 @@ try {
     if ($only) { return }
     # le launcher ferme en pleine copie : l'ancienne version reste entiere, et la suivante termine
     $c = $cases[1]; $d = Join-Path $base $c.Name; $c.Files = @(); $c.Name = "LARP 0.9"
-    [IO.File]::WriteAllText("$d\scripts\leonida_dispatch\ancien.txt", "ancienne version")
+    [IO.File]::WriteAllText("$d\scripts\vcpdfr\ancien.txt", "ancienne version")
     $all = (Get-ChildItem "$d\scripts" -Recurse -File).Count
     Remove-Item (Join-Path $base "tmp-LARP 0.9") -Recurse -Force
     Launch $c
-    $fresh = "$d\scripts\.leonida-dispatch"; $t = [Diagnostics.Stopwatch]::StartNew()
-    while (-not (Test-Path "$fresh\leonida_dispatch\locale") -and $t.Elapsed.TotalSeconds -lt 60) { Start-Sleep -Milliseconds 20 }
+    $fresh = "$d\scripts\.vcpdfr"; $t = [Diagnostics.Stopwatch]::StartNew()
+    while (-not (Test-Path "$fresh\vcpdfr\locale") -and $t.Elapsed.TotalSeconds -lt 60) { Start-Sleep -Milliseconds 20 }
     $c.Process.Kill(); $c.Process.WaitForExit()
-    Is "copie coupee : interrompue en route" ((Test-Path $fresh) -and -not (Test-Path "$fresh\leonida_dispatch\weapons")) $true
+    Is "copie coupee : interrompue en route" ((Test-Path $fresh) -and -not (Test-Path "$fresh\vcpdfr\weapons")) $true
     Is "copie coupee : ancienne version entiere" ((Get-ChildItem "$d\scripts" -Recurse -File | Where-Object { $_.FullName -notlike "$fresh*" }).Count) $all
-    Is "copie coupee : version encore ecrite" (Get-Content "$d\scripts\leonida_dispatch\fritix-version.txt") $version
+    Is "copie coupee : version encore ecrite" (Get-Content "$d\scripts\vcpdfr\vcpdfr-version.txt") $version
     Remove-Item (Join-Path $base "tmp-LARP 0.9") -Recurse -Force
     Launch $c
     Is "relance : installe" (Wait-Done $c) 0
-    Is "relance : nouveaux fichiers seulement" ((Test-Path "$d\scripts\leonida_dispatch\ancien.txt") -or (Test-Path $fresh)) $false
-    Is "relance : version" (Get-Content "$d\scripts\leonida_dispatch\fritix-version.txt") $version
+    Is "relance : nouveaux fichiers seulement" ((Test-Path "$d\scripts\vcpdfr\ancien.txt") -or (Test-Path $fresh)) $false
+    Is "relance : version" (Get-Content "$d\scripts\vcpdfr\vcpdfr-version.txt") $version
 }
 finally {
     foreach ($c in $cases) { if ($c.Process -and -not $c.Process.HasExited) { $c.Process.Kill(); $c.Process.WaitForExit() } }

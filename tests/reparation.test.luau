@@ -7,7 +7,7 @@ T.test("reparation: 100 $ pour la voiture, rien sans voiture ni argent", functio
     V.hex = function(h) return h end
     V.is_police_car = function() return false end
     vise.events.on("lp.rs.locker.repair", function(h) table.insert(sent, h) end)
-    require("leonida_dispatch/carriere/locker")({ C = C, V = V, GameUI = {}, log = function() end,
+    require("vcpdfr/carriere/locker")({ C = C, V = V, GameUI = {}, log = function() end,
         hint = function(_, text) table.insert(hints, text) end, call = function() return false end,
         pos = function() return 0, 0, 0 end, valid = function() return true end, driver_of = function() end,
         dist_between = function() return 0 end, vehicle_of = function() return car end,

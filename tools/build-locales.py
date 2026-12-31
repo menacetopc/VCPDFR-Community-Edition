@@ -121,7 +121,7 @@ def font_assets(catalogs, font_path, license_path, second_path, second_license):
                if ord(c) >= 32 and not has(first, c) and not has(second, c)}
     if missing:
         raise ValueError(f"No font draws these letters: {sorted(missing)}")
-    folder = ROOT / "scripts" / "leonida_dispatch" / "locale"
+    folder = ROOT / "scripts" / "vcpdfr" / "locale"
     glyph_folder = folder / "glyphs"
     glyph_folder.mkdir(parents=True, exist_ok=True)
     licenses = [path.read_text(encoding="utf-8").strip() for path in (license_path, second_license)]
@@ -165,7 +165,7 @@ def font_assets(catalogs, font_path, license_path, second_path, second_license):
     for code, values in sorted(metrics.items()):
         lines.append(f"    [{code}] = {{ {', '.join(map(str, values))} }},")
     lines.extend(["} }", ""])
-    (ROOT / "scripts/lib/leonida_dispatch/langues/locale_glyphs.luau").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    (ROOT / "scripts/lib/vcpdfr/langues/locale_glyphs.luau").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"{len(metrics)} glyphs, {page} atlas page(s)")
 
 
@@ -180,7 +180,7 @@ def main():
     for code, suffix in LANGUAGES.items():
         values = json.loads((ROOT / "locales" / f"{code}.json").read_text(encoding="utf-8"))
         catalogs[code] = values
-        path = ROOT / "scripts/lib/leonida_dispatch/langues" / f"lang_{suffix}.luau"
+        path = ROOT / "scripts/lib/vcpdfr/langues" / f"lang_{suffix}.luau"
         count = pack(values, path)
         files[code] = [f"lang_{suffix}"] + [f"lang_{suffix}_{number}" for number in range(2, count + 1)]
         print(f"{code}: {len(values)} messages, {[path.with_name(name + '.luau').stat().st_size for name in files[code]]} bytes")
@@ -189,12 +189,12 @@ def main():
                       "local function join(catalog: any, rest: any): any", "    for key, value in rest do catalog.exact[key] = value end",
                       "    return catalog", "end", "return {"]
     for item in REGISTRY:
-        first, *rest = ['require("leonida_dispatch/langues/' + name + '")' for name in files[item["id"]]]
+        first, *rest = ['require("vcpdfr/langues/' + name + '")' for name in files[item["id"]]]
         call = functools.reduce(lambda done, part: f"join({done}, {part})", rest, first)
         registry_lines.append("    { id = " + lua(item["id"]) + ", name = " + lua(item["name"]) +
                               ", load = function() return " + call + " end },")
     registry_lines.extend(["}", ""])
-    (ROOT / "scripts/lib/leonida_dispatch/langues/languages.luau").write_text("\n".join(registry_lines), encoding="utf-8", newline="\n")
+    (ROOT / "scripts/lib/vcpdfr/langues/languages.luau").write_text("\n".join(registry_lines), encoding="utf-8", newline="\n")
     launcher_catalogs = {}
     for item in REGISTRY:
         code = item["id"]
@@ -215,11 +215,11 @@ def main():
         "    public static readonly string[] Voices = { " + voices + " }; // languages with recordings\n}\n", encoding="utf-8-sig")
     manifest = ROOT / "mods.json"
     values = json.loads(manifest.read_text(encoding="utf-8"))
-    values["files"] = [name for name in values["files"] if not name.startswith("scripts/lib/leonida_dispatch/langues/lang_")]
-    required = ["scripts/lib/leonida_dispatch/langues/languages.luau", "scripts/lib/leonida_dispatch/langues/locale.luau",
-                "scripts/lib/leonida_dispatch/langues/locale_font.luau", "scripts/lib/leonida_dispatch/langues/locale_glyphs.luau",
-                "scripts/leonida_dispatch/locale/"]
-    required.extend("scripts/lib/leonida_dispatch/langues/" + name + ".luau" for names in files.values() for name in names)
+    values["files"] = [name for name in values["files"] if not name.startswith("scripts/lib/vcpdfr/langues/lang_")]
+    required = ["scripts/lib/vcpdfr/langues/languages.luau", "scripts/lib/vcpdfr/langues/locale.luau",
+                "scripts/lib/vcpdfr/langues/locale_font.luau", "scripts/lib/vcpdfr/langues/locale_glyphs.luau",
+                "scripts/vcpdfr/locale/"]
+    required.extend("scripts/lib/vcpdfr/langues/" + name + ".luau" for names in files.values() for name in names)
     for name in required:
         if name not in values["files"]: values["files"].append(name)
     manifest.write_text(json.dumps(values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -233,7 +233,7 @@ def main():
     elif any(fonts):
         parser.error("--font, --license, --second-font and --second-license must be used together")
     # a character without its picture shows as "?" in the game
-    known = {int(code) for code in re.findall(r"^    \[(\d+)\] =", (ROOT / "scripts/lib/leonida_dispatch/langues/locale_glyphs.luau").read_text(encoding="utf-8"), re.M)}
+    known = {int(code) for code in re.findall(r"^    \[(\d+)\] =", (ROOT / "scripts/lib/vcpdfr/langues/locale_glyphs.luau").read_text(encoding="utf-8"), re.M)}
     missing = sorted({c for values in catalogs.values() for text in values.values() for c in text if ord(c) >= 32 and ord(c) not in known})
     if missing:
         raise SystemExit("Glyphs missing, rebuild with the fonts (locales/README.md): " + " ".join(missing))

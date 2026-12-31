@@ -21,7 +21,7 @@ T.test("radio: changer sa touche d'ouverture en jeu sans launcher", function()
     T.wait(100)
     T.press("F8")
     T.wait(300)
-    T.equal(T.storage_read("leonida_dispatch").keybinds.radio, "F8")
+    T.equal(T.storage_read("vcpdfr").keybinds.radio, "F8")
     for _ = 1, 3 do
         T.pad_press("B")
         T.wait(150)
@@ -52,10 +52,10 @@ T.test("radio: ses boutons de manette se changent aussi, et restent apres un rec
     T.wait(400)
     T.equal({ chord("DPAD_DOWN"), chord("R3") }, { 1, 0 })
     T.wait(3000)
-    local saved = T.storage_read("leonida_dispatch")
+    local saved = T.storage_read("vcpdfr")
     saved.radio_pad = "r3" -- ecrit aussi par le launcher
-    T.storage_seed("leonida_dispatch", saved)
-    T.reload("leonida_dispatch.luau")
+    T.storage_seed("vcpdfr", saved)
+    T.reload("vcpdfr.luau")
     T.wait(12000)
     T.equal({ chord("DPAD_DOWN"), chord("R3") }, { 0, 1 })
 end)
@@ -63,7 +63,7 @@ end)
 T.test("radio: choisir ses boutons de manette dans les parametres", function()
     local C: any = { CONTROLS = { radio = { "F6", "?" }, duty = { "", "?" }, backup = { "", "?" }, hud = { "", "?" }, stop = { "", "LB + D-pad Up" } } }
     local V: any = {}
-    require("leonida_dispatch/commandes/controls")({ C = C, V = V, now_s = function() return 0 end })
+    require("vcpdfr/commandes/controls")({ C = C, V = V, now_s = function() return 0 end })
     T.equal(V.set_radio_pad("view"), "Commandes enregistrees.")
     T.equal({ C.CONTROLS.radio[2], C.CONTROLS.duty[2], C.CONTROLS.stop[2] }, { "LB + View", "LB + View", "LB + D-pad Up" })
     V.set_radio_pad("inconnu") -- un reglage plus recent : on garde l'ancien

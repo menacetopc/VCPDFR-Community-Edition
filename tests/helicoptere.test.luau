@@ -45,7 +45,7 @@ local function fixture(world: any): any
         end
         return true, nil
     end
-    require("leonida_dispatch/renforts/air_support")({ V = V, log = vise.log, call = call, hint = function(_, text) world.said = text end,
+    require("vcpdfr/renforts/air_support")({ V = V, log = vise.log, call = call, hint = function(_, text) world.said = text end,
         pos = function(h: string)
             local p = world.at[h]
             if p ~= nil then

@@ -15,8 +15,8 @@ tools/*
 !tools/build-hud.mjs
 !tools/build-radio.py
 !tools/build-brand.py
-scripts/leonida_dispatch/voice/lengths.txt
-scripts/leonida_dispatch/voice/*/lengths.txt
+scripts/vcpdfr/voice/lengths.txt
+scripts/vcpdfr/voice/*/lengths.txt
 
 # local dev notes (not for players)
 CLAUDE.md

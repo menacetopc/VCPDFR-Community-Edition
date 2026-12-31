@@ -35,11 +35,11 @@ try {
     $mod = Join-Path $tmp "scripts"
     New-Item -ItemType Directory -Path (Join-Path $mod "lib") -Force | Out-Null
     Copy-Item (Join-Path $root "scripts\*.luau") $mod
-    Copy-Item (Join-Path $root "scripts\lib\leonida_dispatch") (Join-Path $mod "lib") -Recurse
+    Copy-Item (Join-Path $root "scripts\lib\vcpdfr") (Join-Path $mod "lib") -Recurse
     # les tests marques "@sans-script-principal" simulent de longues missions : les modules seuls, vingt fois plus vite
     $alone = Join-Path $tmp "modules"
     New-Item -ItemType Directory -Path (Join-Path $alone "lib") -Force | Out-Null
-    Copy-Item (Join-Path $mod "lib\leonida_dispatch") (Join-Path $alone "lib") -Recurse
+    Copy-Item (Join-Path $mod "lib\vcpdfr") (Join-Path $alone "lib") -Recurse
 
     # --- tests, un processus par fichier
     $tests = @(Get-ChildItem (Join-Path $root "tests") -Filter "*.test.luau" | Where-Object { $_.Name -like "*$Filtre*" })
@@ -96,8 +96,8 @@ try {
         Get-ChildItem (Join-Path $Vise "scripts\lib") -Filter "*.luau" -File | Where-Object { $_.Name -notlike "leonida_*" } |
             Copy-Item -Destination (Join-Path $static "lib")
         Copy-Item (Join-Path $mod "*.luau") $static
-        Copy-Item (Join-Path $mod "lib\leonida_dispatch") (Join-Path $static "lib") -Recurse
-        $files = @(Join-Path $static "leonida_dispatch.luau") + @(Get-ChildItem (Join-Path $static "lib\leonida_dispatch") -Recurse -Filter "*.luau" | ForEach-Object FullName)
+        Copy-Item (Join-Path $mod "lib\vcpdfr") (Join-Path $static "lib") -Recurse
+        $files = @(Join-Path $static "vcpdfr.luau") + @(Get-ChildItem (Join-Path $static "lib\vcpdfr") -Recurse -Filter "*.luau" | ForEach-Object FullName)
         $ErrorActionPreference = "Continue"
         $report = @(& python $validator --check @files)
         $code = $LASTEXITCODE
@@ -118,7 +118,7 @@ try {
         foreach ($f in Get-ChildItem (Join-Path $root "scripts") -Recurse -Filter "*.luau") {
             if ($f.Length -gt $limit) { $failed += "taille : $($f.Name) depasse $limit octets" }
         }
-        $main = (Get-Item (Join-Path $root "scripts\leonida_dispatch.luau")).Length
+        $main = (Get-Item (Join-Path $root "scripts\vcpdfr.luau")).Length
         Write-Host ("Script principal : {0:N0} octets, marge {1:N0} octets" -f $main, ($limit - $main))
 
         # --- mods.json doit lister exactement ce qui est distribue

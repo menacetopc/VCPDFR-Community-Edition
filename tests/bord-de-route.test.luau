@@ -11,7 +11,7 @@ local function world(ground: (number) -> number)
     V.keep_driver = function() end
     V.ground_z = function(x: number) return ground(x) end
     V.ai = function(_, _, _, _, _, x: number, y: number) w.x, w.y = x, y; return true end
-    require("leonida_dispatch/controles/bord_de_route")({ C = C, V = V, log = function() end,
+    require("vcpdfr/controles/bord_de_route")({ C = C, V = V, log = function() end,
         call = function() return true, 0, 1, 0 end, pos = function() return 0, 0, 0 end, speed = function() return w.v end })
     w.s = { vehicle = T.handle(50), driver = T.handle(51) }
     return w

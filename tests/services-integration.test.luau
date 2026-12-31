@@ -20,10 +20,10 @@ T.test("radio: detresse, unites, consignes et GPS a la manette", function()
     T.wait(600)
     -- the mod spaces its saves when the disk is slow: wait for this one
     for _ = 1, 40 do
-        if T.storage_read("leonida_dispatch").duty_mode ~= nil then break end
+        if T.storage_read("vcpdfr").duty_mode ~= nil then break end
         T.wait(250)
     end
-    T.equal(T.storage_read("leonida_dispatch").duty_mode, "patrol")
+    T.equal(T.storage_read("vcpdfr").duty_mode, "patrol")
     pad("DPAD_UP") -- derniere ligne : bilan du service
     pad("A")
     T.logged("radio: page figures")
@@ -55,7 +55,7 @@ T.test("radio: detresse, unites, consignes et GPS a la manette", function()
     pad("DPAD_DOWN")
     pad("A")
     T.wait(12000)
-    T.equal(T.storage_read("leonida_dispatch").shift_orders.sel, 2)
+    T.equal(T.storage_read("vcpdfr").shift_orders.sel, 2)
     T.equal(T.log_count("panel: radio open"), 1)
     T.equal(T.log_count("radio action:"), 0)
     T.equal(T.log_count("panel radio failed"), 0)

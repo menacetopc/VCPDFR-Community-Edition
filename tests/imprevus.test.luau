@@ -16,8 +16,8 @@ local function world()
         add_xp = function() end, clear_stop = function() w.stop = nil end, stop = function() return w.stop end,
         start_pursuit = function(s) s.stage = "pursuit" end, release_vehicle = function() w.released = true end, remove_prompt = function() end }
     w.M = M
-    require("leonida_dispatch/suspects/armed")(M)
-    require("leonida_dispatch/suspects/imprevus")(M)
+    require("vcpdfr/suspects/armed")(M)
+    require("vcpdfr/suspects/imprevus")(M)
     function w.suspect(extra)
         local s = { stage = "stopped", timer = 0, ai_timer = 0, driver = "man", vehicle = "car", kind = { id = "pursuit" }, record = { name = "X", evaded = true }, max_v = 30 }
         for k, v in extra or {} do s[k] = v end
@@ -74,7 +74,7 @@ T.test("surprise: a gun pointed at him does not cancel what he is about to do", 
         end
         aim.pos = function(h) return 0, if h == "man" then w.d else 0, 0 end
         aim.rand = function() return 0 end -- he always would
-        require("leonida_dispatch/controles/command")(aim)
+        require("vcpdfr/controles/command")(aim)
         local s = w.suspect({ mood = "flee_late" })
         w.rolls = { case[1] }
         V.after_pursuit(s, true)

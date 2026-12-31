@@ -36,12 +36,12 @@ local function fixture()
     V.put = function(s) T.equal(type(s), "string"); pieces += #s end
     V.cap = function(size) return size end
     V.picture = function(path, _, _, w, h)
-        T.truthy(string.find(path, "^leonida_dispatch/radio/radio[_mil]*%.png$") ~= nil and h > w)
+        T.truthy(string.find(path, "^vcpdfr/radio/radio[_mil]*%.png$") ~= nil and h > w)
         pieces += 1
     end
     V.binding_text = function(name) return name end
     V.call_allowed_on_duty = function(kind) return not state.swat or kind.id == "armed" end
-    require("leonida_dispatch/radio/radio")({
+    require("vcpdfr/radio/radio")({
         C = C, V = V, log = vise.log,
         overlay = { draw_rect = function() end, draw_image = function() end, draw_text = function(_, _, line) table.insert(overlay_lines, line) end },
         GameUI = { is_menu_open = function() return false end, menu = function() error("Unexpected native menu") end },
@@ -176,7 +176,7 @@ end)
 
 T.test("radio: commandes personnalisables et profils AZERTY/QWERTY", function()
     local C, V = { CONTROLS = {} }, {}
-    require("leonida_dispatch/commandes/controls")({ C = C, V = V, now_s = function() return 1 end })
+    require("vcpdfr/commandes/controls")({ C = C, V = V, now_s = function() return 1 end })
     V.reset_bindings()
     T.equal(V.binding_text("radio"), "F6")
     T.equal(V.binding_text("lights"), "A")
@@ -194,7 +194,7 @@ T.test("radio: commandes personnalisables et profils AZERTY/QWERTY", function()
     T.equal(V.binding_text("lights"), "A")
     T.equal(V.parse_bind("F4"), nil)
     local loaded = {}
-    require("leonida_dispatch/commandes/controls")({ C = { CONTROLS = {} }, V = loaded, now_s = function() return 1 end })
+    require("vcpdfr/commandes/controls")({ C = { CONTROLS = {} }, V = loaded, now_s = function() return 1 end })
     T.equal(loaded.binding_text("radio"), "F8")
 end)
 
@@ -228,7 +228,7 @@ T.test("radio: ouverture F6 et manette depuis le mod en jeu simule", function()
     T.wait(400)
     T.logged("on duty: weapons cleared")
     T.wait(12000) -- la sauvegarde part par petites ecritures, plus espacees si le disque est lent
-    T.equal(T.storage_read("leonida_dispatch").duty_mode, "swat")
+    T.equal(T.storage_read("vcpdfr").duty_mode, "swat")
     T.equal(T.log_count("panel: radio open"), 2)
     T.equal(T.log_count("panel radio failed"), 0)
 end)
@@ -249,8 +249,8 @@ T.test("radio: les vrais controles pietons distinguent identite, alcool et depis
         rand_int = function(lo) return lo end, pick = function(list) return list[1] end,
         GameUI = { menu = function() error("Native list should not be used") end },
     }
-    require("leonida_dispatch/controles/checks")(env)
-    require("leonida_dispatch/suspects/foot")(env)
+    require("vcpdfr/controles/checks")(env)
+    require("vcpdfr/suspects/foot")(env)
     local doc_drawn = 0
     V.draw_doc = function(left, top)
         T.equal(left, 30)

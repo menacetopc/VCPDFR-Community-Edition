@@ -3,7 +3,7 @@ local T = require("vise_test")
 
 local function fixture(no_picture: boolean?)
     local Draw = require("ui_kit_draw")
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     local w: any = { clock = 100, state = {}, plain = 0 }
     Draw.picture = function(path, name) return if no_picture then nil else { key = path, name = name } end
     L.install_kit({ draw = Draw })
@@ -17,10 +17,10 @@ local function fixture(no_picture: boolean?)
         show_hud = function() return w.hidden ~= true end, icon_draws = function() return {} end,
         stop = function() return w.state.stop end, offer = function() return w.state.offer end, offer_timer = function() return 13 end,
         valid = function() return true end, pos = function(e) if e == "me" then return 0, 0, 0 end return 120, 200, 0 end }
-    require("leonida_dispatch/affichage/hud")(M)
+    require("vcpdfr/affichage/hud")(M)
     local plain = V.draw_unit
     V.draw_unit = function() w.plain += 1; plain() end
-    require("leonida_dispatch/affichage/hud_unit")(M)
+    require("vcpdfr/affichage/hud_unit")(M)
     V.fmt_dist, V.place_dist = function() return "820 FT" end, function() return 250 end
     T.fake("CAMERA::GET_GAMEPLAY_CAM_ROT", "v3", 0, 0, 0.4)
     T.fake("CLOCK::GET_CLOCK_HOURS", "i32", 21)

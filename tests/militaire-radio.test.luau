@@ -16,10 +16,10 @@ T.test("militaire: prise et fin de service a la radio, sans melange avec la poli
     -- sur un disque lent, la sauvegarde espace ses ecritures de 5 s
     local function saved_as(want: boolean)
         for _ = 1, 60 do
-            if T.storage_read("leonida_dispatch").mil_on_saved == want then break end
+            if T.storage_read("vcpdfr").mil_on_saved == want then break end
             T.wait(1000)
         end
-        T.equal(T.storage_read("leonida_dispatch").mil_on_saved, want)
+        T.equal(T.storage_read("vcpdfr").mil_on_saved, want)
     end
     T.wait(12000)
     T.press("F6")

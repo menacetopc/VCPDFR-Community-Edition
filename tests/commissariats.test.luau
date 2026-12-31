@@ -18,7 +18,7 @@ T.test("commissariats: Vice City propose la prise de service", function()
     T.wait(150)
     T.press("RETURN")
     T.wait(12000) -- ecritures espacees si le disque est lent
-    T.equal(T.storage_read("leonida_dispatch").duty_mode, "patrol")
+    T.equal(T.storage_read("vcpdfr").duty_mode, "patrol")
 end)
 
 -- reperes poses depuis le debut a moins de 5 m de ce point

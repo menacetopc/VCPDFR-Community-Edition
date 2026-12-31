@@ -9,7 +9,7 @@ Les catalogues sont séparés du code et des commandes. Chaque langue utilise un
 5. Pour de nouveaux caractères, il faut Pillow et deux polices sous licence SIL OFL : Noto Sans CJK SC, et [Source Sans 3](https://github.com/adobe-fonts/source-sans) pour les lettres ukrainiennes et turques absentes de la première. Exécutez `python tools/build-locales.py --font NotoSansCJKsc-Regular.otf --license OFL.txt --second-font SourceSans3-Regular.ttf --second-license LICENSE.md`. Le script refuse une lettre absente des deux polices.
 6. Compilez le lanceur avec `installer/build-installer.ps1`.
 
-La sélection de langue est sauvegardée dans les paramètres de Leonida Dispatch. Les textes de gameplay sont localisés lors de leur affichage. Les caractères chinois, cyrilliques et accentués utilisent les glyphes du mod, générés à partir de Noto Sans CJK SC et Source Sans 3, dont les licences figurent dans le dossier `scripts/leonida_dispatch/locale/`.
+La sélection de langue est sauvegardée dans les paramètres de VCPDFR. Les textes de gameplay sont localisés lors de leur affichage. Les caractères chinois, cyrilliques et accentués utilisent les glyphes du mod, générés à partir de Noto Sans CJK SC et Source Sans 3, dont les licences figurent dans le dossier `scripts/vcpdfr/locale/`.
 
 Une langue écrite avec un autre alphabet doit aussi être ajoutée à `IMAGES` dans `langues/locale.luau`. Sans enregistrements, indiquez la langue des voix dans `C.VOICE_AS` (`radio/voice.luau`) : le russe, l'ukrainien et le turc utilisent les voix anglaises, sauf si le joueur choisit une autre langue de voix. Le launcher propose les langues présentes dans `voice-lines.json`.
 
@@ -20,4 +20,4 @@ Les répliques audio sont dans `voice-lines.json`, avec les mêmes identifiants 
 - `python tools/build-voices.py --engine kokoro --output <dossier-de-travail>` génère les dialogues radio en espagnol et en chinois, ainsi que les voix des deux personnages en chinois, avec Kokoro-82M, Kokoro-82M-v1.1-zh et `misaki[zh]`.
 - `python tools/build-voices.py --engine verify --output <dossier-de-travail>` vérifie tous les clips et crée le module des durées.
 
-Le générateur reprend les fichiers déjà validés. Pour corriger une réplique existante, ajoutez `--language <code> --clip <identifiant> --force` à la commande de son moteur. Copiez les dossiers de langue terminés vers `scripts/leonida_dispatch/voice/` et le fichier `voice_packs.luau` vers `scripts/lib/leonida_dispatch/radio/`. Le jeu sélectionne automatiquement le doublage correspondant à la langue choisie.
+Le générateur reprend les fichiers déjà validés. Pour corriger une réplique existante, ajoutez `--language <code> --clip <identifiant> --force` à la commande de son moteur. Copiez les dossiers de langue terminés vers `scripts/vcpdfr/voice/` et le fichier `voice_packs.luau` vers `scripts/lib/vcpdfr/radio/`. Le jeu sélectionne automatiquement le doublage correspondant à la langue choisie.

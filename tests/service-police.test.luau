@@ -5,7 +5,7 @@ T.test("police: hors service, les agents ne sont calmes qu'autour des postes", f
     local deaf: { [string]: boolean }, cleared = {}, 0
     local V: any = { calm_timer = 0, station_area = false, nearby_peds = function() return { "cop" } end }
     V.ai = function(_, _, _, h, on) deaf[h] = on; return true end
-    require("leonida_dispatch/renforts/partner")({ C = {}, V = V, log = function() end, valid = function() return true end,
+    require("vcpdfr/renforts/partner")({ C = {}, V = V, log = function() end, valid = function() return true end,
         is_dead = function() return false end, is_cop_quiet = function() return true end, dist_between = function() return 10 end,
         call = function(name)
             if name == "TASK::CLEAR_PED_TASKS_IMMEDIATELY" then cleared += 1 end
@@ -23,7 +23,7 @@ end)
 
 T.test("police: un personnage quitte en service est de nouveau vu par la police", function()
     local C: any, V: any, blind, gone = {}, {}, {}, { ancien = true }
-    require("leonida_dispatch/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, on_duty = function() return true end,
         valid = function(h) return not gone[h] end,
         call = function(name, _, h, on)
@@ -41,7 +41,7 @@ end)
 
 T.test("police: en service, le profil criminel de l'histoire ne baisse pas ; apres, le jeu compte", function()
     local C: any, V: any, score, who = { VOICE_CHARS = { [7] = "jason", [8] = "lucia" } }, {}, { [7] = -10, [8] = -50 }, 7
-    require("leonida_dispatch/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, on_duty = function() return true end,
         valid = function() return true end,
         call = function(name, _, a, b)
@@ -65,7 +65,7 @@ end)
 
 T.test("police: en service, la grille de Hamlet s'ouvre a l'approche et se referme derriere", function()
     local C: any, V: any, x, ratio, sets = {}, {}, -2600, 0, 0
-    require("leonida_dispatch/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, on_duty = function() return true end,
         valid = function() return true end,
         call = function(name, _, _, value)
@@ -88,7 +88,7 @@ end)
 
 T.test("police: au poste hors service, une attaque rend les etoiles jusqu'au depart de la zone", function()
     local V: any, cap, shoots, punches = {}, 5, false, false
-    require("leonida_dispatch/carriere/uniform")({ C = {}, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = {}, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, on_duty = function() return false end,
         valid = function() return true end,
         call = function(name, _, a)
@@ -170,9 +170,9 @@ T.test("service: Alt+P, puis AltGr+P, sans ouvrir la pause du jeu", function()
     T.press("RETURN")
     for _ = 1, 48 do
         T.wait(250)
-        if T.storage_read("leonida_dispatch").on_duty_saved == true then break end
+        if T.storage_read("vcpdfr").on_duty_saved == true then break end
     end
-    T.equal(T.storage_read("leonida_dispatch").on_duty_saved, true)
+    T.equal(T.storage_read("vcpdfr").on_duty_saved, true)
     T.press("F6") -- la radio reste ouverte apres le choix
     T.wait(300)
     T.hold("CTRL"); T.hold("ALT"); T.hold("RALT") -- AltGr vu par Windows
@@ -181,15 +181,15 @@ T.test("service: Alt+P, puis AltGr+P, sans ouvrir la pause du jeu", function()
     T.wait(300)
     T.release("CTRL"); T.release("ALT"); T.release("RALT")
     for _ = 1, 48 do
-        if T.storage_read("leonida_dispatch").on_duty_saved == false then break end
+        if T.storage_read("vcpdfr").on_duty_saved == false then break end
         T.wait(250)
     end
-    T.equal(T.storage_read("leonida_dispatch").on_duty_saved, false)
+    T.equal(T.storage_read("vcpdfr").on_duty_saved, false)
 end)
 
 T.test("police: au poste, le niveau de recherche n'est efface que s'il y en a un", function()
     local V: any, level, cap, n = {}, 0, 5, 0
-    require("leonida_dispatch/carriere/uniform")({ C = {}, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = {}, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, on_duty = function() return true end,
         valid = function() return true end,
         call = function(name, _, a)
@@ -210,7 +210,7 @@ end)
 T.test("coequipier: il descend avec le joueur et n'est pas laisse derriere", function()
     local cars: any, speeds: any, d, orders, seated = { me = "auto", cop = "auto" }, { auto = 0 }, 5, 0, nil
     local V: any = { ai = function(_, name) if name == "TASK::TASK_LEAVE_ANY_VEHICLE" then orders += 1 end return true end }
-    require("leonida_dispatch/renforts/partner")({ C = {}, V = V, log = function() end, valid = function() return true end,
+    require("vcpdfr/renforts/partner")({ C = {}, V = V, log = function() end, valid = function() return true end,
         vehicle_of = function(h) return cars[h] end, dist_between = function() return d end,
         speed = function(h) return speeds[h] end, seat_free = function(_, seat) return seat == 1 end,
         call = function(name, _, _, _, seat)

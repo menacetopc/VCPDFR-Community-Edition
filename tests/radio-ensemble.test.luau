@@ -10,7 +10,7 @@ local function world()
     local C: any = { CONTROLS = { radio = { "F6", "" }, duty = { "", "" }, accept = { "", "" }, decline = { "", "" }, backup = { "", "" }, hud = { "", "" },
         mil_accept = { "", "D-pad Right" } } }
     local V: any = {}
-    require("leonida_dispatch/commandes/controls")({ C = C, V = V, now_s = function() return 0 end })
+    require("vcpdfr/commandes/controls")({ C = C, V = V, now_s = function() return 0 end })
     w.V, w.C = V, C
     function w.tick(n, lb, down) -- n ticks with these buttons held
         for _ = 1, n do

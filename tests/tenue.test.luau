@@ -5,7 +5,7 @@ local FINISHED = "leonida.uniform.finished"
 
 local function fixture(): any
     local V: any, C: any = {}, { HEAD_WAIT_S = 1.2 }
-    require("leonida_dispatch/technique/native")({ C = C, V = V, log = vise.log, hint = function() end,
+    require("vcpdfr/technique/native")({ C = C, V = V, log = vise.log, hint = function() end,
         call = function() return false end, valid = function() return true end, pos = function() return 0, 0, 0 end,
         dist_between = function() return 0 end, is_cop_quiet = function() return false end,
         hex = function(h: string): string return h end, on_duty = function() return true end })
@@ -56,7 +56,7 @@ end)
 
 T.test("tenue: Lucia ne recoit pas la copie de Jason, et chacun retrouve ses vetements", function()
     local V: any, C: any, duty, on = { nearby_peds = function() return {} end }, {}, true, {}
-    require("leonida_dispatch/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, valid = function() return true end,
         call = function() return false end, on_duty = function() return duty end })
     V.outfit_put_on = function(coll) table.insert(on, coll); return true end
@@ -80,7 +80,7 @@ end)
 T.test("tenue: le gilet refait l'uniforme depuis un policier, jamais depuis une copie du joueur", function()
     local C: any, V: any = {}, { nearby_peds = function() return { "cop" } end }
     local copied, on, filled = {}, {}, 0
-    require("leonida_dispatch/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
+    require("vcpdfr/carriere/uniform")({ C = C, V = V, log = function() end, hint = function() end,
         vehicle_of = function() end, is_dead = function() return false end, valid = function() return true end,
         call = function(name)
             if name == "ENTITY::GET_ENTITY_MODEL" then return true, C.UNIFORMS[V.uniform_pick].m end

@@ -4,7 +4,7 @@ local T = require("vise_test")
 
 local function fixture(no_picture: boolean?)
     local Draw = require("ui_kit_draw")
-    local L = require("leonida_dispatch/langues/locale")
+    local L = require("vcpdfr/langues/locale")
     local w: any = { clock = 100, logs = {} }
     Draw.picture = function(path, name) return if no_picture then nil else { key = path, name = name } end
     L.install_kit({ draw = Draw })
@@ -16,9 +16,9 @@ local function fixture(no_picture: boolean?)
     local toasts = {}
     local M = { C = C, V = V, log = function(t) table.insert(w.logs, t) end, toasts = toasts, clock_s = function() return w.clock end,
         show_hud = function() return true end, icon_draws = function() return {} end }
-    require("leonida_dispatch/affichage/hud")(M)
-    require("leonida_dispatch/affichage/hud_unit")(M)
-    require("leonida_dispatch/affichage/notifications")(M)
+    require("vcpdfr/affichage/hud")(M)
+    require("vcpdfr/affichage/hud_unit")(M)
+    require("vcpdfr/affichage/notifications")(M)
     local skin = V.notify_skin
     V.notify_skin = function(...) w.drawn = skin(...); return w.drawn end
     local prompt = V.draw_prompt

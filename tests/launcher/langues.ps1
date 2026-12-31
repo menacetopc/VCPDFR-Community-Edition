@@ -7,7 +7,7 @@ $exe = Join-Path (Split-Path (Split-Path $PSScriptRoot)) "VCPDFR-Launcher.exe"
 $asm = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
 $any = [Reflection.BindingFlags]"Public,NonPublic,Static,Instance"
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("ld-langues-" + [Guid]::NewGuid().ToString("N"))
-[string]$data = Join-Path $tmp "jeu\scripts\.data\leonida_dispatch.json"
+[string]$data = Join-Path $tmp "jeu\scripts\.data\vcpdfr.json"
 [void](New-Item -ItemType Directory -Force (Split-Path $data))
 $config = $asm.GetType("LauncherConfig"); $prefs = $asm.GetType("GamePreferences"); $setup = $asm.GetType("SetupForm"); $locale = $asm.GetType("LauncherLocale")
 $config.GetField("WritePath", $any).SetValue($null, (Join-Path $tmp "config.txt"))

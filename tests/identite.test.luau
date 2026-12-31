@@ -13,7 +13,7 @@ local function world()
     for _, f in { "log", "call", "valid", "pos", "vehicle_of", "is_dead", "speed", "driver_of", "is_cop_quiet", "hint" } do
         M[f] = function() end
     end
-    require("leonida_dispatch/suspects/traffic")(M)
+    require("vcpdfr/suspects/traffic")(M)
     return V, C
 end
 

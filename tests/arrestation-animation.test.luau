@@ -48,7 +48,7 @@ local function world(o)
         return true, true
     end
     V.ai = function(_group, name, sig, ...) return (native(name, sig, ...)) end
-    require("leonida_dispatch/controles/command")({ C = C, V = V, log = function() end, hint = function() w.hints += 1 end,
+    require("vcpdfr/controles/command")({ C = C, V = V, log = function() end, hint = function() w.hints += 1 end,
         call = native, pos = function(h) local e = w.p[h]; return e[1], e[2], e[3] end,
         valid = function(h) return h ~= nil end, is_dead = function() return false end,
         vehicle_of = function() return nil end, dist_between = gap, rand = function() return 0 end,

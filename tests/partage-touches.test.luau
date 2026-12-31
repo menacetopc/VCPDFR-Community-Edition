@@ -14,7 +14,7 @@ local function modules()
             w.blocked[h] = true
             return true
         end }
-    require("leonida_dispatch/commandes/partage")(M)
+    require("vcpdfr/commandes/partage")(M)
     V.share_controls()
     return V, w
 end
@@ -70,7 +70,7 @@ end)
 local function lights(saved: { [string]: any }): (string, string, any)
     for _, key in { "keyboard_layout", "language", "keybinds", "layout_checked" } do vise.storage.set(key, saved[key]) end
     local V: any = {}
-    require("leonida_dispatch/commandes/controls")({ C = { CONTROLS = {} }, V = V, now_s = function() return 0 end })
+    require("vcpdfr/commandes/controls")({ C = { CONTROLS = {} }, V = V, now_s = function() return 0 end })
     return V.binding_text("lights"), V.binding_text("pattern"), V
 end
 
