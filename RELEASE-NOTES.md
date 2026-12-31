@@ -14,6 +14,7 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 - Evidence: illegal finds go into your backpack, into the trunk and to the station, where the prosecution decides about charges and your bonus. After a shooting there is a crime scene with weapons, cartridge cases and a photo.
 - A police computer in the browser: case files with pictures and verdict, lookup, plate reader, reports, and the whole radio. Also on your phone.
 - 17 departments with a career, a patrol zone and uniforms of their own, and a database that keeps your progress.
+- Prisoner transport: the van stops on the road next to the prisoner and takes them along, even from a yard or without a rear seat.
 - SWAT duty has to be earned: from the rank of Sergeant on, in each department on its own.
 - A plugin SDK laid out like LSPDFR: others can write callouts and plugins for VCPDFR.
 - Your own settings and modules, in a folder no update touches.

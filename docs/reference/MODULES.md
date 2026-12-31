@@ -772,7 +772,7 @@ VCPDFR: backup unit and radio traffic. Part of vcpdfr.luau (moved out to stay un
 | `unjam(me: string, u: any, d: number, dt: number, near: number): boolean` | A unit on its way (`u.car`, `d` metres to go) that is jammed, goes round in circles or is left behind goes on from a nearer road point. Never before the officer's eyes. True: it was moved, its order must be given again. |
 | `jump_to_far(car: string, far: { number }, me: string): number` | moves a freshly spawned car to a road point far away (hidden for the jump), facing the player |
 | `release_backup(why: string?, gone: boolean?, b: any?)` | the unit leaves: everyone gets back in, it drives off on its own (DRIVE_WANDER) and is removed out of sight |
-| `retire_service(car: string, ped: string, passenger: string?)` | Prisoner van, tow truck, ambulance: same way out as the units. They were deleted where they stood, driver first, and the van stayed behind on the road with the prisoner in it. |
+| `retire_service(car: string, ped: string, passenger: string?, seat: number?)` | Prisoner van, tow truck, ambulance: same way out as the units. They were deleted where they stood, driver first, and the van stayed behind on the road with the prisoner in it. |
 | `finish_incident_backups(incident: any)` |  |
 | `update_backup_retiring(me: string, dt: number)` |  |
 | `request_backup(me: string, task: string)` |  |

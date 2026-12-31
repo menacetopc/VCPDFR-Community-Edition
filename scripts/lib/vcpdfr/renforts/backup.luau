@@ -685,9 +685,9 @@ return function(M: any)
 
     -- Prisoner van, tow truck, ambulance: same way out as the units. They were deleted where they stood, driver first,
     -- and the van stayed behind on the road with the prisoner in it.
-    function V.retire_service(car: string, ped: string, passenger: string?)
+    function V.retire_service(car: string, ped: string, passenger: string?, seat: number?)
         local b: any = { service = true, car = car, ped = ped, return_t = 0, return_poll = 0, return_driving = false,
-            crew = if passenger ~= nil then { { ped = passenger, seat = C.VAN_SEAT } } else nil }
+            crew = if passenger ~= nil then { { ped = passenger, seat = seat or C.VAN_SEAT } } else nil }
         for _, m in V.backup_members(b) do
             call("ENTITY::SET_ENTITY_AS_MISSION_ENTITY", "h,b,b->", m.ped, true, true)
         end

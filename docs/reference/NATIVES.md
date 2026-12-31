@@ -255,7 +255,7 @@
 | `TASK::TASK_HANDS_UP` | `h,i32,h,i32,i32->` | `controles/command.luau`, `technique/plugin_world.luau` |
 | `TASK::TASK_HELI_CHASE` | `h,h,v3->` | `renforts/air_support.luau` |
 | `TASK::TASK_LEAVE_ANY_VEHICLE` | `h,i32,i32->` | `controles/command.luau`, `missions/scene.luau`, `renforts/backup_crew.luau`, `renforts/braquage.luau` and 3 more |
-| `TASK::TASK_STAND_STILL` | `h,i32->` | `renforts/parked_support.luau`, `technique/plugin_world.luau` |
+| `TASK::TASK_STAND_STILL` | `h,i32->` | `missions/scene.luau`, `renforts/parked_support.luau`, `technique/plugin_world.luau` |
 | `TASK::TASK_START_SCENARIO_IN_PLACE_HASH` | `h,u32,i32,b,u32,f32,b->` | `controles/evidence.luau`, `controles/interactions.luau`, `controles/search.luau`, `missions/crime_scene.luau` and 1 more |
 | `TASK::TASK_VEHICLE_CHASE` | in a plugin | `vcpdfr_core/backup.rs` |
 | `TASK::TASK_VEHICLE_DRIVE_TO_COORD` | `h,h,v3,f32,i32,u64,i32,f32,f32->` | `controles/bord_de_route.luau`, `missions/scene.luau`, `suspects/types.luau`, `vcpdfr.luau` and 2 more |
@@ -276,7 +276,7 @@
 | `VEHICLE::GET_VEHICLE_CLASS` | `h->i32` | `suspects/traffic.luau` |
 | `VEHICLE::GET_VEHICLE_DOOR_LOCK_STATUS` | `h->i32` | `affichage/markers.luau` |
 | `VEHICLE::GET_VEHICLE_ENGINE_HEALTH` | `h->f32` | `militaire/acteurs.luau`, `militaire/armement.luau`, `vcpdfr.luau`, `vcpdfr_core/locker.rs` |
-| `VEHICLE::GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS` | `h->i32` | `garage/showroom.luau` |
+| `VEHICLE::GET_VEHICLE_MAX_NUMBER_OF_PASSENGERS` | `h->i32` | `garage/showroom.luau`, `missions/scene.luau` |
 | `VEHICLE::GET_VEHICLE_PETROL_TANK_HEALTH` | `h->f32` | `militaire/armement.luau` |
 | `VEHICLE::IS_VEHICLE_DRIVEABLE` | `h,b,b->b` | `militaire/acteurs.luau`, `technique/plugin_world.luau`, `vcpdfr.luau` |
 | `VEHICLE::IS_VEHICLE_ON_ALL_WHEELS` | `h->b` | `affichage/markers.luau`, `vcpdfr.luau`, `vcpdfr_core/backup.rs` |
@@ -285,7 +285,7 @@
 | `VEHICLE::IS_VEHICLE_TYRE_BURST` | `h,i32,b->b` | `renforts/roadblock.luau` |
 | `VEHICLE::SET_HELI_BLADES_FULL_SPEED` | `h->` | `militaire/acteurs.luau`, `militaire/service.luau`, `renforts/air_support.luau` |
 | `VEHICLE::SET_VEHICLE_DIRT_LEVEL` | in a plugin | `vcpdfr_core/locker.rs` |
-| `VEHICLE::SET_VEHICLE_DOORS_LOCKED` | `h,i32->` | `affichage/markers.luau`, `carriere/locker.luau`, `controles/interactions.luau`, `garage/showroom.luau` and 5 more |
+| `VEHICLE::SET_VEHICLE_DOORS_LOCKED` | `h,i32->` | `affichage/markers.luau`, `carriere/locker.luau`, `controles/interactions.luau`, `garage/showroom.luau` and 6 more |
 | `VEHICLE::SET_VEHICLE_DOOR_OPEN` | `h,i32,b,b->` | `controles/evidence.luau`, `controles/interactions.luau`, `missions/scene.luau` |
 | `VEHICLE::SET_VEHICLE_DOOR_SHUT` | `h,i32,b->` | `controles/evidence.luau` |
 | `VEHICLE::SET_VEHICLE_ENGINE_HEALTH` | `h,f32->` | `militaire/armement.luau`, `militaire/service.luau`, `missions/scene.luau` |

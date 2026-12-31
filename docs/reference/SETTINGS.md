@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-521 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+525 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -494,7 +494,11 @@
 | `VAN_WANT_M` | `110` | the transport starts this far away and drives up |
 | `VAN_MAX_M` | `180` | the transport starts this far away and drives up |
 | `VAN_BOARD_S` | `15` | a walk or boarding step that takes longer is forced |
-| `VAN_SEAT` | `1` | rear seat |
+| `VAN_SEAT` | `1` | rear seat of the ambulance; the van is asked which seats it has |
+| `VAN_ENTER_S` | `8` | getting in by themselves may take this long, then they are seated |
+| `VAN_STILL_S` | `20` | standing this long on the way: the officer goes the rest on foot |
+| `VAN_STILL_M` | `80` |  |
+| `VAN_LATE_S` | `75` | still not there: it is put on the road next to the prisoner |
 | `VAN_MODEL` | `"0x6D2E53BDC0867BE1"` | vise-validate: model-hash; '98 Declasse Burrito |
 | `VAN_PARTS` | `{ { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD4186...` | Library Vehicle-options.csv: factory configuration 67 of the Burrito (police livery), slot and part first: white base paint (PAINT1; item read from a car in game), else the game picks a colour |
 | `EMS_MODEL` | `"0x3B0670BEA7102573"` | vise-validate: model-hash |
