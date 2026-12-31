@@ -82,6 +82,13 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Reports filled in by the game, and report types of your own
 - The whole radio as buttons. [How it works](docs/MDT.md)
 
+### A base for your own plugins
+
+- Laid out like LSPD First Response: `Plugin`, `Callout`, `Functions`, `Events`, `World`, `GameFiber`
+- A plugin is a folder. Copy it in and it is found
+- A mistake in a plugin stays in the plugin
+- [How to write one](docs/PLUGIN-SDK.md), with a [complete example](examples/plugins/ExampleCallouts)
+
 ### Make it your own
 
 - All settings of all scripts can be changed in one file that no update touches

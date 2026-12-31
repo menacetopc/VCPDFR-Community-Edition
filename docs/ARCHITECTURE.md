@@ -72,6 +72,14 @@ While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a n
 
 `missions/crime_scene.luau` adds what a shooting leaves behind: the weapons of the suspects, cartridge cases where the officer fired, and a photo.
 
+## Plugins
+
+`sdk.luau` holds the shapes, `technique/plugins.luau` the loader, fibers and the life of a callout, `technique/plugin_world.luau` what the functions do. The plugin `vcpdfr_core` lists the folders, because Luau in VISE cannot.
+
+VISE has no `coroutine` library and allows eight tick routines for each script. Code that waits needs one of its own, so our own work shares five and three are kept: one for the callout under way, two for `GameFiber.StartNew`. A routine that VISE stops for calculating too long is noticed and named (`look_after_fibers`).
+
+For dispatch a callout is an entry like any other with `prepare` and `accept`: `prepare` lets the plugin get ready, `V.offer_ready` puts it on offer, `V.callout` is the one under way.
+
 ## Police computer
 
 `radio/mdt.luau` is loaded last and hears everything: it wraps functions such as `V.show_license`, `V.make_case` and `V.note`, and other modules report through `V.tell(what, ...)`. It sends one small event per fact, at most `MDT_SENDS` a tick, so no event comes near the limit of 4096 bytes. The plugin merges them and gives every change a number. The page asks once a second for what is newer.

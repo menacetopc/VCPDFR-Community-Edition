@@ -2998,6 +2998,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} goes back to their beat." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} goes back to their beat." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. A unit is requested." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: error, see vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} is with you again." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} stops. Talk to them ({2} or TALK)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} on the way, about {2} seconds." },

@@ -1,5 +1,7 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vcpdfr : appels de test"] = "VCPDFR: Testeinsätze",
+        ["vcpdfr : lieux"] = "VCPDFR: Orte",
         ["vcpdfr : outils de tests"] = "VCPDFR: Testwerkzeuge",
         ["vcpdfr : parametres"] = "VCPDFR: Einstellungen",
         ["vcpdfr : tester une mission"] = "VCPDFR: Einsatz testen",

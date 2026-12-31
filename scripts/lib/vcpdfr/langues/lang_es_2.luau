@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vehicule arrete requis."] = "Sólo en un coche detenido.",
+        ["vehicule de depannage"] = "grúa",
+        ["vehicule de fuite"] = "Vehículo de fuga",
         ["vehicule du camp"] = "Vehículo del campamento",
         ["vehicule recherche"] = "VEHÍCULO BUSCADO",
         ["vehicule recherche retrouve"] = "vehículo buscado encontrado",

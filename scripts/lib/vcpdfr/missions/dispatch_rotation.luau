@@ -38,6 +38,7 @@ return function(M: any)
 
     local pursuits = { hitrun = true, pursuit = true, racing = true, getaway = true, stolen = true, fugitive = true }
     local function family(kind: any): string
+        if kind.family ~= nil then return kind.family end -- a plugin
         if kind.shootout ~= nil then return "tactical" end
         if kind.start_pursuit then return "pursuit" end
         if kind.high_risk then return "armed" end

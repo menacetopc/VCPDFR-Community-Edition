@@ -80,6 +80,7 @@ Tous ces dossiers sont dans `scripts/lib/vcpdfr/`.
 | `checks` | Identité, plaque, questions, alcootest |
 | `search` | Fouille des personnes, des corps et des voitures, à la place du looting du jeu |
 | `downed` | Menotter une personne à terre après un combat, morte ou assommée |
+| `sdk`, `plugins`, `plugin_world` | Base pour les plugins d'autres auteurs |
 | `mdt` | Ordinateur de police dans le navigateur |
 | `prosecutor` | Parquet : poursuites et prime selon les preuves |
 | `evidence` | Preuves : sac à dos, coffre, commissariat |

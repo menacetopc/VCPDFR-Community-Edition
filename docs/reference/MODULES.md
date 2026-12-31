@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-83 modules, 521 shared functions.
+86 modules, 534 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -845,6 +845,10 @@ Roadblock planning inspired by Florinida FR 0.7.0 (GPL-3.0). Uses VISE's asynchr
 | `update_roadblock(me: string,dt: number)` |  |
 | `extra_radio_action(id: string,value: any,me: string): string?` |  |
 
+## `sdk.luau`
+
+VCPDFR: what a plugin builds on. Laid out like the API of LSPD First Response, so that whoever wrote callouts for LSPDFR finds the same names here: Plugin, Callout, Functions, Events, GameFiber, World, Game, Ped, Vehicle, Blip, Vector3. Own code, nothing of LSPDFR is in it. Described in docs/PLUGIN-SDK.md with a complete example in examples/plugins/.  local SDK = require("vcpdfr/sdk")  This file holds the shapes only; technique/plugins.luau fills in what they do. A plugin runs inside VCPDFR, not beside it.
+
 ## `suspects/armed.luau`
 
 VCPDFR: armed drivers who do not simply sit there after a traffic stop (user wish 2026-12-11, untested). A driver who carries a gun (robbery suspect, a handgun found by the record) may, a few seconds after the car stopped, show a warning sign and then * get out and come at the officer with their fists (TASK_COMBAT_PED, research signature, the same experiment as the partner combat test; error switches group "combat" off), or * get out and run on foot (TASK_FLEE_PED, group "footflee"). With our own plugin (plugins/vcpdfr_gear.asi, see lib/vcpdfr/technique/native.luau) the suspect really gets a pistol before the fight and shoots (C.ARMED_SHOOT). Without the plugin the fight is the old fist fight. A subdued suspect (health under 55 % of the start, or after 60 s) gives up and the stop goes on as a normal stop with the driver out. Stages: "armed_fight", "armed_run".
@@ -1011,6 +1015,33 @@ VCPDFR: weapons, items and uniforms. weapons and items  VISE gives them (VISE::_
 | `part_array(hash: number): buffer` | a script array: count at +0x08, stride at +0x10, items from +0x28 |
 | `update_closeup(me: string, dt: number)` |  |
 | `update_native(me: string, dt: number)` |  |
+
+## `technique/plugin_world.luau`
+
+VCPDFR: what Functions, World, Game, Ped, Vehicle and Blip of the plugin SDK do. Only functions of the game that the mod itself uses and has checked are behind them. Headings are degrees here, as in LSPDFR; the game counts in radians. The shapes are in sdk.luau, fibers and callouts in plugins.luau. Described in docs/PLUGIN-SDK.md. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `plugin_release(h: string)` |  |
+| `plugin_record(e: any): any` | --------------------------------------------------------------------- Functions: who somebody is --------------------------------------------------------------------- the record behind a person or a car: the one of the stop, else the one the mod keeps for it |
+| `plugin_in_use(e: any): boolean` | the mod is busy with it: a stop under way, a prisoner. The end of a callout leaves it alone |
+| `plugin_stop(s: any): any` |  |
+| `plugin_pursuit(s: any): any` |  |
+| `tell(what: string, ...: any)` |  |
+
+## `technique/plugins.luau`
+
+VCPDFR: plugins of other authors, in the manner of LSPDFR. Each has a folder scripts/lib/vcpdfr_plugins/<Name>/ with a plugin.luau that returns SDK.Plugin{...}; vcpdfr_core lists the folders (plugins.rs), nobody has to register anywhere. fibers     code that waits runs in a tick routine of its own. VISE allows eight in all, three are kept for this: one for the callout under way, two for GameFiber.StartNew. More wait in line. callouts   a class in the list of dispatch. Offer, radio, police computer and HUD treat it like any other call. events     compared four times a second, or told by the module it happens in Whatever a plugin does wrong stays with the plugin: its error is written to vise.log with its name, the mod goes on. The shapes are in sdk.luau, what Functions, World and Ped do in plugin_world.luau. Described in docs/PLUGIN-SDK.md. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `plugin_job(): any return current end` |  |
+| `plugin_fiber(slot: number)` | called every tick by a tick routine of its own: takes one job and stays with it until it is done |
+| `end_callout()` | ends the callout of a plugin, from inside or because the player gives it up |
+| `version_below(a: string, b: string): boolean` | "1.2" is below "1.10" |
+| `update_plugins(dt: number)` |  |
+| `stop_plugins()` |  |
+| `health(): any` |  |
 
 ## `technique/resume.luau`
 

@@ -2507,9 +2507,6 @@ return {
         ["vehicle theft"] = "Robo de vehículos",
         ["vehicule"] = "Vehículo",
         ["vehicule arme"] = "Vehículo armado",
-        ["vehicule arrete requis."] = "Sólo en un coche detenido.",
-        ["vehicule de depannage"] = "grúa",
-        ["vehicule de fuite"] = "Vehículo de fuga",
     },
     prefixes = {
         [" "] = {
@@ -2854,6 +2851,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} vuelve a su ronda." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} vuelve a su ronda." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Se solicita una unidad." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: error, consulta vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} está nuevamente contigo." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} se detiene. Hable con la persona ({2} o HABLAR)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en camino, unos {2} segundos." },

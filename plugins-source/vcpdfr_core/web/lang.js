@@ -23,6 +23,7 @@ responding|On the way|Auf Anfahrt|En camino|En route|В пути|Yolda|У дор
 stop|Stop|Kontrolle|Control|Contrôle|Проверка|Kontrol|Перевірка|检查
 pursuit|Pursuit|Verfolgung|Persecución|Poursuite|Погоня|Takip|Погоня|追捕
 shootout|Shots fired|Schusswechsel|Tiroteo|Coups de feu|Стрельба|Silahlı çatışma|Стрілянина|枪战
+callout|On a call|Im Einsatz|En un aviso|En intervention|На вызове|Görevde|На виклику|处理中
 scene|On scene|Am Einsatzort|En el lugar|Sur place|На месте|Olay yerinde|На місці|现场
 waiting_game|Waiting for the game. Go on duty or keep playing.|Warte auf das Spiel. Geh in den Dienst oder spiel weiter.|Esperando al juego. Entra de servicio o sigue jugando.|En attente du jeu. Prenez votre service ou continuez à jouer.|Ожидание игры. Заступите на службу или играйте дальше.|Oyun bekleniyor. Göreve başlayın veya oynamaya devam edin.|Очікування гри. Заступіть на службу або грайте далі.|等待游戏。请上班或继续游戏。
 lost|No connection to the game. The files come back when it runs again.|Keine Verbindung zum Spiel. Die Akten sind wieder da, sobald es läuft.|Sin conexión con el juego. Los expedientes vuelven cuando esté en marcha.|Pas de connexion au jeu. Les dossiers reviennent dès qu'il tourne.|Нет связи с игрой. Дела появятся, когда она запустится.|Oyunla bağlantı yok. Oyun çalışınca dosyalar geri gelir.|Немає зв'язку з грою. Справи з'являться, коли вона запуститься.|未连接到游戏。游戏运行后档案会恢复。

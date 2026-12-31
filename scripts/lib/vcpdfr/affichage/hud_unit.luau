@@ -266,6 +266,11 @@ return function(M: any)
                 set("10-32", if f.phase == "fight" then "COUPS DE FEU" else "ARMES A FEU", "red", if f.phase == "fight" then 4 else 3)
                 h.tx, h.ty = f.place.x, f.place.y
             end
+        elseif V.callout ~= nil then
+            local at = V.callout.obj.CalloutPosition
+            local far = at ~= nil and V.place_dist(me, { x = at.X, y = at.Y, z = at.Z }) > 60
+            if far then set("10-51", "EN ROUTE", "blue", 2) else set("10-97", "SUR PLACE", "blue", 4) end
+            if at ~= nil then h.tx, h.ty = at.X, at.Y end
         elseif V.scene ~= nil then
             set("10-97", "SUR PLACE", "blue", 4)
             h.tx, h.ty = V.scene.x, V.scene.y

@@ -30,6 +30,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 | arrests, orders with the weapon | `scripts/lib/vcpdfr/controles/command.luau` |
 | handcuffs for somebody on the ground | `scripts/lib/vcpdfr/controles/downed.luau` |
 | evidence, crime scenes | `scripts/lib/vcpdfr/controles/evidence.luau`, `missions/crime_scene.luau`, `carriere/prosecutor.luau` |
+| plugin SDK | `scripts/lib/vcpdfr/sdk.luau`, `technique/plugins.luau`, `technique/plugin_world.luau`, `docs/PLUGIN-SDK.md`, `examples/plugins` |
 | police computer | `scripts/lib/vcpdfr/radio/mdt.luau`, `plugins-source/vcpdfr_core/src/mdt`, page in `plugins-source/vcpdfr_core/web`, `docs/MDT.md` |
 | settings and modules of the player | `scripts/lib/vcpdfr/technique/custom.luau` and `docs/CUSTOMIZE.md` |
 | searching, the objects and their pictures | `scripts/lib/vcpdfr/controles/search.luau`, `items.luau`, `tools/build-items.py` |
@@ -42,6 +43,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 
 ## Traps
 
+- VISE allows eight `vise.on_tick` for a script, and all eight are taken. Add new work to one that exists.
 - New values go into `C`, new shared functions into `V`: then players can change them (`docs/CUSTOMIZE.md`).
 - Angles of the game are radians. See ARCHITECTURE.md, Headings.
 - A file may have at most 262144 bytes, so new systems get their own module.

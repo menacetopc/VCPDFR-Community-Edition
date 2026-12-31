@@ -1999,7 +1999,6 @@ return {
         ["rejoignez le repere a pied"] = "Идите к метке пешком",
         ["rejoignez le repere a pied pour terminer la verification."] = "Идите к метке пешком, чтобы завершить проверку.",
         ["rejoignez le repere jaune"] = "Езжайте к жёлтой метке",
-        ["rejoignez le repere rouge et faites ranger le vehicule"] = "Найдите красную метку и остановите машину",
     },
     prefixes = {
         [" "] = {
@@ -2344,6 +2343,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} возвращается на свой маршрут." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} возвращается на свой маршрут." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Нужен экипаж." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: ошибка, см. vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} снова с вами." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} останавливается. Поговорите ({2} или ГОВОРИТЬ)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} в пути, около {2} секунд." },

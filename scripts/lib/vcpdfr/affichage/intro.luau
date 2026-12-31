@@ -27,7 +27,7 @@ return function(M: any)
     end
 
     local function busy(): boolean
-        return M.stop() ~= nil or V.respond ~= nil or V.scene ~= nil
+        return M.stop() ~= nil or V.respond ~= nil or V.scene ~= nil or V.callout ~= nil
     end
 
     -- is task n finished?

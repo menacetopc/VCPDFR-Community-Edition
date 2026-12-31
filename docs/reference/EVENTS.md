@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-65 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+67 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
@@ -37,7 +37,9 @@
 | `vcpdfr.core.mdt.up` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
 | `vcpdfr.core.mdt.watched` | `vcpdfr_core/mdt/mod.rs` | `radio/mdt.luau` |
 | `vcpdfr.core.ping` | `gyrophares/yield.luau`, `radio/voice.luau`, `renforts/backup.luau`, `renforts/group.luau` and 2 more | `vcpdfr_core/lib.rs`, `vcpdfr_gear/main.cpp`, `vcpdfr_ui/lib.rs` |
-| `vcpdfr.core.pong` | `vcpdfr_core/lib.rs` | `carriere/locker.luau`, `garage/shop.luau`, `gyrophares/yield.luau`, `radio/mdt.luau` and 5 more |
+| `vcpdfr.core.plugins.found` | `vcpdfr_core/plugins.rs` | `technique/plugins.luau` |
+| `vcpdfr.core.plugins.list` | `technique/plugins.luau` | `vcpdfr_core/plugins.rs` |
+| `vcpdfr.core.pong` | `vcpdfr_core/lib.rs` | `carriere/locker.luau`, `garage/shop.luau`, `gyrophares/yield.luau`, `radio/mdt.luau` and 6 more |
 | `vcpdfr.core.screen` | `vcpdfr_core/lib.rs` | other mods |
 | `vcpdfr.core.shop.cancel` | `garage/shop.luau` | `vcpdfr_core/shop.rs` |
 | `vcpdfr.core.shop.done` | `vcpdfr_core/shop.rs` | `garage/shop.luau` |

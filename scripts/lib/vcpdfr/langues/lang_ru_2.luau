@@ -1,5 +1,6 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["rejoignez le repere rouge et faites ranger le vehicule"] = "Найдите красную метку и остановите машину",
         ["rejoignez un commissariat ou demandez un transport"] = "Езжайте в участок или вызовите транспорт",
         ["rejoindre ce commissariat, avec votre vehicule si vous etes dedans."] = "Переносит в этот участок вместе с машиной, если вы в ней.",
         ["rejoindre l'intervention"] = "Ехать на вызов",

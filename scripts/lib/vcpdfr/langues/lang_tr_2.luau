@@ -1,5 +1,6 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous donne une armure corporelle."] = "Sana kurşun geçirmez yelek verir.",
         ["vous etes dans un commissariat. commencez votre service ici."] = "Bir polis karakolundasın. Vardiyana burada başla.",
         ["vous etes deja a la base."] = "Zaten üstesin.",
         ["vous etes deja en vol."] = "Zaten uçuyorsun.",

@@ -3009,5 +3009,6 @@
   "Photo enregistree.": "Фото збережено.",
   "Photo impossible.": "Фото неможливе.",
   "Transmis.": "Передано.",
-  "Outstanding warrant ({1})": "Чинний ордер ({1})"
+  "Outstanding warrant ({1})": "Чинний ордер ({1})",
+  "{1} : erreur, voir vise.log.": "{1}: помилка, див. vise.log."
 }

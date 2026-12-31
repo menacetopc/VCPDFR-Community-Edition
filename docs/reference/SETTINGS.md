@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-509 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+515 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -766,6 +766,22 @@
 | `UNIFORM_ANSWER_S` | `4.0` | The uniform on the player's own body: dst = a copy of the player as they are now, own = their own clothes (says what is body), src = a copy of an officer (the clothes). The plugin reads beside the game: 0.2 s, more on... |
 | `UNIFORM_TRIES` | `2` |  |
 | `LOCKER_BLOCK` | `{ 0x4D8FB4C1, 0xFDA83190, 0x8FD015D8, 0xD27782E3, 0x7065027D, 0xB4E...` | Controls off while a locker panel is open (not the pause menu). Action hashes as in ui_kit_game's BLOCK list, plus walking. PAD::DISABLE_CONTROL_ACTION lasts one tick: call it every tick. |
+
+## `technique/plugin_world.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `PLUGIN_MADE` | `24` | people and cars of one plugin callout at the same time |
+
+## `technique/plugins.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `PLUGINS_ON` | `true` |  |
+| `PLUGINS_OFF` | `{}` | names of folders to leave out |
+| `PLUGIN_OFFER_S` | `45` | a prepared callout waits this long for a free moment |
+| `PLUGIN_PREPARE_S` | `25` | the next call when a plugin does not get its one ready |
+| `PLUGIN_ERRORS` | `5` | the same place may fail this often before it is switched off |
 
 ## `technique/resume.luau`
 

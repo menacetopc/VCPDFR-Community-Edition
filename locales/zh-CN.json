@@ -1587,7 +1587,7 @@
   "Oui, j'en suis sur.": "是的,我确定。",
   "Oui, officier ? Puis-je vous aider?": "是的,警官?我可以帮你吗?",
   "Oui. Pourquoi continuez-vous a demander ?": "是的。你为什么一直问?",
-  "Outstanding warrant": "未履行的认股权证",
+  "Outstanding warrant": "未执行的逮捕令",
   "Outstanding warrant{1}": "未偿还认股权证{1}",
   "Ouvrez votre soute, je regarde.": "打开货舱，我看看。",
   "Ouvrir la radio": "打开无线电",
@@ -3009,5 +3009,6 @@
   "Photo enregistree.": "照片已保存。",
   "Photo impossible.": "无法拍照。",
   "Transmis.": "已发送。",
-  "Outstanding warrant ({1})": "未履行的认股权证 ({1})"
+  "Outstanding warrant ({1})": "未执行的逮捕令 ({1})",
+  "{1} : erreur, voir vise.log.": "{1}：错误，请查看 vise.log。"
 }

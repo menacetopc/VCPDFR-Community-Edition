@@ -2495,8 +2495,6 @@ return {
         ["validez puis appuyez sur la nouvelle touche, avec les modificateurs souhaites."] = "Bestätigen, dann die neue Taste mit Zusatztasten drücken.",
         ["vandalisme"] = "Vandalismus",
         ["vcpdfr - en service"] = "VCPDFR - IM DIENST",
-        ["vcpdfr : appels de test"] = "VCPDFR: Testeinsätze",
-        ["vcpdfr : lieux"] = "VCPDFR: Orte",
     },
     prefixes = {
         [" "] = {
@@ -2841,6 +2839,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} geht wieder auf Streife." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} geht wieder auf Streife." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Eine Einheit wird angefordert." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: Fehler, siehe vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} ist wieder bei dir." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} hält an. Sprich die Person an ({2} oder REDEN)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} ist unterwegs, etwa {2} Sekunden." },

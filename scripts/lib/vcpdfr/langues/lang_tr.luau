@@ -2597,7 +2597,6 @@ return {
         ["vous avez trouve "] = "Buldun: ",
         ["vous comptez pour quelqu'un. posons cet avion ensemble."] = "Birileri için önemlisiniz. Bu uçağı birlikte indirelim.",
         ["vous connaissez les bases. retrouvez les touches dans commandes, au vestiaire."] = "Artık işi biliyorsun. Tüm tuşlar soyunma odasında, Kontroller bölümünde.",
-        ["vous donne une armure corporelle."] = "Sana kurşun geçirmez yelek verir.",
     },
     prefixes = {
         [" "] = {
@@ -2942,6 +2941,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} kendi devriyesine dönüyor." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} kendi devriyesine dönüyor." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Bir birim isteniyor." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: hata, vise.log dosyasına bakın." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} yeniden seninle." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} duruyor. Onunla konuş ({2} veya KONUŞ)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} yolda, yaklaşık {2} saniye." },

@@ -54,6 +54,7 @@ Texts. One module per file in `plugins-source/vcpdfr_core/src/`.
 | `vcpdfr.core.mdt.do` | n, id, value, page | answer: an order from the page |
 | `vcpdfr.core.locker.bring` | job, vehicle, player | puts the car 8 m behind the player, answers `.brought` (job, 0/1) |
 | `vcpdfr.core.locker.pump` | player | answers `.pumped` (0/1): is a pump near |
+| `vcpdfr.core.plugins.list` | - | answers `.found`: the folders of the [plugins](PLUGIN-SDK.md) |
 | `vcpdfr.core.shop.dress` | job, car, parts per tick, orders | `a:ITEM` add, `r:ITEM` remove, `f:SLOT:ITEM` fit. Answers `.done` (job) |
 | `vcpdfr.core.shop.cancel` | job | stop |
 | `vcpdfr.core.tp` | entity, x, y, z, milliseconds to hold still | jump |

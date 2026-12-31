@@ -3009,5 +3009,6 @@
   "Photo enregistree.": "Fotoğraf kaydedildi.",
   "Photo impossible.": "Fotoğraf çekilemiyor.",
   "Transmis.": "İletildi.",
-  "Outstanding warrant ({1})": "Hakkında arama kararı ({1})"
+  "Outstanding warrant ({1})": "Hakkında arama kararı ({1})",
+  "{1} : erreur, voir vise.log.": "{1}: hata, vise.log dosyasına bakın."
 }

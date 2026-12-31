@@ -22,7 +22,7 @@ return function(M: any)
     end
 
     local function busy(): boolean
-        return M.stop() ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil
+        return M.stop() ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil
     end
 
     local function model_name(veh: string): string?
@@ -292,7 +292,7 @@ return function(M: any)
             V.clear_bolo(nil, true)
         elseif not valid(b.car) or not valid(b.drv) or M.is_dead(b.drv) or driver_of(b.car) ~= b.drv then
             V.clear_bolo("Le vehicule a ete abandonne. Recherche terminee.")
-        elseif V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil then
+        elseif V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil then
             V.clear_bolo("Recherche confiee a une autre unite.")
         else
             local d = dist_between(me, b.car)
@@ -499,6 +499,9 @@ return function(M: any)
             return if x ~= nil then { x = x, y = y, z = z } else nil
         elseif V.shootout ~= nil then
             return V.shootout.search_point or V.shootout.place
+        elseif V.callout ~= nil then
+            local at = V.callout.obj.CalloutPosition
+            return if at ~= nil then { x = at.X, y = at.Y, z = at.Z } else nil
         elseif V.scene ~= nil then
             return V.scene
         elseif V.respond ~= nil then

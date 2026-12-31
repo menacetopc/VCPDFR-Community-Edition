@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["valid"] = "Valide",
+        ["valide"] = "VALIDE",
+        ["valide jusqu'au "] = "valide jusqu'au ",
         ["validez pour liberer cette unite."] = "Validez pour libérer cette unité.",
         ["validez puis appuyez sur la nouvelle touche, avec les modificateurs souhaites."] = "Validez puis appuyez sur la nouvelle touche, avec les modificateurs souhaités.",
         ["vandalisme"] = "Vandalisme",

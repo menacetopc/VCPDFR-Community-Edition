@@ -267,7 +267,7 @@ function settings() {
   return [h("h1", {}, T("settings")), h("div", { class: "grid" },
     panel(T("profile"), h("form", { class: "form", onsubmit: async (e) => { e.preventDefault(); S.typing = 0; if (await save("profile", "me", { name: me.name, badge: me.badge, callsign: me.callsign })) { toast(T("saved")); top_(); } } }, field("name"), field("badge"), field("callsign"), h("div", { class: "wide" }, h("button", { class: "main", type: "submit" }, T("save"))))),
     S.local && panel(T("phone"), h("p", { class: "muted" }, T("phone_info")), h("button", { class: S.lan?.on ? "main" : "", "aria-pressed": String(!!S.lan?.on), onclick: () => order("lan", !S.lan?.on) }, T(S.lan?.on ? "switched_on" : "switched_off")), S.lan?.on && h("div", { class: "gap" }, h("div", { class: "big" }, S.lan.address || "?"), h("div", { class: "big" }, "PIN " + S.lan.pin))),
-    health && panel(T("health"), facts(["VCPDFR", health.version], ["API", health.api], ["VISE", health.vise], ["vcpdfr_core", health.core], ["vcpdfr_gear", health.gear], ["vcpdfr_ui", health.ui], [T("calls"), `${health.callouts} (+${health.foreign_callouts})`])))];
+    health && panel(T("health"), facts(["VCPDFR", health.version], ["API", health.api], ["VISE", health.vise], ["vcpdfr_core", health.core], ["vcpdfr_gear", health.gear], ["vcpdfr_ui", health.ui], ["Plugins", health.plugins], [T("calls"), `${health.callouts} (+${health.foreign_callouts})`])))];
 }
 
 function login() {

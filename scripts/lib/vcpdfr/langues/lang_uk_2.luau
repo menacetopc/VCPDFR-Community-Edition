@@ -1,5 +1,6 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["remove failed, test off (see log)."] = "Зняти не вдалося, перевірку вимкнено (див. журнал).",
         ["remplit le reservoir de votre vehicule de patrouille a l'exterieur."] = "Заправляє ваше патрульне авто біля дільниці.",
         ["rendez les commandes au pilote. tout de suite."] = "Поверніть керування пілотові. Негайно.",
         ["rendez-vous d'abord a la base mile zero."] = "Спершу вирушайте на базу Mile Zero.",

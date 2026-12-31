@@ -37,6 +37,7 @@ modules! {
     group,
     locker,
     mdt,
+    plugins,
     shop,
     teleport,
     voice,

@@ -2,7 +2,7 @@
 
 Version 1.2. Your mod can add its own calls to VCPDFR, ask what the officer is doing, and hear about it. You need nothing but VISE: write a normal Luau script. A complete example is in [examples/harbor_calls.luau](../examples/harbor_calls.luau).
 
-To change VCPDFR itself, see [CUSTOMIZE.md](CUSTOMIZE.md).
+To write callouts and plugins that run inside VCPDFR, see [PLUGIN-SDK.md](PLUGIN-SDK.md). To change VCPDFR itself, see [CUSTOMIZE.md](CUSTOMIZE.md).
 
 The first number of the version grows only when something old stops working.
 
@@ -42,14 +42,14 @@ Call them with `vise.exports.call(name, ...)`.
 | Field | Values |
 | --- | --- |
 | `duty` | `"off"`, `"patrol"`, `"swat"`, `"military"` |
-| `activity` | `"none"`, `"patrol"`, `"offer"`, `"responding"`, `"stop"`, `"pursuit"`, `"shootout"`, `"scene"` |
+| `activity` | `"none"`, `"patrol"`, `"offer"`, `"responding"`, `"stop"`, `"pursuit"`, `"shootout"`, `"scene"`, `"callout"` (of a plugin) |
 | `call`, `call_title` | the call on offer or under way, missing without one |
 | `rank`, `xp`, `money`, `reputation` | the career |
 | `prisoners` | how many are in custody |
 
 ### `vcpdfr.health`
 
-`version`, `api` and `vise` are version numbers, `callouts` and `foreign_callouts` count the calls. `core`, `gear` and `ui` say how each plugin is doing: `"ok"`, `"wait"` (the first 20 seconds), `"missing"` or, for `gear`, `"wrong game version"`. The same line is written to `vise.log` once after the start, look for `health:`.
+`version`, `api` and `vise` are version numbers, `callouts` and `foreign_callouts` count the calls. `core`, `gear` and `ui` say how each plugin is doing: `"ok"`, `"wait"` (the first 20 seconds), `"missing"` or, for `gear`, `"wrong game version"`. `plugins` counts the running [plugins](PLUGIN-SDK.md). The same line is written to `vise.log` once after the start, look for `health:`.
 
 ## Adding a call
 

@@ -8,12 +8,13 @@ scripts/lib/vcpdfr_custom/
   my_module.luau     code of your own, as many files as you like
 ```
 
-There are three ways, from simple to complete:
+There are four ways, from simple to complete:
 
 | I want to | Use |
 | --- | --- |
 | change a number, a distance, a text list | `settings.luau`, below |
 | change how something works, or add something that belongs to VCPDFR | a module, below |
+| write callouts and plugins for others | the [plugin SDK](PLUGIN-SDK.md) |
 | write a mod of my own that works together with VCPDFR | the [API](API.md) |
 
 ## Settings

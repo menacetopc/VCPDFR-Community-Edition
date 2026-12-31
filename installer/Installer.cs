@@ -2054,6 +2054,7 @@ class MainForm : Form
     {
         try
         {
+            Directory.CreateDirectory(Path.Combine(scripts, "lib", "vcpdfr_plugins")); // plugins of other authors go here
             string own = Path.Combine(scripts, "lib", "vcpdfr_custom", "settings.luau"), template = Path.Combine(scripts, ModName, "custom", "settings.luau");
             if (File.Exists(own) || !File.Exists(template)) return;
             Directory.CreateDirectory(Path.GetDirectoryName(own));

@@ -2010,7 +2010,6 @@ return {
         ["relevez les traces numerotees, a pied."] = "Вилучіть пронумеровані сліди пішки.",
         ["relire les dernieres transmissions du central et des unites."] = "Переглянути останні повідомлення диспетчера й екіпажів.",
         ["remet la tenue noose selectionnee, casque et masque inclus."] = "Знову вдягає обраний комплект NOOSE, разом із шоломом і маскою.",
-        ["remove failed, test off (see log)."] = "Зняти не вдалося, перевірку вимкнено (див. журнал).",
     },
     prefixes = {
         [" "] = {
@@ -2355,6 +2354,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} повертається на свій маршрут." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} повертається на свій маршрут." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Потрібен екіпаж." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1}: помилка, див. vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} знову з вами." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} зупиняється. Поговоріть ({2} або ГОВОРИТИ)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} у дорозі, близько {2} секунд." },

@@ -2488,9 +2488,6 @@ return {
         ["uses the factory magazine."] = "Utilise le chargeur d'usine.",
         ["utilisez le menu scene lors de l'accident : parlez a un conducteur."] = "Utilisez le menu de la scène sur l'accident : parlez à un conducteur.",
         ["valable"] = "VALABLE",
-        ["valid"] = "Valide",
-        ["valide"] = "VALIDE",
-        ["valide jusqu'au "] = "valide jusqu'au ",
     },
     prefixes = {
         [" "] = {
@@ -2835,6 +2832,7 @@ return {
             { "^(.-) goes back to their beat%.$", " goes back to their beat.", "{1} reprend sa ronde." },
             { "^(.-) revient sur leur rythme%.$", " revient sur leur rythme.", "{1} reprend sa ronde." },
             { "^(.-)%. Une unite est demandee%.$", ". Une unite est demandee.", "{1}. Une unité est demandée." },
+            { "^(.-) : erreur, voir vise%.log%.$", " : erreur, voir vise.log.", "{1} : erreur, voir vise.log." },
             { "^(.-) est a nouveau avec toi%.$", " est a nouveau avec toi.", "{1} est de retour avec vous." },
             { "^(.-) s'arrete%. Parlez%-leur %((.-) ou PARLER%)%.$", " s'arrete. Parlez-leur (", "{1} s'arrête. Parlez-lui ({2} ou PARLER)." },
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en route, environ {2} secondes." },

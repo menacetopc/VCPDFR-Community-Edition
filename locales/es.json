@@ -3009,5 +3009,6 @@
   "Photo enregistree.": "Foto guardada.",
   "Photo impossible.": "No se puede hacer la foto.",
   "Transmis.": "Transmitido.",
-  "Outstanding warrant ({1})": "Orden pendiente ({1})"
+  "Outstanding warrant ({1})": "Orden pendiente ({1})",
+  "{1} : erreur, voir vise.log.": "{1}: error, consulta vise.log."
 }

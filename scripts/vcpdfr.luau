@@ -1839,7 +1839,7 @@ end
 
 local function accept_offer(me: string)
     local kind = offer
-    if kind == nil or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil then
+    if kind == nil or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil then
         return
     end
     offer = nil
@@ -1847,6 +1847,11 @@ local function accept_offer(me: string)
     if V.offer_toast ~= nil then V.offer_toast.expires = clock_s; V.offer_toast = nil end
     local place = V.offer_place
     V.offer_place = nil
+    if kind.accept ~= nil then -- the callout of a plugin
+        kind.accept()
+        V.say({ "j_enroute" })
+        return
+    end
     if place ~= nil then
         V.begin_respond(me, kind, place)
         return
@@ -3054,6 +3059,34 @@ require("vcpdfr/garage/shop")({ C = C, V = V, log = log, hint = hint, call = cal
 require("vcpdfr/radio/voice")({ C = C, V = V, log = log, hint = hint, player_ped = player_ped, pos = pos, on_duty = function() return on_duty end })
 
 
+-- puts a call on offer: sound, message, HUD
+local function present_offer(me: string?, kind: any, place: any)
+    offer = kind
+    offer_timer = C.CALLOUT_ACCEPT_S
+    V.offer_place = place
+    V.dispatch_rotation.record(kind, place)
+    log("dispatch rotation: " .. kind.id .. " at " .. (if place ~= nil then place.name else "local"))
+    local kind_clip = V.voice_pick("kind_" .. offer.id, 1 + #(offer.more or {}))
+    local variant = tonumber(string.match(kind_clip, "%d+$")) or 1
+    local brief = if variant == 1 then offer.brief else offer.more[variant - 1]
+    if not V.voice_has(kind_clip) then
+        kind_clip = "kind_" .. offer.id
+    end
+    local where = V.area_of(me)
+    if place ~= nil and me ~= nil then
+        local b = (brief:gsub(" near you%.", "."))
+        b = (b:gsub(" in your area%.", "."))
+        brief = string.format("%s Pres de %s, a %s.", b, place.name,
+            string.lower(V.fmt_dist(V.place_dist(me, place))))
+        where = V.voice_place(place.x, place.y)
+    end
+    -- stays until the call is taken or runs out (update_hud closes it)
+    local first, second = V.offer_prompts()
+    first.secondary = second
+    V.offer_toast = hint("DISPATCH: " .. string.upper(offer.title), brief, C.CALLOUT_ACCEPT_S, first)
+    V.say({ if offer.officerdown then "od_alarm" else V.voice_pick("intro"), kind_clip, "place_" .. where, V.voice_pick("ask") })
+end
+
 local function update_dispatch(dt: number)
     local covered = V.show ~= nil or V.want_showroom or V.ui_busy or V.panel ~= nil or V.screen_shown == false
         or (V.talk_open and (GameUI.is_menu_open() or V.cop_menu_open))
@@ -3077,11 +3110,17 @@ local function update_dispatch(dt: number)
     end
     local requested = V.radio_force_dispatch == true
     V.radio_force_dispatch = false
-    if (covered and not requested) or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or ((not callouts_enabled or V.radio_hold_dispatch or V.bolo ~= nil) and not requested) then
+    if (covered and not requested) or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil or ((not callouts_enabled or V.radio_hold_dispatch or V.bolo ~= nil) and not requested) then
         return
     end
     if V.evidence_due() then -- the last call is not over yet
         if requested then hint("CENTRAL", "Deposez d'abord les preuves au commissariat.", 5) end
+        return
+    end
+    if V.offer_ready ~= nil then
+        local r = V.offer_ready
+        V.offer_ready = nil
+        present_offer(player_ped(), r.kind, r.place)
         return
     end
     next_callout -= dt
@@ -3093,30 +3132,12 @@ local function update_dispatch(dt: number)
             if requested then hint("CENTRAL", "Aucun lieu adapte a proximite. Demandez un autre appel.", 5) end
             return
         end
-        offer = kind
-        offer_timer = C.CALLOUT_ACCEPT_S
-        V.offer_place = place
-        V.dispatch_rotation.record(kind, place)
-        log("dispatch rotation: " .. kind.id .. " at " .. (if place ~= nil then place.name else "local"))
-        local kind_clip = V.voice_pick("kind_" .. offer.id, 1 + #(offer.more or {}))
-        local variant = tonumber(string.match(kind_clip, "%d+$")) or 1
-        local brief = if variant == 1 then offer.brief else offer.more[variant - 1]
-        if not V.voice_has(kind_clip) then
-            kind_clip = "kind_" .. offer.id
+        if kind.prepare ~= nil then -- a plugin gets it ready first (technique/plugins.luau)
+            next_callout = C.PLUGIN_PREPARE_S
+            kind.prepare()
+            return
         end
-        local where = V.area_of(me)
-        if place ~= nil and me ~= nil then
-            local b = (brief:gsub(" near you%.", "."))
-            b = (b:gsub(" in your area%.", "."))
-            brief = string.format("%s Pres de %s, a %s.", b, place.name,
-                string.lower(V.fmt_dist(V.place_dist(me, place))))
-            where = V.voice_place(place.x, place.y)
-        end
-        -- stays until the call is taken or runs out (update_hud closes it)
-        local first, second = V.offer_prompts()
-        first.secondary = second
-        V.offer_toast = hint("DISPATCH: " .. string.upper(offer.title), brief, C.CALLOUT_ACCEPT_S, first)
-        V.say({ if offer.officerdown then "od_alarm" else V.voice_pick("intro"), kind_clip, "place_" .. where, V.voice_pick("ask") })
+        present_offer(me, kind, place)
     end
 end
 
@@ -3237,7 +3258,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
             duty = on_duty, mil = V.mil_on, swat = V.duty_mode == "swat", suspended = clock_s < V.suspended_until,
             station = me ~= nil and near_station(me), in_car = in_car,
             offer = offer ~= nil, offer_title = if offer ~= nil then offer.title else nil,
-            busy = s ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil,
+            busy = s ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil,
             pursuit = s ~= nil and not s.foot and s.stage == "pursuit", secure = V.can_secure(s),
             partner = V.partner ~= nil, prisoners = #prisoners,
             threat = V.threat ~= nil and V.threat.said,
@@ -3420,6 +3441,13 @@ local function update_hud(me: string)
                 h.prompt = { key = "stop", label = if fight.search_stage == 2 then "Securiser le secteur" else "Saisir les armes" }
             end
             table.insert(lines, string.format("%s : %s", fight.kind.title, h.status))
+        elseif V.callout ~= nil then
+            local c = V.callout
+            local at = c.obj.CalloutPosition
+            h.head, h.status = string.upper(c.title), tostring(c.obj.CalloutAdvisory)
+            if at ~= nil then h.dist = V.fmt_dist(V.place_dist(me, { x = at.X, y = at.Y, z = at.Z })) end
+            h.prompt = { key = "finish", label = "Quitter l'intervention" }
+            table.insert(lines, c.title .. " : " .. h.status)
         elseif V.scene ~= nil then
             table.insert(lines, "Accident de la route : parlez aux conducteurs")
             V.scene_hud(h, me)
@@ -3484,7 +3512,7 @@ end
 function V.run_test(me: string)
     local t = V.test
     V.test = nil
-    if stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil then
+    if stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil then
         hint("ESSAYER", "Terminez d'abord l'appel en cours (" .. ctl("finish") .. ").", 4)
         return
     end
@@ -3496,6 +3524,10 @@ function V.run_test(me: string)
     offer = nil
     V.offer_place = nil
     log("test call: " .. t.label)
+    if kind.prepare ~= nil then
+        kind.prepare()
+        return
+    end
     V.force_armed = t.armed == true
     if t.dispatch or t.mood == "far" or kind.require_place then
         local place = V.pick_call_place(me, kind.places, kind.require_place)
@@ -4044,6 +4076,9 @@ V.tick_body = function(dt: number)
             if stop ~= nil then
                 clear_stop(true)
                 hint("DISPATCH", "L'appel est termine.", 4)
+            elseif V.callout ~= nil then
+                V.end_callout()
+                hint("DISPATCH", "L'appel est termine.", 4)
             elseif V.scene ~= nil then
                 V.clear_scene(false, "Vous avez quitte l'appel.")
                 next_callout = rand_int(C.CALLOUT_MIN_S, C.CALLOUT_MAX_S)
@@ -4206,35 +4241,46 @@ do
         end
     end)
 end
--- the military service, with its own step budget
-vise.on_tick(MT.watch("military", function(dt: number)
-    V.mil_tick(dt)
-end))
 -- The police computer in the browser. Last, so that it hears what every other module reports: lib/vcpdfr/radio/mdt.luau
 require("vcpdfr/radio/mdt")({ C = C, V = V, log = log, hint = hint, valid = valid, vehicle_of = vehicle_of, driver_of = driver_of, dist_between = dist_between,
     nearby_vehicles = nearby_vehicles, rand_int = rand_int, add_xp = add_xp, on_duty = function() return on_duty end, stop = function() return stop end,
     offer = function() return offer end })
 -- other mods: their orders in, our news out; modules of the player
-vise.on_tick(MT.watch("api", function(dt: number)
+local plugin_kit = { C = C, V = V, log = log, hint = hint, call = call, valid = valid, pos = pos, speed = speed, is_dead = is_dead, vehicle_of = vehicle_of, driver_of = driver_of,
+    nearby_vehicles = nearby_vehicles, rand = rand, rand_int = rand_int, add_xp = add_xp, is_cop = is_cop_quiet, place_dist = V.place_dist,
+    follow_blip = follow_blip, remove_blip = remove_blip, begin_stop = begin_stop, start_pursuit = start_pursuit, clear_stop = clear_stop,
+    point_blip = function(p: any, color: number?) return GameUI.blip({ coords = { x = p.x, y = p.y, z = p.z }, style = C.BLIP_STYLE_WAYPOINT, color = color or C.BLIP_YELLOW }) end,
+    no_longer_needed = function(h: string) call("ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED", "buf->", handle_buf(h)) end,
+    wait = function(ms: number) vise.wait(ms) end, transport = function() want_transport = true end,
+    next_call = function() next_callout = rand_int(C.CALLOUT_MIN_S, C.CALLOUT_MAX_S) end, xp = function() return xp end, rank = function() return (rank_of(xp)) end,
+    on_duty = function() return on_duty end, stop = function() return stop end, offer = function() return offer end, prisoners = function() return prisoners end }
+require("vcpdfr/technique/plugins")(plugin_kit)
+require("vcpdfr/technique/plugin_world")(plugin_kit)
+-- VISE allows eight tick routines. Ours share four; the others belong to modules and plugins, so nothing of theirs can stop us.
+vise.on_tick(MT.watch("military", function(dt: number)
+    V.mil_tick(dt)
     V.update_api(dt)
-end))
-vise.on_tick(MT.watch("mdt", function(dt: number)
     if V.update_mdt ~= nil then V.update_mdt(V.tick_me, dt) end
 end))
 vise.on_tick(MT.watch("custom", function(dt: number)
     V.custom_tick(V.tick_me, dt)
+    V.update_plugins(dt)
 end))
+for slot = 0, 2 do
+    vise.on_tick(function() V.plugin_fiber(slot) end)
+end
 V.custom_ready({ hint = hint, call = call, valid = valid, pos = pos, dist_between = dist_between, vehicle_of = vehicle_of, is_dead = is_dead,
     add_callout = V.add_callout, add_xp = add_xp, on_duty = function() return on_duty end, stop = function() return stop end, store = V.store })
 -- the save file: one write at a time, and as few as possible while shots are fired or a car is chased
-vise.on_tick(MT.watch("save", function(dt: number)
+local function save_tick(dt: number)
     local fight = V.shootout ~= nil and V.shootout.phase == "fight"
     local stage = if stop ~= nil then stop.stage else nil
     V.store.busy = fight or (V.mil_on and #V.mil.W.threats > 0) or stage == "pursuit" or stage == "armed_fight" or stage == "armed_run"
     V.store.tick(dt)
-end))
+end
 -- Patrol car shop: its own handler and step budget (a patrol car has ~150 parts to read and compare).
 vise.on_tick(MT.watch("shop", function(dt: number)
+    save_tick(dt)
     V.shop_beat = 0
     V.shop_raw = dt -- the real frame time, for the hitch log
     V.radio_pad_tick(dt)
@@ -4413,6 +4459,7 @@ local function cleanup(reason: string?)
         call("PLAYER::SET_MAX_WANTED_LEVEL", "i32->", saved_max_wanted)
     end
     if me ~= nil and not on_duty then V.leave_station_protection(me) end
+    pcall(V.stop_plugins)
     V.leave_downed(me)
     V.hide_evidence()
     on_duty = false

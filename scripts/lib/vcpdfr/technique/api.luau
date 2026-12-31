@@ -140,6 +140,7 @@ return function(M: any)
         end
         if V.shootout ~= nil then return "shootout" end
         if V.scene ~= nil then return "scene" end
+        if V.callout ~= nil then return "callout" end -- of a plugin
         if V.respond ~= nil or V.search ~= nil or V.sp ~= nil then return "responding" end
         if M.offer() ~= nil then return "offer" end
         return "patrol"
@@ -149,6 +150,7 @@ return function(M: any)
     local function current(): any
         local s = M.stop()
         return (s ~= nil and s.kind) or (V.shootout and V.shootout.kind) or (V.scene and V.scene.kind)
+            or (V.callout and V.callout.kind)
             or (V.respond and V.respond.kind) or M.offer()
     end
 

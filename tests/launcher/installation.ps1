@@ -71,6 +71,7 @@ try {
     Is "Leonida Dispatch : ancien script parti" ((Test-Path "$ancien\scripts\leonida_dispatch.luau") -or (Test-Path "$ancien\scripts\lib\leonida_dispatch")) $false
     Is "Leonida Dispatch : anciens plugins partis" (@(Get-ChildItem "$ancien\plugins\leonida_*.asi").Count) 0
     Is "reglages personnels crees" (Test-Path "$ancien\scripts\lib\vcpdfr_custom\settings.luau") $true
+    Is "dossier des plugins cree" (Test-Path "$ancien\scripts\lib\vcpdfr_plugins") $true
     Is "reglages personnels gardes" ([IO.File]::ReadAllText("$deja\scripts\lib\vcpdfr_custom\settings.luau")) "-- a moi"
     Is "nouveaux plugins" (@(Get-ChildItem "$ancien\plugins\vcpdfr_*.asi").Count) 3
     Is "plugin d'un autre mod garde" (Test-Path "$ancien\plugins\autre_mod.asi") $true

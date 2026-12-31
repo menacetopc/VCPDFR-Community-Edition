@@ -3,6 +3,7 @@
 | Page | For whom | What is in it |
 | --- | --- | --- |
 | [API.md](API.md) | authors of other mods | add your own calls, read the officer's state, listen to events |
+| [PLUGIN-SDK.md](PLUGIN-SDK.md) | authors | write callouts and plugins, laid out like LSPDFR |
 | [CUSTOMIZE.md](CUSTOMIZE.md) | everyone who wants it different | your own settings and modules, safe from updates |
 | [MDT.md](MDT.md) | players, authors | the police computer in the browser |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | everyone who changes VCPDFR | how the parts work together and why they are built that way |

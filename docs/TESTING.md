@@ -56,6 +56,13 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The phone can open it with the PIN
 - [ ] The game runs as smoothly as before with the page open
 
+## Plugins
+
+- [ ] ExampleCallouts is found, its callout is offered, chase and end work
+- [ ] The van and its driver appear on a road, the driver sits in it
+- [ ] Declining removes them
+- [ ] A plugin with a mistake is named in `vise.log` and nothing else stops
+
 ## Your own settings
 
 - [ ] A changed value in `settings.luau` works and survives an update
