@@ -30,7 +30,7 @@ local function world()
             if n == "ENTITY::SET_ENTITY_COORDS_NO_OFFSET" then w.behind = { b, c } end
             return true, false
         end })
-    function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do V.update_escorts(0.05) end end
+    function w.run(s) for n = 1, math.ceil(s / 0.05 - 0.001) do if n % 20 == 0 then T.wait(16) end V.update_escorts(0.05) end end
     function w.last(ped) for i = #w.plays, 1, -1 do if w.plays[i].ped == ped then return w.plays[i] end end return nil end
     return w, V, C
 end

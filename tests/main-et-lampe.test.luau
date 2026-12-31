@@ -21,7 +21,7 @@ local function world(rec: any?, s: any?)
             if n == "WEAPON::GET_CURRENT_PED_WEAPON" then buffer.writeu32(b, 0, w.weapon) return true, true end
             return true, false
         end })
-    function w.run(t) for _ = 1, math.ceil(t / 0.05 - 0.001) do V.update_readiness("me", 0.05) end end
+    function w.run(t) for n = 1, math.ceil(t / 0.05 - 0.001) do if n % 20 == 0 then T.wait(16) end V.update_readiness("me", 0.05) end end
     function w.press() V.want_holster = true; w.run(0.1) end
     return w, V, C
 end

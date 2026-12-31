@@ -33,7 +33,8 @@ local function world()
     u.phase, u.t, u.car, u.ped, u.x, u.y, u.z = "drive", 0, "van", "cop", 0, 20, 0
     w.u = u
     function w.run(s)
-        for _ = 1, math.ceil(s / 0.1 - 0.001) do
+        for n = 1, math.ceil(s / 0.1 - 0.001) do
+            if n % 20 == 0 then T.wait(16) end -- VISE compte les pas de chaque appel
             w.v = 0
             if u.phase == "drive" and w.drive ~= nil and not w.jam then
                 local gap = math.sqrt((w.drive[1] - w.at.van[1]) ^ 2 + (w.drive[2] - w.at.van[2]) ^ 2)
