@@ -3108,6 +3108,12 @@ local function update_dispatch(dt: number)
         end
         return
     end
+    if V.offer_ready ~= nil and not covered and stop == nil and V.search == nil and V.sp == nil and V.respond == nil and V.scene == nil and V.shootout == nil and V.callout == nil then
+        local r = V.offer_ready -- a plugin has its callout ready; also when it was asked for with automatic calls off
+        V.offer_ready = nil
+        present_offer(player_ped(), r.kind, r.place)
+        return
+    end
     local requested = V.radio_force_dispatch == true
     V.radio_force_dispatch = false
     if (covered and not requested) or stop ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil or ((not callouts_enabled or V.radio_hold_dispatch or V.bolo ~= nil) and not requested) then
@@ -3115,12 +3121,6 @@ local function update_dispatch(dt: number)
     end
     if V.evidence_due() then -- the last call is not over yet
         if requested then hint("CENTRAL", "Deposez d'abord les preuves au commissariat.", 5) end
-        return
-    end
-    if V.offer_ready ~= nil then
-        local r = V.offer_ready
-        V.offer_ready = nil
-        present_offer(player_ped(), r.kind, r.place)
         return
     end
     next_callout -= dt

@@ -36,6 +36,9 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $mod "lib") -Force | Out-Null
     Copy-Item (Join-Path $root "scripts\*.luau") $mod
     Copy-Item (Join-Path $root "scripts\lib\vcpdfr") (Join-Path $mod "lib") -Recurse
+    # les plugins de l'exemple et des tests, la ou un joueur les copie
+    New-Item -ItemType Directory -Path (Join-Path $mod "lib\vcpdfr_plugins") -Force | Out-Null
+    foreach ($from in "examples\plugins", "tests\plugins") { Copy-Item (Join-Path $root "$from\*") (Join-Path $mod "lib\vcpdfr_plugins") -Recurse }
     # les tests marques "@sans-script-principal" simulent de longues missions : les modules seuls, vingt fois plus vite
     $alone = Join-Path $tmp "modules"
     New-Item -ItemType Directory -Path (Join-Path $alone "lib") -Force | Out-Null
