@@ -56,6 +56,16 @@ Four times a second the script looks for a body in reach; Y searches it. Living 
 
 The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing. Beside the open radio there may be no room left for them in one frame; the text message is shown then.
 
+## Arrest after a fight
+
+`controles/downed.luau`. "Down" is dead or knocked out: `IS_PED_DEAD_OR_DYING`, `IS_PED_INCAPACITATED`, `IS_PED_FATALLY_INJURED`, or `WAS_PED_KNOCKED_OUT` while limp. After the search the next Y arrests:
+
+1. A shootout lets go of the person (`V.release_actor`), or it would delete them at its end. The weapons are taken.
+2. The person is brought round: `RESURRECT_PED` for the dead, `_REMOVE_KNOCKED_OUT_STATE` for the others, then `REVIVE_INJURED_PED`, 60 % health and cleared tasks. Four tries.
+3. On their feet for 0.6 seconds, they are arrested like at the end of a stop on foot: handcuffs, prisoner, transport, booking.
+
+Whoever was seen fighting the officer gets `attacked` in the record, which justifies the arrest and is charged as assault. An arrest without a reason costs experience, as always.
+
 ## Weapons and items
 
 `technique/native.luau` asks VISE. The game takes the request and hands the item over a few frames later, so the script looks until the weapon is there. VISE refuses while no script of the game runs yet; the request is then repeated for five seconds.

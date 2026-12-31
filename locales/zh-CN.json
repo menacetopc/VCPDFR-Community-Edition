@@ -2950,5 +2950,8 @@
   "Approchez-vous de la personne.": "请靠近此人。",
   "Fouiller": "搜查",
   "Rien d'illegal dans cette partie. Continuez la fouille.": "这里没有非法物品。继续搜查。",
-  "Objet illegal trouve": "发现非法物品"
+  "Objet illegal trouve": "发现非法物品",
+  "Assault on a police officer": "袭击警察",
+  "{1} est releve et menotte.": "{1} 正在被戴上手铐。",
+  "La personne ne reprend pas connaissance.": "此人没有恢复意识。"
 }

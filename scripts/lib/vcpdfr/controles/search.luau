@@ -1,7 +1,8 @@
 -- VCPDFR: what a search looks like, and the search of bodies.
 -- Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal.
 -- How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car.
--- New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting.
+-- New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting. Pressed again,
+-- it arrests the person (controles/downed.luau).
 -- Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up.
 -- Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 local Items = require("vcpdfr/controles/items")
@@ -25,6 +26,7 @@ return function(M: any)
 
     V.finds = nil -- the search on the screen, see V.show_finds
     V.search_near = nil -- the body in reach
+    V.arrest_near = nil -- a searched one, ready to be arrested
 
     -- ---------------------------------------------------------------------
     -- What is found
@@ -144,7 +146,7 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     -- A body in reach
     -- ---------------------------------------------------------------------
-    local searched: { [string]: boolean } = {} -- bodies, once
+    local searched: { [string]: any } = {} -- bodies, once: their records
     local people: { [string]: any } = {} -- the persons of our stops: a body keeps its record
     local people_n = 0
 
@@ -153,27 +155,46 @@ return function(M: any)
         return not (ok and type(model) == "string" and C.ANIMAL_MODELS ~= nil and C.ANIMAL_MODELS[string.upper(string.sub(model, 3))])
     end
 
-    local function look(me: string): string?
-        if vehicle_of(me) ~= nil or V.searching ~= nil or (V.finds ~= nil and V.finds.body ~= nil and not V.finds.done) then return nil end
+    -- two answers: a body to search, a searched one to arrest
+    local function look(me: string): (string?, string?)
+        if vehicle_of(me) ~= nil or V.searching ~= nil or (V.finds ~= nil and V.finds.body ~= nil and not V.finds.done) then return nil, nil end
         local s = M.stop()
         if s ~= nil and people[s.driver] == nil then
             if people_n >= 40 then people, people_n = {}, 0 end
             people[s.driver], people_n = s.record, people_n + 1
         end
-        if V.talk_ready then return nil end -- Y talks here
         local around = V.nearby_peds(me)
+        V.watch_attackers(me, around)
+        local reach = C.SEARCH_BODY_M
+        if V.talk_ready then -- Y talks here, unless the body lies closer than the colleague
+            if s ~= nil or V.scene_near ~= nil or V.cop_near == nil then return nil, nil end
+            reach = math.min(reach, dist_between(me, V.cop_near))
+        end
+        if V.raising ~= nil then return nil, nil end
         for h in people do table.insert(around, h) end -- in case the game leaves the dead out
-        local best, best_d = nil, C.SEARCH_BODY_M
+        local best, best_d = nil, reach
         for _, h in around do
-            if h ~= me and not searched[h] and valid(h) and is_dead(h) then
+            if h ~= me and valid(h) then
                 local d = dist_between(me, h)
-                if d <= best_d and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
+                if d <= best_d and (searched[h] == nil or V.may_arrest_down()) and V.ped_down(h) and vehicle_of(h) == nil and human(h) and not M.is_cop_quiet(h) and not M.taken(h)
                     and not (V.car_first ~= nil and V.car_first(me, d)) then
                     best, best_d = h, d
                 end
             end
         end
-        return best
+        if best ~= nil and searched[best] ~= nil then return nil, best end
+        return best, nil
+    end
+
+    -- Y next to a body: search it, the second time arrest
+    function V.body_button(me: string): boolean
+        local body = V.arrest_near
+        if V.search_near == nil and body ~= nil and valid(body) and searched[body] ~= nil then
+            V.arrest_near = nil
+            V.hide_finds()
+            return V.arrest_down(me, body, searched[body])
+        end
+        return V.search_begin(me)
     end
 
     function V.search_begin(me: string): boolean
@@ -182,7 +203,7 @@ return function(M: any)
         V.search_near = nil
         local r = people[body] or V.record_for(body, C.BODY, false)
         V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, true), body = body, after = function()
-            searched[body], r.frisked = true, true
+            searched[body], r.frisked = r, true
             call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
         end })
         local x, y = M.pos(me)
@@ -201,23 +222,24 @@ return function(M: any)
         wait -= dt
         if wait <= 0 then
             wait = C.SEARCH_LOOK_S
-            V.search_near = look(me)
+            V.search_near, V.arrest_near = look(me)
         end
         if vehicle_of(me) == nil then
             for _, h in C.LOOT_CONTROLS do -- an officer searches, he does not loot
                 call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
             end
-            if V.pad == true and V.search_near ~= nil then
+            if V.pad == true and (V.search_near ~= nil or V.arrest_near ~= nil) then
                 for _, h in C.LOOT_SHARED do
                     call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
                 end
             end
         end
         update_finds(me, dt)
+        V.update_raising(me, dt)
     end
 
     function V.leave_search() -- off duty
-        V.search_near = nil
+        V.search_near, V.arrest_near, V.raising = nil, nil, nil
         V.hide_finds()
     end
 
@@ -286,11 +308,11 @@ return function(M: any)
     end
 
     -- the button beside a body
-    local function paint_prompt()
+    local function paint_prompt(label: string, y: number)
         local Draw = V.UI.draw
-        local p = { key = "frisk", label = "Fouiller" }
+        local p = { key = "frisk", label = label }
         local w = V.draw_prompt(p, 0, 0, 30, true) + 36
-        local x, y = (Draw.width() - w) / 2, Draw.height() * 0.71
+        local x = (Draw.width() - w) / 2
         Draw.round_rect(x, y, w, 50, 10, { 8, 20, 32, 0.82 })
         V.draw_prompt(p, x + 18, y + 10, 30)
     end
@@ -299,12 +321,15 @@ return function(M: any)
     function V.draw_finds(beside: boolean?): boolean
         local Draw = V.UI.draw
         if V.finds == nil then
-            if beside ~= true and V.search_near ~= nil and M.show_hud() then paint_prompt() end
+            local label = if V.search_near ~= nil then "Fouiller" elseif V.arrest_near ~= nil then "Arreter" else nil
+            if beside ~= true and label ~= nil and M.show_hud() then paint_prompt(label, Draw.height() * 0.71) end
             return true
         end
         local drawn = true
         if beside ~= true then
             V.record(paint, V.finds, false)
+            Draw.set_alpha(1)
+            if V.arrest_near ~= nil and V.finds.done then paint_prompt("Arreter", Draw.height() - 420) end -- over the finds
         elseif not V.record_beside(paint, V.finds, true) then
             drawn = Draw.count == nil or Draw.count() < 150 -- the game draws ~360 pieces a frame
             if drawn then paint(V.finds, true) end

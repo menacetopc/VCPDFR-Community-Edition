@@ -1,5 +1,7 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous avez abattu un appareil sans sommation."] = "Ha derribado una aeronave sin previo aviso.",
+        ["vous avez coule un bateau pendant un controle."] = "Ha hundido un barco durante un control.",
         ["vous avez d'abord besoin d'un collegue de patrouille (parlez a un officier a pied)."] = "Primero necesita un compañero de patrulla (hable con un agente a pie).",
         ["vous avez deja un collegue. renvoyez-les d'abord."] = "Ya tiene un compañero. Despídalo primero.",
         ["vous avez ete promu a "] = "Has sido ascendido a ",

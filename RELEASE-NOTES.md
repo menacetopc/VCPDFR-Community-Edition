@@ -10,6 +10,7 @@ First version, based on Leonida Dispatch 1.1.12-fr.3.50 by Fritix. Not fully tes
 - Calls on the controller are answered by radio: hold LB, then D-pad down.
 
 - Searching instead of looting: on duty, Y searches a body. In every search, also of people and vehicles, the finds appear as pictures: green is legal, red is illegal.
+- Arrest after a fight: once a person on the ground has been searched, Y arrests them. They are handcuffed, follow you and can be booked.
 - An API for other mods: own calls, state and events.
 - All plugins are built from open source code. `leonida_native.asi` is no longer needed.
 - A self check in `vise.log` (`health:`) shows which parts are running.

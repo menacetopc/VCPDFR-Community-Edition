@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["retrouver un vehicule recherche"] = "Знайти авто в розшуку",
+        ["retrouver un vehicule vole qui circule dans le secteur."] = "Знайти викрадене авто, що їздить у районі.",
+        ["revenir"] = "Повернутися",
         ["revenir a votre place de stationnement, pres de la base."] = "Повернутися на стоянку поруч із базою.",
         ["rien"] = "НІЧОГО",
         ["rien au radar de mon cote. continuez."] = "На радарі чисто. Продовжуйте.",

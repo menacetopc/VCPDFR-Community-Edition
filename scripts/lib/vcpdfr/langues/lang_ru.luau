@@ -331,6 +331,7 @@ return {
         ["as-tu bu ?"] = "Вы пили?",
         ["as-tu bu ce soir ?"] = "Вы сегодня пили?",
         ["aspect uniforme enregistre supprime. l'uniforme suivant est a nouveau copie sur celui d'un officier."] = "Сохранённая форма удалена. Следующая снова будет скопирована с офицера.",
+        ["assault on a police officer"] = "Нападение на полицейского",
         ["assemblez votre uniforme, piece par piece."] = "Соберите форму по частям.",
         ["assurance"] = "Страховка",
         ["assurance : "] = "Страховка: ",
@@ -1240,6 +1241,7 @@ return {
         ["la main du conducteur tombe sous le siege"] = "рука водителя опускается под сиденье",
         ["la navette vous depose a la base."] = "Шаттл доставил вас на базу.",
         ["la personne attend ici."] = "Человек ждёт здесь.",
+        ["la personne ne reprend pas connaissance."] = "Человек не приходит в себя.",
         ["la personne vous suit."] = "Человек идёт за вами.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Номер совпадает. Пристройтесь сзади и остановите машину.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Пресса ждёт на земле. Садитесь и говорите.",
@@ -2013,9 +2015,6 @@ return {
         ["restaure votre sante sur place."] = "Сразу восстанавливает здоровье.",
         ["restaurer les raccourcis par defaut."] = "Вернуть стандартные клавиши.",
         ["restes de fast-food"] = "Остатки фастфуда",
-        ["restez calme. enclenchez le bouton marque ap."] = "Спокойно. Нажмите кнопку с надписью AP.",
-        ["restez dans le secteur"] = "Оставайтесь в районе",
-        ["restez en securite la-bas, collegue."] = "Береги себя, напарник.",
     },
     prefixes = {
         [" "] = {
@@ -2353,6 +2352,7 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} в пути, около {2} секунд." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, в полицейском участке." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (меню). Теперь {3} XP, {4}." },
+            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1}: приводят в чувство и надевают наручники." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1}: штраф уже выписан." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} выходит из машины." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: код 4, возвращаемся." },

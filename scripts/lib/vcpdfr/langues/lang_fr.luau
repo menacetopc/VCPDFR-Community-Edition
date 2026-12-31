@@ -331,6 +331,7 @@ return {
         ["as-tu bu ?"] = "Avez-vous bu ?",
         ["as-tu bu ce soir ?"] = "Avez-vous bu ce soir ?",
         ["aspect uniforme enregistre supprime. l'uniforme suivant est a nouveau copie sur celui d'un officier."] = "Tenue enregistrée supprimée. La prochaine sera de nouveau copiée sur celle d'un agent.",
+        ["assault on a police officer"] = "Agression d'un policier",
         ["assemblez votre uniforme, piece par piece."] = "Composez votre uniforme pièce par pièce.",
         ["assurance"] = "Assurance",
         ["assurance : "] = "Assurance : ",
@@ -1240,6 +1241,7 @@ return {
         ["la main du conducteur tombe sous le siege"] = "la main du conducteur descend sous le siège",
         ["la navette vous depose a la base."] = "La navette vous dépose à la base.",
         ["la personne attend ici."] = "La personne attend ici.",
+        ["la personne ne reprend pas connaissance."] = "La personne ne reprend pas connaissance.",
         ["la personne vous suit."] = "La personne vous suit.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "La plaque correspond. Placez-vous derrière lui et faites-le ranger.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "La presse vous attend au sol. Posez-vous et parlez.",
@@ -2524,8 +2526,6 @@ return {
         ["votre grade : "] = "Votre grade : ",
         ["votre position n'a pas pu etre lue. essayer a nouveau."] = "Votre position n'a pas pu être lue. Réessayez.",
         ["votre service : service, appels, secours, radio."] = "Votre service : prise de service, appels, secours, radio.",
-        ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Votre sérieux a été remarqué. Le central vous confie désormais des appels importants.",
-        ["votre vehicule"] = "VOTRE VÉHICULE",
     },
     prefixes = {
         [" "] = {
@@ -2863,6 +2863,7 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en route, environ {2} secondes." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, dans un commissariat." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menu). Total : {3} XP, {4}." },
+            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} est relevé et menotté." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} a déjà reçu une contravention." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} sort de la voiture." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1} : Code 4, je repars." },

@@ -331,6 +331,7 @@ return {
         ["as-tu bu ?"] = "Haben Sie getrunken?",
         ["as-tu bu ce soir ?"] = "Haben Sie heute Abend getrunken?",
         ["aspect uniforme enregistre supprime. l'uniforme suivant est a nouveau copie sur celui d'un officier."] = "Gespeicherte Uniform entfernt. Die nächste wird wieder von einem Officer kopiert.",
+        ["assault on a police officer"] = "Angriff auf einen Polizisten",
         ["assemblez votre uniforme, piece par piece."] = "Stell deine Uniform Stück für Stück zusammen.",
         ["assurance"] = "Versicherung",
         ["assurance : "] = "Versicherung: ",
@@ -1240,6 +1241,7 @@ return {
         ["la main du conducteur tombe sous le siege"] = "die Hand des Fahrers sinkt unter den Sitz",
         ["la navette vous depose a la base."] = "Das Shuttle setzt dich am Stützpunkt ab.",
         ["la personne attend ici."] = "Die Person wartet hier.",
+        ["la personne ne reprend pas connaissance."] = "Die Person kommt nicht zu sich.",
         ["la personne vous suit."] = "Die Person folgt dir.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Das Kennzeichen passt. Setz dich dahinter und halte das Auto an.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Unten wartet die Presse. Landen Sie und reden Sie.",
@@ -2528,9 +2530,6 @@ return {
         ["votre vehicule"] = "DEIN FAHRZEUG",
         ["votre vehicule a disparu. essayez le suivant."] = "Dein Fahrzeug ist weg. Versuch das nächste.",
         ["votre voiture est en route."] = "Dein Auto ist unterwegs.",
-        ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Dein Auto ist nicht da. Hol dir eins in der Polizeigarage, eigene Autos sind dort gratis.",
-        ["vous : 10-4, copie."] = "Du: 10-4, verstanden.",
-        ["vous : 10-8, remise en service."] = "Du: 10-8, wieder im Dienst.",
     },
     prefixes = {
         [" "] = {
@@ -2868,6 +2867,7 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} ist unterwegs, etwa {2} Sekunden." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, auf einer Wache." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (Menü). Jetzt {3} XP, {4}." },
+            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} wird aufgerichtet und bekommt Handschellen." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} hat bereits einen Strafzettel." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} steigt aus dem Auto." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Code 4, wir fahren zurück." },

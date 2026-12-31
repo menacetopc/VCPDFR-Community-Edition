@@ -331,6 +331,7 @@ return {
         ["as-tu bu ?"] = "¿Has estado bebiendo?",
         ["as-tu bu ce soir ?"] = "¿Has estado bebiendo esta noche?",
         ["aspect uniforme enregistre supprime. l'uniforme suivant est a nouveau copie sur celui d'un officier."] = "Se eliminó el aspecto del uniforme guardado. El siguiente uniforme se copia nuevamente de un oficial.",
+        ["assault on a police officer"] = "Agresión a un policía",
         ["assemblez votre uniforme, piece par piece."] = "Arma tu uniforme, pieza por pieza.",
         ["assurance"] = "Seguros",
         ["assurance : "] = "Seguro: ",
@@ -1240,6 +1241,7 @@ return {
         ["la main du conducteur tombe sous le siege"] = "la mano del conductor cae debajo del asiento",
         ["la navette vous depose a la base."] = "El transporte le deja en la base.",
         ["la personne attend ici."] = "La persona espera aquí.",
+        ["la personne ne reprend pas connaissance."] = "La persona no recupera el conocimiento.",
         ["la personne vous suit."] = "La persona le sigue.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "La matrícula coincide. Colóquese detrás y deténgalo.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "La prensa le espera en tierra. Aterrice y hable.",
@@ -2534,8 +2536,6 @@ return {
         ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Tú: Código 4, la escena es segura. No se necesitan más unidades.",
         ["vous : demande de renforts sur ma position."] = "Tú: solicitando respaldo en mi ubicación.",
         ["vous : le central, montrez-moi le statut ?"] = "Usted: central, ¿cuál es mi estado?",
-        ["vous avez abattu un appareil sans sommation."] = "Ha derribado una aeronave sin previo aviso.",
-        ["vous avez coule un bateau pendant un controle."] = "Ha hundido un barco durante un control.",
     },
     prefixes = {
         [" "] = {
@@ -2873,6 +2873,7 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} en camino, unos {2} segundos." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, en una comisaría." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (menú). Ahora {3} XP, {4}." },
+            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1} es levantado y esposado." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1} ya tiene una multa." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} sale del auto." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: Código 4, regreso." },

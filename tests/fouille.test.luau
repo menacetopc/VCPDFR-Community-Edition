@@ -13,6 +13,7 @@ local function world()
         call = function(n, _, ...)
             table.insert(w.calls, { n, ... })
             if n == "ENTITY::GET_ENTITY_FORWARD_VECTOR" then return true, 0, 1, 0 end
+            if string.find(n, "::IS_PED_", 1, true) or n == "PED::WAS_PED_KNOCKED_OUT" then return true, false end
             if n == "ENTITY::GET_ENTITY_MODEL" then return true, if (...) == "bird" then "0xAB" else "0xCD" end
             return true
         end,
@@ -22,6 +23,8 @@ local function world()
         player_ped = function() return "me" end, stop = function() return w.stop end, show_hud = function() return true end,
         taken = function() return false end,
         rand = function() w.seed = (w.seed * 16807) % 2147483647; return (w.seed - 1) / 2147483646 end }
+    M.custody = function() end
+    require("vcpdfr/controles/downed")(M)
     require("vcpdfr/controles/search")(M)
     function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do V.update_search("me", 0.05) end end
     function w.count(name, what) local n = 0; for _, c in w.calls do if c[1] == name and (what == nil or c[4] == what) then n += 1 end end; return n end
@@ -51,7 +54,7 @@ T.test("fouille: Y fouille un corps, une fois, avec ses objets et leur statut", 
     T.equal({ f.done, V.finds_verdict(f) }, { true, "Objet illegal trouve", true })
     T.equal({ told.name, told.result, string.find(told.items, "cocaine", 1, true) ~= nil }, { "Ana Ray", "illegal", true })
     w.run(C.FINDS_KEEP_S + 0.5)
-    T.equal({ V.finds, V.search_near }, {}, "un corps ne se fouille qu'une fois")
+    T.equal({ V.finds == nil, V.search_near == nil, V.arrest_near }, { true, true, "ped" }, "une seule fouille, ensuite l'arrestation")
 end)
 
 T.test("fouille: la palpation fait ce qu'elle a toujours fait, seules les images sont nouvelles", function()

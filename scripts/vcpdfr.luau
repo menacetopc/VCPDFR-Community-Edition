@@ -3115,6 +3115,10 @@ require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint 
         return V.partner ~= nil and V.partner.ped == h
     end })
 
+-- Arresting somebody who is down after a fight: lib/vcpdfr/controles/downed.luau
+require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, dist_between = dist_between,
+    vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, stop = function() return stop end, custody = finish_with_arrest })
+
 -- Armed drivers who get out after the stop (fists or a run on foot): lib/vcpdfr/suspects/armed.luau
 require("vcpdfr/suspects/armed")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, is_dead = is_dead,
     dist_between = dist_between, vehicle_of = vehicle_of, rand = rand, pick = pick, add_xp = add_xp, clear_stop = clear_stop })
@@ -3619,7 +3623,7 @@ V.tick_body = function(dt: number)
         if V.up_held(on_duty) then V.want_backup = true end
         if key_stop() or pad_chord("DPAD_UP") or (on_duty and V.pad_plain("DPAD_LEFT")) then want_stop = true end
         if on_duty and V.pad_plain("Y") then
-            if V.search_near ~= nil then V.want_search = true else V.want_talk_y = true end
+            if V.search_near ~= nil or V.arrest_near ~= nil then V.want_search = true else V.want_talk_y = true end
         end
         if key_end() or (offer == nil and pad_chord("DPAD_LEFT")) then want_end = true end
         -- RB + right also opens ViceHook's menu: without a prisoner the chord stays silent
@@ -3911,9 +3915,9 @@ V.tick_body = function(dt: number)
             call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, 0xCEFD9220, false)
         end
         V.update_search(me, step)
-        if V.want_search or (want_stop and not V.talk_ready and V.search_near ~= nil) then
+        if V.want_search or (want_stop and (V.search_near ~= nil or V.arrest_near ~= nil)) then
             V.want_search, want_stop = false, false
-            V.search_begin(me)
+            V.body_button(me)
         end
         if V.want_talk_y then
             V.want_talk_y = false

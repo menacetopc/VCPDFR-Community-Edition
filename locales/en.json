@@ -2950,5 +2950,8 @@
   "Approchez-vous de la personne.": "Move closer to the person.",
   "Fouiller": "Search",
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Nothing illegal in this part. Keep searching.",
-  "Objet illegal trouve": "Illegal item found"
+  "Objet illegal trouve": "Illegal item found",
+  "Assault on a police officer": "Assault on a police officer",
+  "{1} est releve et menotte.": "{1} is brought round and handcuffed.",
+  "La personne ne reprend pas connaissance.": "The person does not come round."
 }

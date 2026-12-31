@@ -2950,5 +2950,8 @@
   "Approchez-vous de la personne.": "Подойдите ближе к человеку.",
   "Fouiller": "Обыскать",
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Здесь ничего незаконного. Продолжайте обыск.",
-  "Objet illegal trouve": "Найден незаконный предмет"
+  "Objet illegal trouve": "Найден незаконный предмет",
+  "Assault on a police officer": "Нападение на полицейского",
+  "{1} est releve et menotte.": "{1}: приводят в чувство и надевают наручники.",
+  "La personne ne reprend pas connaissance.": "Человек не приходит в себя."
 }

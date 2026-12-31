@@ -331,6 +331,7 @@ return {
         ["as-tu bu ?"] = "Ви пили?",
         ["as-tu bu ce soir ?"] = "Ви сьогодні пили?",
         ["aspect uniforme enregistre supprime. l'uniforme suivant est a nouveau copie sur celui d'un officier."] = "Збережену форму видалено. Наступну знову буде скопійовано з офіцера.",
+        ["assault on a police officer"] = "Напад на поліцейського",
         ["assemblez votre uniforme, piece par piece."] = "Складіть форму частинами.",
         ["assurance"] = "Страховка",
         ["assurance : "] = "Страховка: ",
@@ -1240,6 +1241,7 @@ return {
         ["la main du conducteur tombe sous le siege"] = "рука водія опускається під сидіння",
         ["la navette vous depose a la base."] = "Шатл доставив вас на базу.",
         ["la personne attend ici."] = "Людина чекає тут.",
+        ["la personne ne reprend pas connaissance."] = "Людина не приходить до тями.",
         ["la personne vous suit."] = "Людина йде за вами.",
         ["la plaque correspond. placez-vous derriere lui et faites-le ranger."] = "Номер збігається. Прилаштуйтеся ззаду й зупиніть авто.",
         ["la presse vous attend au sol. posez-vous et parlez."] = "Преса чекає на землі. Сідайте й говоріть.",
@@ -2027,9 +2029,6 @@ return {
         ["retirez les menottes et faites sortir la personne d'abord."] = "Спершу зніміть кайданки й висадіть людину.",
         ["retour"] = "Назад",
         ["retromination"] = "ПОНИЖЕННЯ",
-        ["retrouver un vehicule recherche"] = "Знайти авто в розшуку",
-        ["retrouver un vehicule vole qui circule dans le secteur."] = "Знайти викрадене авто, що їздить у районі.",
-        ["revenir"] = "Повернутися",
     },
     prefixes = {
         [" "] = {
@@ -2367,6 +2366,7 @@ return {
             { "^(.-) est en route, environ (.-) secondes%.$", " est en route, environ ", "{1} у дорозі, близько {2} секунд." },
             { "^(.-), dans un commissariat%.$", ", dans un commissariat.", "{1}, у поліцейській дільниці." },
             { "^(.-)(.-) XP %(menu%)%. Maintenant (.-) XP, (.-)%.$", " XP (menu). Maintenant ", "{1}{2} XP (меню). Тепер {3} XP, {4}." },
+            { "^(.-) est releve et menotte%.$", " est releve et menotte.", "{1}: приводять до тями та надягають кайданки." },
             { "^(.-) a deja une citation%.$", " a deja une citation.", "{1}: штраф уже виписано." },
             { "^(.-) sort de la voiture%.$", " sort de la voiture.", "{1} виходить з авто." },
             { "^(.-): Code 4, retour%.$", ": Code 4, retour.", "{1}: код 4, повертаємося." },

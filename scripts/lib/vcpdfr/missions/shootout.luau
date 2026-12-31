@@ -88,6 +88,20 @@ return function(M: any)
         actor.neutralized, actor.retired = true, true
     end
 
+    -- one of them is under arrest: no longer ours, clear_shootout leaves them alone
+    function V.release_actor(ped: string)
+        local s = V.shootout
+        for _, actor in if s ~= nil then s.actors else {} do
+            if actor.ped == ped and not actor.retired then
+                unmark(actor)
+                if actor.old_group ~= nil then
+                    call("PED::SET_PED_RELATIONSHIP_GROUP_HASH", "h,u32->", ped, actor.old_group)
+                end
+                actor.neutralized, actor.retired = true, true
+            end
+        end
+    end
+
     local function release_model(pending: any)
         if pending.model_held then
             call("STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED", "u64->", pending.model)

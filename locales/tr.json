@@ -2950,5 +2950,8 @@
   "Approchez-vous de la personne.": "Kişiye yaklaşın.",
   "Fouiller": "Ara",
   "Rien d'illegal dans cette partie. Continuez la fouille.": "Bu bölümde yasa dışı bir şey yok. Aramaya devam edin.",
-  "Objet illegal trouve": "Yasa dışı nesne bulundu"
+  "Objet illegal trouve": "Yasa dışı nesne bulundu",
+  "Assault on a police officer": "Polis memuruna saldırı",
+  "{1} est releve et menotte.": "{1} ayağa kaldırılıp kelepçeleniyor.",
+  "La personne ne reprend pas connaissance.": "Kişi kendine gelmiyor."
 }

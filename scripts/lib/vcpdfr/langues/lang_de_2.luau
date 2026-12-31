@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Dein Auto ist nicht da. Hol dir eins in der Polizeigarage, eigene Autos sind dort gratis.",
+        ["vous : 10-4, copie."] = "Du: 10-4, verstanden.",
+        ["vous : 10-8, remise en service."] = "Du: 10-8, wieder im Dienst.",
         ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Du: Code 4, Ort ist gesichert. Keine weiteren Einheiten nötig.",
         ["vous : demande de renforts sur ma position."] = "Du: Ich brauche Verstärkung an meiner Position.",
         ["vous : le central, montrez-moi le statut ?"] = "Du: Zentrale, wie ist mein Status?",

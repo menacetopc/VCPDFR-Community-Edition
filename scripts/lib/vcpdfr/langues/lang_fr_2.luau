@@ -1,5 +1,7 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Votre sérieux a été remarqué. Le central vous confie désormais des appels importants.",
+        ["votre vehicule"] = "VOTRE VÉHICULE",
         ["votre vehicule a disparu. essayez le suivant."] = "Votre véhicule a disparu. Essayez le suivant.",
         ["votre voiture est en route."] = "Votre voiture est en route.",
         ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Votre voiture n'est pas là. Récupérez-en une au garage de police, celles que vous possédez y sont gratuites.",

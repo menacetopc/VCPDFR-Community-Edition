@@ -130,6 +130,9 @@ return function(M: any)
         if r.drugs == true then
             add("Under the influence of drugs", "drug_tested", "drug test")
         end
+        if r.attacked == true then
+            add("Assault on a police officer", nil, nil)
+        end
         if r.evaded then
             add("Fleeing a police officer", nil, nil) -- the officer saw it
         end

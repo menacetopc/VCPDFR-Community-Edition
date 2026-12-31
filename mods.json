@@ -35,6 +35,7 @@
     "scripts/lib/vcpdfr/controles/bord_de_route.luau",
     "scripts/lib/vcpdfr/controles/checks.luau",
     "scripts/lib/vcpdfr/controles/command.luau",
+    "scripts/lib/vcpdfr/controles/downed.luau",
     "scripts/lib/vcpdfr/controles/interactions.luau",
     "scripts/lib/vcpdfr/controles/items.luau",
     "scripts/lib/vcpdfr/controles/search.luau",

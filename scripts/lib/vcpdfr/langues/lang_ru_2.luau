@@ -1,5 +1,8 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["restez calme. enclenchez le bouton marque ap."] = "Спокойно. Нажмите кнопку с надписью AP.",
+        ["restez dans le secteur"] = "Оставайтесь в районе",
+        ["restez en securite la-bas, collegue."] = "Береги себя, напарник.",
         ["restez pres de l'avion de la delegation"] = "Держитесь рядом с самолётом делегации",
         ["restez sur lui, j'ai les yeux rives sur l'assiette !"] = "Не отставайте, я вижу номер!",
         ["resultat a gauche"] = "Результат слева",
