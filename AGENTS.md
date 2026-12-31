@@ -27,6 +27,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 | --- | --- |
 | a call | `scripts/lib/vcpdfr/missions/calls.luau` |
 | arrests, orders with the weapon | `scripts/lib/vcpdfr/controles/command.luau` |
+| searching, the objects and their pictures | `scripts/lib/vcpdfr/controles/search.luau`, `items.luau`, `tools/build-items.py` |
 | weapons, items, uniforms | `scripts/lib/vcpdfr/technique/native.luau`, `plugins-source/vcpdfr_gear` |
 | the radio | `scripts/lib/vcpdfr/radio/` |
 | the hint beside the weapon wheel | `scripts/lib/vcpdfr/affichage/roue.luau` |

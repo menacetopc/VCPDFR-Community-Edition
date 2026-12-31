@@ -10,4 +10,4 @@
 | [reference/STORAGE.md](reference/STORAGE.md) | reference | all values in the save file |
 | [reference/MODULES.md](reference/MODULES.md) | reference | all modules and the functions they share |
 
-The reference pages are written by `tools/build-reference.py` from the code. GitHub checks on every change that they are up to date.
+The reference pages are written by `tools/build-reference.py` from the code. The pictures of the objects are written by `tools/build-items.py` (Blender). GitHub checks on every change that they are up to date.

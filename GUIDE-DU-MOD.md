@@ -77,7 +77,9 @@ Tous ces dossiers sont dans `scripts/lib/vcpdfr/`.
 | Fichier | Rôle |
 | --- | --- |
 | `talk` | Caractère et réponses des citoyens |
-| `checks` | Identité, plaque, questions, alcootest, fouille |
+| `checks` | Identité, plaque, questions, alcootest |
+| `search` | Fouille des personnes, des corps et des voitures, à la place du looting du jeu |
+| `items` | Les objets trouvés : noms et images (`scripts/vcpdfr/items/`, faites par `tools/build-items.py`) |
 | `bord_de_route` | Où un conducteur contrôlé se gare : bord réel de la route, puis accotement libre |
 | `interactions` | Déplacer ou libérer une personne, fouiller un véhicule, le faire remorquer |
 | `command` | Viser quelqu'un et lui donner des ordres |

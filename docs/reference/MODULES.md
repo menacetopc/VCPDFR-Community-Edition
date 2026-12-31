@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-75 modules, 466 shared functions.
+77 modules, 476 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -337,7 +337,6 @@ VCPDFR: checks at a traffic stop (plate, ID, questions, breath test, frisk) and 
 | `answer(r: Record, kind: any, q: number): string` | the driver's answer to question `q` |
 | `breath_test(r: Record)` |  |
 | `drug_test(r: Record)` | Saliva drug test. Whether the person is on something is rolled the first time it is needed (more likely with drugs on them or a drug call); a positive result is a reason to arrest (arrest_justified) and to cite, proven by this test. |
-| `frisk(r: Record)` |  |
 
 ## `controles/command.luau`
 
@@ -368,9 +367,30 @@ Citizen movement, removal of restraints, physical vehicle search, and towing.
 | `follow_tick(s: Stop, me: string, dt: number)` |  |
 | `detach_car(car: string): boolean` | Convert a traffic stop to an on-foot stop before a tow removes its car. |
 | `search_area(s: Stop, me: string): (string?, number)` |  |
-| `begin_vehicle_search(s: Stop, area: string)` |  |
-| `search_tick(s: Stop, me: string, dt: number)` |  |
+| `begin_vehicle_search(s: Stop, area: string): boolean` | true = the officer searches; the finds come up on the screen (controles/search.luau) |
 | `vehicle_search_menu(s: Stop, reopen: any)` |  |
+
+## `controles/items.luau`
+
+VCPDFR: the objects a search can find. Every id has a picture, scripts/vcpdfr/items/<id>.png (tools/build-items.py). The texts are the source texts of locales/*.json.
+
+## `controles/search.luau`
+
+VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y. on foot next to a body         Y searches it (keyboard: the stop key) next to a passer-by            Y stops and searches them next to a person we stopped    hold Y; a tap still talks a car                          from the radio, part by part (controles/interactions.luau) The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal. Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `car_finds(r: any, area: string): { any }` |  |
+| `searching_now(): boolean` |  |
+| `begin_finds(me: string, o: any): boolean` | o: title, name, items, target (who or what must stay in reach), far (metres), s (its stop), finish() |
+| `cancel_finds(why: string?)` | why = nil: silently |
+| `search_person(me: string, s: any): boolean` |  |
+| `frisk(_r: any)` | the radio's line "Palper" |
+| `search_begin(me: string): boolean` |  |
+| `y_button(): string?` |  |
+| `update_search(me: string, dt: number)` | every tick on duty |
+| `leave_search()` |  |
+| `draw_finds()` |  |
 
 ## `controles/talk.luau`
 
@@ -770,6 +790,7 @@ VCPDFR: calls on foot (shoplifting, public intoxication, disturbance, suspicious
 | `foot_found(me: string, kind: any, best: string)` | a person for the call exists (picked from the people around, or made by lib/vcpdfr/suspects/suspect.luau) |
 | `find_foot_suspect(me: string, kind: any, place: any?): boolean` |  |
 | `foot_contact(s: Stop, me: string)` | the person stops when the officer is close and on foot |
+| `stop_person(me: string, ped: string, kind: any): Stop?` | a passer-by the officer picks himself, right next to him: stopped at once. nil = not possible now |
 | `foot_flee_start(s: Stop, me: string): boolean` | first order to run. false = the flee task is not available (the person stays) |
 | `foot_flee_tick(s: Stop, me: string, dt: number)` | every tick while the person runs: watch the speed, speed a walk up, repeat the order |
 | `update_foot_stop(s: Stop, me: string, dt: number, d: number)` |  |

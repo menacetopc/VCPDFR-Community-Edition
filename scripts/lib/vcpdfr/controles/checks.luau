@@ -375,13 +375,5 @@ return function(M: any)
             V.result("TEST DE DROGUES", "Negatif.")
         end
     end
-
-    function V.frisk(r: Record)
-        r.frisked = true
-        if r.carry ~= nil then
-            V.result("Fouille", "Vous avez trouve " .. r.carry.text .. ".")
-        else
-            V.result("Fouille", "Rien sur eux.")
-        end
-    end
+    -- the frisk: lib/vcpdfr/controles/search.luau
 end

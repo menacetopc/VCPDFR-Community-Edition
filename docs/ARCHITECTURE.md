@@ -46,6 +46,14 @@ The game measures angles in **radians**: 0 looks north and grows against the clo
 4. Both animations start in the same tick and are watched. If one stops, both people go back to where they stood.
 5. Afterwards the collision stays off until the officer has stepped away.
 
+## Searching
+
+`controles/search.luau`, the objects in `controles/items.luau`. On duty and on foot the game's looting actions (`INPUT_LOOT` and its relatives) are switched off every tick. The game names its actions by the joaat hash of their name; `INPUT_ENTER` and `INPUT_CONTEXT` fit that rule. The actions that share Y are taken away only while somebody can be searched.
+
+Four times a second the script looks for a target: the person of the current stop, a body, or a passer-by right in front of the officer. What is found comes from the record of the person (`carry`, `contraband`); everyday objects only fill the pockets and stay the same when the search is repeated. Only a finished search counts as proof (`frisked`, `searched`).
+
+The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing.
+
 ## Weapons and items
 
 `technique/native.luau` asks VISE. The game takes the request and hands the item over a few frames later, so the script looks until the weapon is there. VISE refuses while no script of the game runs yet; the request is then repeated for five seconds.

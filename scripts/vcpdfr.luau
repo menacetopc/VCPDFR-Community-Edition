@@ -394,6 +394,7 @@ C.CONTROLS = {
     wheel = { "Tab", "LB" },
     stop = { "Alt+R", "D-pad Left" },
     talk = { "Alt+R", "Y" },
+    frisk = { "Alt+R", "Y" },
     finish = { "Alt+X", "LB + D-pad Left" },
     transport = { "Alt+T", "RB + D-pad Right" },
     lights = { "A", "L3" },
@@ -1172,11 +1173,7 @@ local function clear_stop(release: boolean)
     if V.clear_air_support ~= nil then V.clear_air_support(player_ped()) end
     if V.finish_incident_backups ~= nil then V.finish_incident_backups(s) end
     V.following = nil
-    if V.searching ~= nil then
-        V.searching = nil
-        local me = player_ped()
-        if me ~= nil then call("TASK::CLEAR_PED_TASKS", "h,b->", me, true) end
-    end
+    if V.searching_now() then V.cancel_finds(nil) end
     remove_blip(s.blip)
     remove_prompt(s.prompt)
     if V.talk_open then
@@ -2624,7 +2621,6 @@ local function update_stop(me: string, dt: number)
     end
 
     local d = dist_between(me, s.vehicle)
-    V.search_tick(s, me, dt)
     V.follow_tick(s, me, dt)
 
     V.update_twist(s, dt)
@@ -3103,6 +3099,18 @@ C.STAGE_NEXT = {
     halting = "The driver is pulling over",
     stopped = "Walk up and talk to the driver",
 }
+
+-- Searching people, bodies and cars, with the finds as pictures; on duty instead of the game's looting: lib/vcpdfr/controles/search.luau
+require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, rand = rand, now_s = now_s,
+    dist_between = dist_between, vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, player_ped = player_ped,
+    stop = function() return stop end, show_hud = function() return show_hud end,
+    free = function() -- nothing else is going on: a passer-by may be stopped
+        return V.search == nil and V.sp == nil and V.respond == nil and V.scene == nil and V.shootout == nil and V.threat == nil
+    end,
+    taken = function(h: string) -- our partner and the prisoners
+        for _, p in prisoners do if p.ped == h then return true end end
+        return V.partner ~= nil and V.partner.ped == h
+    end })
 
 -- Armed drivers who get out after the stop (fists or a run on foot): lib/vcpdfr/suspects/armed.luau
 require("vcpdfr/suspects/armed")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, is_dead = is_dead,
@@ -3607,9 +3615,8 @@ V.tick_body = function(dt: number)
         if key_duty() then want_duty = true end
         if V.up_held(on_duty) then V.want_backup = true end
         if key_stop() or pad_chord("DPAD_UP") or (on_duty and V.pad_plain("DPAD_LEFT")) then want_stop = true end
-        if on_duty and V.pad_plain("Y") then
-            V.want_talk_y = true
-        end
+        local y = if on_duty then V.y_button() else nil
+        if y == "talk" then V.want_talk_y = true elseif y == "search" then V.want_search = true end
         if key_end() or (offer == nil and pad_chord("DPAD_LEFT")) then want_end = true end
         -- RB + right also opens ViceHook's menu: without a prisoner the chord stays silent
         if key_transport() or (#prisoners > 0 and pad_chord_rb("DPAD_RIGHT")) then want_transport = true end
@@ -3899,6 +3906,11 @@ V.tick_body = function(dt: number)
         if V.talk_ready and (V.pad == true or V.want_talk_y) then
             call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, 0xCEFD9220, false)
         end
+        V.update_search(me, step)
+        if V.want_search or (want_stop and not V.talk_ready and V.search_near ~= nil and V.search_near.kind ~= "stop") then
+            V.want_search, want_stop = false, false
+            V.search_begin(me)
+        end
         if V.want_talk_y then
             V.want_talk_y = false
             V.radio_quick_talk(me, stop, V.scene_near, V.cop_near)
@@ -4039,7 +4051,8 @@ V.tick_body = function(dt: number)
             hint("PATROUILLE", "Vous n'etes pas en service. Prenez d'abord votre service (" .. ctl("duty") .. ").", 4)
         end
         want_accept, want_stop, want_end, want_transport, want_callout_now = false, false, false, false, false
-        V.want_decline, V.radio_force_dispatch, V.want_talk_y = false, false, false
+        V.want_decline, V.radio_force_dispatch, V.want_talk_y, V.want_search = false, false, false, false
+        V.leave_search()
     end
 
     V.update_shootout(me, step)

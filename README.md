@@ -57,6 +57,14 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Updates come from this repository
 - Settings from the Leonida Dispatch launcher are carried over
 
+### Searching instead of looting
+
+- On duty, Y no longer loots. Next to a body or a person it searches them, off duty the game is unchanged
+- Next to a person you have stopped: tap Y to talk, hold Y to search
+- 38 objects as 3D pictures, from keys to cocaine. Above each stands legal, violation or illegal, below what it justifies
+- The same for vehicles, part by part
+- If you walk away, the search breaks off and proves nothing
+
 ### Built from source
 
 - `leonida_native.asi`, a compiled file without its source, is gone. VISE gives weapons and items now.
@@ -107,7 +115,8 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 
 - Pull vehicles over, and the driver parks at the side of the road
 - Check ID, license, plate and warrants
-- Ask questions, run a breath test, search people and vehicles
+- Ask questions, run a breath test
+- Search people, bodies and vehicles: the finds appear as pictures, and above each stands whether it is legal
 - Give a warning, write a ticket, make an arrest or let the driver go
 - Aim your weapon and give orders
 - Drive prisoners to the station yourself or call a transport

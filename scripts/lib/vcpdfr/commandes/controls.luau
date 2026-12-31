@@ -68,7 +68,9 @@ return function(M: any)
         if C.CONTROLS[name] ~= nil then C.CONTROLS[name][1] = texts[name] end
         local mil = "mil_" .. name -- the pilot has the same keys, but his own buttons
         if C.CONTROLS[mil] ~= nil then C.CONTROLS[mil][1] = texts[name] end
-        if name == "stop" and C.CONTROLS.talk ~= nil then C.CONTROLS.talk[1] = texts[name] end
+        for _, same in { "talk", "frisk" } do
+            if name == "stop" and C.CONTROLS[same] ~= nil then C.CONTROLS[same][1] = texts[name] end
+        end
     end
     local saved = vise.storage.get("keybinds")
     for name, def in C.KEYBIND_DEFAULTS do

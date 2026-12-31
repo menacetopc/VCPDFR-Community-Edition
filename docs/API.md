@@ -86,7 +86,7 @@ The call is offered by dispatch like any other, stands in the radio under the li
 | `on_foot` | yes/no | the suspect is a pedestrian |
 | `crime` | text | with `on_foot`: `theft`, `drunk`, `disturbance`, `suspicious` |
 | `drunk` | yes/no | with `on_foot` |
-| `carry_item` | table | `{ text, arrest, theft, chance }`, what a search finds |
+| `carry_item` | table | `{ text, arrest, theft, chance }`, what a search finds. The picture is chosen by words in `text` such as `pistol`, `knife`, `cocaine`, `pills`, `phones`, `bag`; otherwise an evidence bag is shown with your text |
 | `arrest_chance` | 0 to 1 | chance that the act alone justifies an arrest |
 | `scene` | text | `"accident"`: two crashed cars instead of a suspect |
 | `shootout` | list | `{ suspects, second gang }`, up to 6 each. Needs `places` and `require_place` |
@@ -105,6 +105,7 @@ Listen with `vise.events.on(name, function(p) ... end)`. The state is compared f
 | `vcpdfr.call` | `activity`, `before`, `call`, `title` | the officer's activity or call changes |
 | `vcpdfr.stop` | `stage`, `before`, `name` | a stop moves on; `stage` is `"over"` at the end |
 | `vcpdfr.arrest` | `name`, `call` | somebody is put in handcuffs |
+| `vcpdfr.search` | `name`, `items`, `result` | a search is finished. `items` are the names of the pictures, separated by spaces, `result` is `"legal"`, `"fine"` or `"illegal"` |
 | `vcpdfr.custody` | `prisoners`, `before` | a prisoner comes or goes |
 
 `name` is the name on the papers of the person. Stages of a stop include `locate`, `halting`, `stopped`, `pursuit`, `foot_chase` and `armed_fight`.

@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-54 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+55 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
@@ -54,6 +54,7 @@
 | `vcpdfr.gear.weapon.cancel` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.weapon.done` | `vcpdfr_gear/main.cpp` | `technique/native.luau` |
 | `vcpdfr.ready` | `technique/api.luau` | other mods |
+| `vcpdfr.search` | `controles/search.luau` | other mods |
 | `vcpdfr.stop` | `technique/api.luau` | other mods |
 | `vcpdfr.ui.frame` | `affichage/ownui.luau` | `vcpdfr_ui/lib.rs` |
 | `vcpdfr.ui.gone` | `vcpdfr_ui/lib.rs` | `affichage/ownui.luau` |

@@ -652,7 +652,8 @@ return function(M: any)
                 part("showroom", V.draw_showroom_kit)
             else
                 part("backup", V.draw_backup_menu)
-                part("toast", if V.bk == nil then V.draw_toast else nil) -- the menu takes the lower screen
+                part("finds", V.draw_finds)
+                part("toast", if V.bk == nil and V.finds == nil then V.draw_toast else nil) -- the menu or a search takes the lower screen
                 part("markers", V.draw_markers)
                 part("doc", V.draw_doc)
                 part("report", V.draw_report_card, 160)

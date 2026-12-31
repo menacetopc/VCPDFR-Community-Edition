@@ -665,10 +665,12 @@ return function(M: any)
     function V.radio_tick(me: string, dt: number)
         expected_dialog = false
         local p = active
+        local away = V.radio_away == true -- the officer needs both hands (controles/search.luau)
+        V.radio_away = false
         if p == nil then return end
         local job = pending
         pending = nil
-        if not M.available(me) then
+        if away or not M.available(me) then
             if V.panel == p and UI() ~= nil then pcall(UI().unfocus, p) end
             if p.dialog ~= nil then return_from_dialog(p) end
             active = nil

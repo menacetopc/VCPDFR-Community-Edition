@@ -59,3 +59,15 @@ T.test("controle: a la manette, l'identite ne remplace pas les autres actions", 
     local function pad(key: string) T.pad_press(key); T.wait(300) end
     checks(pad, function() pad("Y") end, "DPAD_DOWN", "A")
 end)
+
+T.test("controle: Y maintenu fouille la personne, la radio reste rangee ; un appui court parle encore", function()
+    resume_stop()
+    local radio, done = T.log_count("panel: radio open"), T.log_count("search done:")
+    T.pad_hold("Y"); T.wait(700); T.pad_release("Y")
+    T.wait(1500)
+    T.equal({ T.log_count("panel: radio open") - radio, T.log_count("search done:") - done }, { 0, 0 })
+    T.wait(5000)
+    T.equal(T.log_count("search done:") - done, 1)
+    T.pad_press("Y"); T.wait(400)
+    T.equal(T.log_count("panel: radio open") - radio, 1)
+end)
