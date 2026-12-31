@@ -25,6 +25,7 @@
     "scripts/lib/vcpdfr/affichage/screens.luau",
     "scripts/lib/vcpdfr/affichage/stop_page.luau",
     "scripts/lib/vcpdfr/carriere/career.luau",
+    "scripts/lib/vcpdfr/carriere/characters.luau",
     "scripts/lib/vcpdfr/carriere/locker.luau",
     "scripts/lib/vcpdfr/carriere/modify.luau",
     "scripts/lib/vcpdfr/carriere/officer.luau",

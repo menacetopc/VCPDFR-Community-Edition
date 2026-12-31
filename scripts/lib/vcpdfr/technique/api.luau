@@ -1,13 +1,13 @@
 -- VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own.
---   vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, mdt, mdt_message
---   vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.mdt.report
+--   vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, officer, mdt, mdt_message
+--   vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.officer, vcpdfr.mdt.report
 -- Everything is described with examples in docs/API.md; change both together. The number below grows when something is
 -- added, its first part when something old stops working.
 -- Functions called by another mod only note what to do: V.update_api does it on our own tick.
 return function(M: any)
     local C: any, V: any, log = M.C, M.V, M.log
 
-    C.API_VERSION = "1.2"
+    C.API_VERSION = "1.3"
     C.API_LOOK_S = 0.25 -- how often the state is compared for the events
     C.API_CALLOUTS = 64 -- of other mods together
     C.API_NOTICES = 4 -- waiting at the same time
@@ -164,6 +164,7 @@ return function(M: any)
             call_title = if kind ~= nil then kind.title else nil,
             rank = M.rank(), xp = M.xp(), money = V.pay, reputation = V.rep,
             prisoners = #M.prisoners(),
+            officer = if V.officer ~= nil then V.officer.id else nil, officer_name = if V.officer ~= nil then V.officer.name else nil,
         }
     end
 
@@ -213,6 +214,7 @@ return function(M: any)
             return if type(value) == "table" or type(value) == "function" then nil else value
         end,
         remove_callout = remove,
+        officer = function() return if V.officer_card ~= nil then V.officer_card() else nil end,
         -- the police computer in the browser
         mdt = function()
             local m = V.mdt

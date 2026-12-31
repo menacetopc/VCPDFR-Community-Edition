@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 
 /// Written by the game, with the most entries each may have; the ones untouched for longest go first.
 pub const FROM_GAME: &[(&str, usize)] =
-    &[("people", 600), ("cars", 600), ("cases", 400), ("evidence", 1500), ("calls", 400), ("log", 1200), ("shifts", 200), ("photos", 200)];
+    &[("people", 600), ("cars", 600), ("cases", 400), ("evidence", 1500), ("calls", 400), ("log", 1200), ("shifts", 400), ("photos", 200), ("officers", 20)];
 /// Written in the browser; never thrown away, but full at some point.
-pub const FROM_BROWSER: &[(&str, usize)] = &[("reports", 3000), ("notes", 500), ("layouts", 60), ("profile", 1)];
+pub const FROM_BROWSER: &[(&str, usize)] = &[("reports", 3000), ("notes", 500), ("layouts", 60)];
 /// The longest list inside one entry, such as the history of a person.
 const LIST: usize = 60;
 /// One entry of the browser as JSON text.
@@ -120,7 +120,7 @@ impl Db {
     }
 
     /// One message of the game. false: not understood.
-    /// {op="live", key, value} · {op="list", key, part, of, value={...}} · {op="put", into, id, value} · {op="add", into, id, list, value}
+    /// {op="live", key, value} · {op="list", key, part, of, value={...}} · {op="put", into, id, value} · {op="add", into, id, list, value} · {op="drop", into, id}
     pub fn message(&mut self, m: &Value) -> bool {
         let word = |key: &str| m[key].as_str().unwrap_or("");
         match word("op") {
@@ -149,6 +149,13 @@ impl Db {
                     self.set_live(key, whole);
                 }
                 true
+            }
+            "drop" => {
+                let (name, id) = (word("into").to_owned(), word("id").to_owned());
+                limit(FROM_GAME, &name).is_some() && {
+                    self.remove(&name, &id);
+                    true
+                }
             }
             "put" | "add" => {
                 let (name, id) = (word("into").to_owned(), word("id").to_owned());
@@ -253,19 +260,22 @@ mod tests {
         assert!(entry["history"][0]["t"].as_u64().unwrap() > 0);
         assert_eq!(db.since(rev)["entries"].as_array().unwrap().len(), 1);
         assert_eq!(db.since(db.rev)["entries"].as_array().unwrap().len(), 0);
+        assert!(db.message(&json!({ "op": "drop", "into": "people", "id": "Ana Ray" })));
+        assert!(db.get("people", "Ana Ray").is_none());
+        assert!(!db.message(&json!({ "op": "drop", "into": "reports", "id": "r1" })), "what the player wrote stays");
     }
 
     #[test]
     fn the_oldest_goes_when_a_collection_is_full() {
         let mut db = Db::default();
-        for i in 0..205 {
+        for i in 0..405 {
             put(&mut db, "shifts", &format!("s{i}"), json!({ "xp": i }));
             if let Some(Value::Object(e)) = db.all.get_mut("shifts").and_then(|s| s.get_mut(&format!("s{i}"))) {
                 e.insert("changed".into(), json!(i));
             }
         }
-        assert_eq!(db.count("shifts"), 200);
-        assert!(db.get("shifts", "s204").is_some());
+        assert_eq!(db.count("shifts"), 400);
+        assert!(db.get("shifts", "s404").is_some());
         assert!(db.get("shifts", "s0").is_none());
     }
 

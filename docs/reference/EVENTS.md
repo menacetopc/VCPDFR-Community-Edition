@@ -1,13 +1,13 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Events
 
-67 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
+68 events on the VISE event bus. What they carry is described in [PLUGINS.md](../PLUGINS.md) and, for other mods, in [API.md](../API.md).
 
 | Event | Sent by | Heard by |
 | --- | --- | --- |
 | `vcpdfr.action` | `technique/api.luau` | other mods |
 | `vcpdfr.arrest` | `technique/api.luau` | other mods |
-| `vcpdfr.call` | `technique/api.luau` | other mods |
+| `vcpdfr.call` | `technique/api.luau` | `carriere/characters.luau` |
 | `vcpdfr.core.backup.drop` | `renforts/backup.luau` | `vcpdfr_core/backup.rs` |
 | `vcpdfr.core.backup.off` | `vcpdfr_core/backup.rs` | `renforts/backup.luau` |
 | `vcpdfr.core.backup.report` | `vcpdfr_core/backup.rs` | `renforts/backup.luau` |
@@ -65,6 +65,7 @@
 | `vcpdfr.gear.weapon.cancel` | `technique/native.luau` | `vcpdfr_gear/main.cpp` |
 | `vcpdfr.gear.weapon.done` | `vcpdfr_gear/main.cpp` | `technique/native.luau` |
 | `vcpdfr.mdt.report` | `radio/mdt.luau` | other mods |
+| `vcpdfr.officer` | `carriere/characters.luau` | other mods |
 | `vcpdfr.ready` | `technique/api.luau` | other mods |
 | `vcpdfr.search` | `controles/search.luau` | other mods |
 | `vcpdfr.stop` | `technique/api.luau` | other mods |

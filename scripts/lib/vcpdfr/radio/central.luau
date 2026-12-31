@@ -353,6 +353,8 @@ return function(M: any)
         end
     end
 
+    function V.forget_orders() shift = nil end -- another officer (carriere/characters.luau)
+
     local function new_orders()
         local mode = if swat() then "swat" else "patrol"
         local pool = {}

@@ -22,6 +22,10 @@ return function(M: any)
         xp = tonumber(store.get("mil_xp")) or 0, stats = store.get("mil_stats"), recent = store.get("mil_recent"), radio_hold = store.get("mil_hold") ~= false }
     if type(S.stats) ~= "table" then S.stats = { done = 0, failed = 0, kills = 0 } end
     if type(S.recent) ~= "table" then S.recent = {} end
+    function V.mil_career() -- another officer (carriere/characters.luau)
+        S.xp, S.stats = tonumber(store.get("mil_xp")) or 0, store.get("mil_stats")
+        if type(S.stats) ~= "table" then S.stats = { done = 0, failed = 0, kills = 0 } end
+    end
     local H = { clock = function() return S.clock end }
 
     -- ---------------------------------------------------------------------------

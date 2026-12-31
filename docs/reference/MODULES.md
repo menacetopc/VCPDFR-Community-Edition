@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-86 modules, 534 shared functions.
+87 modules, 550 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -201,6 +201,25 @@ VCPDFR: police work with consequences. Part of vcpdfr.luau (moved out to stay un
 | `make_case(r: any): any` | the case goes with the prisoner; decided at booking |
 | `shift_report()` | --------------------------------------------------------------------- Shift report: the card of lib/vcpdfr/affichage/screens.luau, a text notice without the UI kit --------------------------------------------------------------------- |
 | `note(event: string, a: any, b: any)` |  |
+
+## `carriere/characters.luau`
+
+VCPDFR: characters. Each officer has a name, a badge and a career of their own: rank, money, reputation, weapons, uniform, military service and figures for their whole life. The one you play uses the saved values every module knows ("xp", "duty_pay" ...). Changing puts them aside as "officer_<id>" and brings back those of the other one, so no module has to know that there are several. What was there before this module belongs to the first officer. Changed off duty only: in the radio (page "officers") or in the police computer, where names are written. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `officer_refusal(): string?` | nil: possible now. Else the reason, in words for the player |
+| `change_officer(id: any): (boolean, string)` |  |
+| `create_officer(v: any?): (boolean, string)` |  |
+| `edit_officer(id: any, v: any): (boolean, string)` |  |
+| `remove_officer(id: any): (boolean, string)` |  |
+| `officer_card(): any` | for other mods and plugins: a copy, changing it changes nothing |
+| `note(event: string, a: any, b: any)` |  |
+| `tell(what: string, ...: any)` |  |
+| `officer_rows(category: string, _s: any, row: any): { any }` | --------------------------------------------------------------------- Radio --------------------------------------------------------------------- |
+| `officer_action(id: string, value: any): string` |  |
+| `show_officers()` |  |
+| `update_officers(dt: number)` |  |
 
 ## `carriere/locker.luau`
 
@@ -568,6 +587,7 @@ VCPDFR, service militaire : pilote a la base Mile Zero Air Station. Un service a
 
 | Function | What it does |
 | --- | --- |
+| `mil_career()` |  |
 | `mil_near_base(me: string): boolean` |  |
 | `mil_at_duty(me: string): boolean` |  |
 | `mil_area(me: string): boolean` |  |
@@ -657,6 +677,7 @@ VCPDFR: what dispatch can do for you over the radio, beyond the calls. advice   
 | `known_kind(kind: any, veh: string): any` | begin_stop asks both: a car that was checked (or is searched for) keeps its file, and a guilty driver may run |
 | `known_record(kind: any, veh: string): any` |  |
 | `clear_bolo(why: string?, keep: boolean?)` | keep = the car now belongs to a stop |
+| `forget_orders() shift = nil end` |  |
 | `shift_order(): any` | the followed order for the HUD: { text, done, goal } |
 | `note(event: string, a: any, b: any)` |  |
 | `central_rows(category: string, s: any, row: any, list: { any }?): { any }?` | radio.luau: extra lines for a page it already has (added to `list`), or a whole page of ours (returned) |
@@ -677,6 +698,8 @@ VCPDFR: the police computer (MDT) in the browser, the side of the game. The plug
 | `file_evidence(item: any, shot: string?): string` | a piece of evidence gets its number (evidence.luau); shot = the photo taken of it |
 | `take_picture(): string?` | the game's picture as it is now; returns its number |
 | `note(event: string, a: any, b: any)` |  |
+| `mdt_order(id: string, fn: (any) -> ()) orders[id] = fn end` |  |
+| `mdt_drop(into: string, id: string) push({ op = "drop", into = into, id = id }) end` |  |
 | `mdt_open(): string` | the row in the radio |
 | `mdt_message(title: string, text: string)` | for other mods (technique/api.luau): a line in the journal, with a notice on the page |
 | `update_mdt(me: string?, dt: number)` | every tick, on duty or not |
@@ -972,7 +995,7 @@ VCPDFR: driver types on top of the mood (V.roll_mood) and the persona (talk.luau
 
 ## `technique/api.luau`
 
-VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, mdt, mdt_message vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.mdt.report Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
+VCPDFR: the door for other mods. They can read what the officer is doing, hear about it, and add calls of their own. vise.exports  vcpdfr.version, state, health, notify, setting, register_callout, remove_callout, request_callout, register_action, officer, mdt, mdt_message vise.events   vcpdfr.action, vcpdfr.duty, vcpdfr.call, vcpdfr.stop, vcpdfr.arrest, vcpdfr.custody, vcpdfr.ready, vcpdfr.search, vcpdfr.evidence, vcpdfr.officer, vcpdfr.mdt.report Everything is described with examples in docs/API.md; change both together. The number below grows when something is added, its first part when something old stops working. Functions called by another mod only note what to do: V.update_api does it on our own tick.
 
 | Function | What it does |
 | --- | --- |

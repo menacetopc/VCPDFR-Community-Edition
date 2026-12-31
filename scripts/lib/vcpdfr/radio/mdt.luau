@@ -187,7 +187,7 @@ return function(M: any)
         function V.make_case(r: any): any
             local case = make_case(r)
             case.mdt = new_id("c")
-            put("cases", case.mdt, { name = r.name, charges = charges(case), status = "custody", token = case.evidence, scene = case.scene,
+            put("cases", case.mdt, { name = r.name, charges = charges(case), status = "custody", officer = if V.officer ~= nil then V.officer.id else nil, token = case.evidence, scene = case.scene,
                 call = if call_now ~= nil then call_now.id else nil, title = if call_now ~= nil then call_now.title else nil, area = here() })
             local n = 0
             for _ in owed do n += 1 end
@@ -293,7 +293,8 @@ return function(M: any)
             journal("duty", "", { on = a == true })
             if a ~= true and type(shift) == "table" and (shift.secs or 0) > 30 then
                 put("shifts", new_id("s"), { secs = math.floor(shift.secs), xp = shift.xp, pay = shift.pay, arrests = shift.arrests, citations = shift.citations,
-                    warnings = shift.warnings, pursuits = shift.pursuits, cases_ok = shift.cases_ok, cases_lost = shift.cases_lost, mistakes = shift.mistakes, rep = V.rep })
+                    warnings = shift.warnings, pursuits = shift.pursuits, cases_ok = shift.cases_ok, cases_lost = shift.cases_lost, mistakes = shift.mistakes, rep = V.rep,
+                    officer = if V.officer ~= nil then V.officer.id else nil })
             end
         end
     end
@@ -331,7 +332,7 @@ return function(M: any)
         local duties: any = { duty = state.duty, activity = state.activity, rank = tr(state.rank), xp = state.xp, money = state.money, reputation = state.reputation,
             prisoners = state.prisoners, area = here(), lang = if V.locale ~= nil then V.locale.current() else "en", mod = C.MOD_VERSION,
             evidence_due = V.evidence_due ~= nil and V.evidence_due(), alpr = mdt.alpr, call = if call_now ~= nil then call_now.id else nil,
-            offer = if offered ~= nil then offered.id else nil, bolo = if V.bolo ~= nil then V.bolo.plate .. "  " .. tr(V.bolo.clue) else nil }
+            offer = if offered ~= nil then offered.id else nil, officer = state.officer, bolo = if V.bolo ~= nil then V.bolo.plate .. "  " .. tr(V.bolo.clue) else nil }
         if s ~= nil then
             local r = s.record
             duties.stop = { stage = s.stage, plate = if not s.foot then r.plate else nil, name = if r.checked then r.name else nil, title = tr(s.kind.title), foot = s.foot == true,
@@ -417,6 +418,11 @@ return function(M: any)
             end
         end,
     }
+
+    -- for modules with a page of their own (carriere/characters.luau)
+    V.mdt_put, V.mdt_answer = put, answer
+    function V.mdt_order(id: string, fn: (any) -> ()) orders[id] = fn end
+    function V.mdt_drop(into: string, id: string) push({ op = "drop", into = into, id = id }) end
 
     local todo: { any } = {}
     vise.events.on("vcpdfr.core.mdt.do", function(o: any)

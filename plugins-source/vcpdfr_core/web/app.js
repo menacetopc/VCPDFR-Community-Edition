@@ -142,7 +142,12 @@ function thing(e) {
 }
 const snapshots = (list) => list.filter((p) => p.ok).map((p) => h("div", { class: "thing" }, h("img", { class: "shot", src: `/photos/${p.id}.jpg`, alt: T("j_photo"), onclick: () => big(`/photos/${p.id}.jpg`) }), h("div", {}, h("b", {}, T("j_photo")), h("div", { class: "muted" }, when(p.created)))));
 // photos taken by hand, without a piece of evidence of their own
-const loosePhotos = () => { const used = new Set(all("evidence").map((e) => e.photo)); return sorted("photos").filter((p) => !used.has(p.id)); };
+const loosePhotos = () => { const used = new Set(all("evidence").map((e) => e.photo)); for (const p of portraits()) used.add(p); return sorted("photos").filter((p) => !used.has(p.id)); };
+
+const officer = () => all("officers").find((o) => o.active);
+const portrait = (o) => (o.photo && entry("photos", o.photo)?.ok ? h("img", { class: "portrait", src: `/photos/${o.photo}.jpg`, alt: "" }) : h("div", { class: "portrait" }, face()));
+// photos that belong to a character are not crime scene photos
+const portraits = () => new Set(all("officers").map((o) => o.photo).filter(Boolean));
 
 // ---------------------------------------------------------------- pages
 const duty = () => live("state")?.duty && live("state").duty !== "off";
@@ -175,13 +180,49 @@ function callFile(id) {
   const c = entry("calls", id);
   if (!c) return some([]);
   const until = c.status === "done" ? c.changed : Infinity;
-  const lines = sorted("log").filter((l) => l.created >= c.created - 500 && l.created <= until + 1500).reverse(), files = sorted("cases").filter((x) => x.call === id), shots = all("photos").filter((p) => p.call === id && p.ok);
+  const lines = sorted("log").filter((l) => l.created >= c.created - 500 && l.created <= until + 1500).reverse(), files = sorted("cases").filter((x) => x.call === id), mine = portraits(), shots = all("photos").filter((p) => p.call === id && p.ok && !mine.has(p.id));
   return [h("h1", {}, c.title), h("div", { class: "grid" }, panel(null, h("p", {}, c.brief), facts([T("f_date"), when(c.created)], [T("f_place"), c.place], [T("area"), placeName(c.area)]), h("div", { class: "gap" }, chip(T("c_" + c.status), C_KIND[c.status]))),
     files.length > 0 && panel(T("cases"), h("div", { class: "list" }, files.map(caseLine))), shots.length > 0 && panel(T("j_photo"), h("div", { class: "things" }, snapshots(shots))),
     h("section", { class: "panel wide" }, h("h2", {}, T("journal")), h("div", { class: "list" }, some(lines.map(journalLine)))))];
 }
 
-let query = "";
+// characters: each has a career of its own, the game keeps it (carriere/characters.luau)
+const LIFE = ["shifts", "secs", "calls", "arrests", "citations", "warnings", "pursuits", "shootouts", "evidence", "won", "lost", "force", "earned", "best_shift"];
+const lifeText = (k, n) => (k === "secs" ? T("hours", Math.floor(n / 3600), two(Math.floor(n / 60) % 60)) : k === "earned" ? money(n) : k === "best_shift" ? `${n} XP` : String(n));
+function officers() {
+  const list = all("officers").sort((a, b) => (b.active === true) - (a.active === true) || (b.xp || 0) - (a.xp || 0));
+  return [h("div", { class: "row split" }, h("h1", {}, T("officers")), h("a", { class: "button", href: "#/officers/new" }, T("new_officer"))), h("p", { class: "muted" }, T("officers_info")),
+    h("div", { class: "grid" }, some(list.map((o) => h("a", { class: "panel officer" + (o.active ? " on" : ""), href: "#/officers/" + o.id }, portrait(o), h("div", { class: "grow" }, h("div", { class: "row split" }, h("b", { class: "name" }, o.name), o.active && chip(T("playing"), "good")),
+      h("div", { class: "muted" }, [o.rank, o.badge && "#" + o.badge, o.callsign].filter(Boolean).join(" · ")), h("div", {}, `${o.xp || 0} XP · ${money(o.money)} · ${T("arrests")} ${o.figures?.arrests || 0}`))))))];
+}
+function officerFile(id) {
+  const o = entry("officers", id);
+  if (!o) return some([]);
+  const busy = duty(), f = o.figures || {}, closed = (f.won || 0) + (f.lost || 0), files = sorted("cases").filter((c) => c.officer === id), shifts = sorted("shifts").filter((x) => x.officer === id);
+  return [h("div", { class: "row split" }, h("h1", {}, o.name), h("div", { class: "row noprint" }, !o.active && h("button", { class: "main", disabled: busy, onclick: () => order("officer_pick", id) }, T("play_officer")), h("a", { class: "button", href: `#/officers/${id}/edit` }, T("edit")),
+      o.active && h("button", { onclick: () => order("officer_photo") }, T("new_portrait")), !o.active && h("button", { class: "danger", onclick: async () => { if (confirm(T("sure_officer")) && (await order("officer_remove", id))) go("#/officers"); } }, T("delete")))),
+    !o.active && busy && h("p", {}, chip(T("off_duty_only"), "warn")),
+    h("div", { class: "grid" }, h("section", { class: "panel officer" + (o.active ? " on" : "") }, portrait(o), h("div", { class: "grow" }, facts([T("rank"), o.rank], [T("p_badge"), o.badge], [T("p_callsign"), o.callsign], [T("uniform"), o.department], ["XP", o.xp], [T("money"), money(o.money)], [T("reputation"), `${Math.round(o.rep || 0)}/100`]), o.note && h("p", { class: "gap", style: "white-space:pre-wrap" }, o.note))),
+      panel(T("career"), h("dl", {}, LIFE.map((k) => [h("dt", {}, T("l_" + k)), h("dd", {}, lifeText(k, f[k] || 0))])), closed > 0 && h("div", { class: "gap" }, `${T("won")}: ${Math.round((f.won / closed) * 100)} %`, h("div", { class: "steps" }, h("i", { style: `width:${(f.won / closed) * 100}%` })))),
+      files.length > 0 && panel(T("cases"), h("div", { class: "list" }, files.slice(0, 12).map(caseLine))),
+      shifts.length > 0 && panel(T("shifts"), h("div", { class: "list" }, shifts.slice(0, 12).map((x) => h("div", { class: "item" }, h("span", { class: "grow" }, `${T("minutes", Math.floor((x.secs || 0) / 60))} · ${x.xp} XP · ${T("arrests")} ${x.arrests || 0}`), h("span", { class: "t" }, when(x.created)))))))];
+}
+function officerForm(id) {
+  const old = id !== "new" && entry("officers", id);
+  if (id !== "new" && !old) return some([]);
+  const v = { name: old?.name || "", badge: old?.badge || "", callsign: old?.callsign || "", note: old?.note || "" };
+  const field = (k, most, need) => h("label", {}, h("span", {}, T("p_" + k)), h("input", { value: v[k], maxLength: most, required: need, minlength: need ? 2 : undefined, oninput: (e) => (v[k] = e.target.value) }));
+  const send = async (e) => {
+    e.preventDefault();
+    const value = old ? { ...v, id } : Object.fromEntries(Object.entries(v).filter(([, t]) => t.trim())); // an empty badge gets a number of its own
+    if (await order(old ? "officer_edit" : "officer_new", value)) { document.getElementById("main").replaceChildren(); go(old ? "#/officers/" + id : "#/officers"); }
+  };
+  return [h("h1", {}, T(old ? "edit" : "new_officer")), h("form", { class: "panel form", "data-edit": true, onsubmit: send }, field("name", 40, true), field("badge", 12), field("callsign", 16),
+    h("label", { class: "wide" }, h("span", {}, T("p_note")), h("textarea", { maxLength: 400, value: v.note, oninput: (e) => (v.note = e.target.value) })),
+    h("div", { class: "row wide" }, h("button", { class: "main", type: "submit" }, T("save")), h("a", { class: "button", href: "#/officers" + (old ? "/" + id : "") }, T("back"))))];
+}
+
+let query = "", whose = "";
 function lookup() {
   const found = h("div", { class: "grid gap" });
   const fill = () => {
@@ -252,20 +293,19 @@ function noteForm(id) {
 }
 
 function stats() {
-  const shifts = sorted("shifts"), keys = ["secs", "xp", "pay", "arrests", "citations", "warnings", "pursuits", "cases_ok", "cases_lost", "mistakes"], sum = Object.fromEntries(keys.map((k) => [k, shifts.reduce((n, s) => n + (s[k] || 0), 0)]));
+  const shifts = sorted("shifts").filter((x) => !whose || x.officer === whose), keys = ["secs", "xp", "pay", "arrests", "citations", "warnings", "pursuits", "cases_ok", "cases_lost", "mistakes"], sum = Object.fromEntries(keys.map((k) => [k, shifts.reduce((n, s) => n + (s[k] || 0), 0)]));
   const cols = [["time", (s) => T("minutes", Math.floor((s.secs || 0) / 60))], ["XP", (s) => s.xp], ["pay", (s) => money(s.pay)], ["arrests", (s) => s.arrests], ["citations", (s) => s.citations], ["pursuits", (s) => s.pursuits], ["won", (s) => s.cases_ok], ["lost_cases", (s) => s.cases_lost], ["mistakes", (s) => s.mistakes]];
   const closed = sum.cases_ok + sum.cases_lost;
-  return [h("h1", {}, T("stats")), h("div", { class: "grid" }, panel(T("this_shift"), figures(live("shift") || {})), panel(`${T("totals")} (${shifts.length})`, figures(sum), closed > 0 && h("div", { class: "gap" }, `${T("won")}: ${Math.round((sum.cases_ok / closed) * 100)} %`, h("div", { class: "steps" }, h("i", { style: `width:${(sum.cases_ok / closed) * 100}%` })))),
+  const who = h("select", { "aria-label": T("officers"), style: "width:auto", onchange: (e) => { whose = e.target.value; draw(true); } }, h("option", { value: "" }, T("everybody")), all("officers").map((o) => h("option", { value: o.id, selected: o.id === whose }, o.name)));
+  return [h("div", { class: "row split" }, h("h1", {}, T("stats")), all("officers").length > 1 && who), h("div", { class: "grid" }, panel(T("this_shift"), figures(live("shift") || {})), panel(`${T("totals")} (${shifts.length})`, figures(sum), closed > 0 && h("div", { class: "gap" }, `${T("won")}: ${Math.round((sum.cases_ok / closed) * 100)} %`, h("div", { class: "steps" }, h("i", { style: `width:${(sum.cases_ok / closed) * 100}%` })))),
     h("section", { class: "panel wide", style: "overflow:auto" }, shifts.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, T("f_date")), cols.map(([k]) => h("th", { class: "num" }, T(k))))), h("tbody", {}, shifts.slice(0, 60).map((s) => h("tr", {}, h("td", {}, when(s.created)), cols.map(([, f]) => h("td", { class: "num" }, f(s) ?? 0)))))) : some([])))];
 }
 const codes = () => [h("h1", {}, T("codes")), h("div", { class: "panel" }, h("table", {}, h("tbody", {}, CODES.map(([c, t]) => h("tr", {}, h("td", {}, h("b", {}, c)), h("td", {}, t))))))];
 
 function settings() {
-  const me = { name: "", badge: "", callsign: "", ...entry("profile", "me") }, health = live("health");
+  const health = live("health");
   if (!health || Date.now() - (S.health || 0) > 8000) { S.health = Date.now(); post("/api/do", { id: "health" }); }
-  const field = (k) => h("label", {}, h("span", {}, T("p_" + k)), h("input", { value: me[k], maxLength: 60, oninput: (e) => { me[k] = e.target.value; S.typing = Date.now() + 60000; } }));
   return [h("h1", {}, T("settings")), h("div", { class: "grid" },
-    panel(T("profile"), h("form", { class: "form", onsubmit: async (e) => { e.preventDefault(); S.typing = 0; if (await save("profile", "me", { name: me.name, badge: me.badge, callsign: me.callsign })) { toast(T("saved")); top_(); } } }, field("name"), field("badge"), field("callsign"), h("div", { class: "wide" }, h("button", { class: "main", type: "submit" }, T("save"))))),
     S.local && panel(T("phone"), h("p", { class: "muted" }, T("phone_info")), h("button", { class: S.lan?.on ? "main" : "", "aria-pressed": String(!!S.lan?.on), onclick: () => order("lan", !S.lan?.on) }, T(S.lan?.on ? "switched_on" : "switched_off")), S.lan?.on && h("div", { class: "gap" }, h("div", { class: "big" }, S.lan.address || "?"), h("div", { class: "big" }, "PIN " + S.lan.pin))),
     health && panel(T("health"), facts(["VCPDFR", health.version], ["API", health.api], ["VISE", health.vise], ["vcpdfr_core", health.core], ["vcpdfr_gear", health.gear], ["vcpdfr_ui", health.ui], ["Plugins", health.plugins], [T("calls"), `${health.callouts} (+${health.foreign_callouts})`])))];
 }
@@ -277,7 +317,7 @@ function login() {
 }
 
 // ---------------------------------------------------------------- frame
-const PAGES = ["home", "calls", "lookup", "alpr", "cases", "evidence", "reports", "radio", "notes", "stats", "codes", "settings"];
+const PAGES = ["home", "officers", "calls", "lookup", "alpr", "cases", "evidence", "reports", "radio", "notes", "stats", "codes", "settings"];
 const HOME_OF = { people: "lookup", cars: "lookup", layouts: "reports" };
 function where() {
   const [path, ask] = location.hash.replace(/^#\/?/, "").split("?");
@@ -287,6 +327,7 @@ function view() {
   const { parts: [page, id, more], ask } = where();
   if (S.pin) return login();
   switch (page) {
+    case "officers": return id === "new" || more === "edit" ? officerForm(id) : id ? officerFile(id) : officers();
     case "calls": return id ? callFile(id) : calls();
     case "lookup": return lookup();
     case "people": return personFile(id);
@@ -310,7 +351,7 @@ function draw(quiet) {
   if (quiet) { main.scrollTop = scroll; if (focus === "q") { const q = document.getElementById("q"); q?.focus(); q?.setSelectionRange(at, at); } } else { main.scrollTop = 0; main.focus(); }
 }
 function top_() {
-  const s = live("state") || {}, me = entry("profile", "me") || {};
+  const s = live("state") || {}, me = officer() || {};
   document.getElementById("top").replaceChildren(h("div", { class: "brand" }, "VCPDFR MDT", h("small", { class: "less" }, "Leonida")), ...(s.duty ? [chip(T(s.duty), duty() ? "good" : ""), duty() && chip(T(s.activity), ["pursuit", "shootout"].includes(s.activity) ? "bad" : s.activity === "offer" ? "warn" : "info"),
     h("span", { class: "fact" }, placeName(s.area)), s.bolo && chip("BOLO " + s.bolo, "warn"), h("span", { class: "grow" }), h("span", { class: "fact less" }, T("rank") + " ", h("b", {}, s.rank)), h("span", { class: "fact" }, h("b", {}, `${s.xp} XP`)), h("span", { class: "fact less" }, T("reputation") + " ", h("b", {}, `${Math.round(s.reputation ?? 0)}/100`)),
     s.prisoners > 0 && h("span", { class: "fact" }, T("prisoners") + " ", h("b", {}, s.prisoners))] : [h("span", { class: "grow" })]).filter(Boolean), h("span", { class: "fact" }, h("b", {}, [me.callsign, me.name].filter(Boolean).join(" "))), ...(S.ok ? [] : [chip(T("lost"), "bad")]));

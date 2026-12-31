@@ -358,6 +358,9 @@ return function(M: any)
     function F.IsPlayerOnDuty(): boolean return M.on_duty() end
     function F.GetVersion(): string return tostring(C.MOD_VERSION) end
     function F.IsVersionAtLeast(version: string): boolean return not V.version_below(tostring(C.MOD_VERSION), version) end
+    function F.GetPlayerName(): string return if V.officer ~= nil then V.officer.name else "Officer" end
+    -- id, name, badge, callsign, rank, xp, figures
+    function F.GetCurrentOfficer(): any return if V.officer_card ~= nil then V.officer_card() else nil end
     function F.GetPlayerRank(): string return M.rank() end
     function F.GetPlayerExperience(): number return M.xp() end
     -- at most 500 at a time; the pay follows as for every call

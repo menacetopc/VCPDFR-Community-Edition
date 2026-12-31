@@ -30,6 +30,7 @@ Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workf
 | arrests, orders with the weapon | `scripts/lib/vcpdfr/controles/command.luau` |
 | handcuffs for somebody on the ground | `scripts/lib/vcpdfr/controles/downed.luau` |
 | evidence, crime scenes | `scripts/lib/vcpdfr/controles/evidence.luau`, `missions/crime_scene.luau`, `carriere/prosecutor.luau` |
+| characters, what belongs to one officer | `scripts/lib/vcpdfr/carriere/characters.luau` |
 | plugin SDK | `scripts/lib/vcpdfr/sdk.luau`, `technique/plugins.luau`, `technique/plugin_world.luau`, `docs/PLUGIN-SDK.md`, `examples/plugins` |
 | police computer | `scripts/lib/vcpdfr/radio/mdt.luau`, `plugins-source/vcpdfr_core/src/mdt`, page in `plugins-source/vcpdfr_core/web`, `docs/MDT.md` |
 | settings and modules of the player | `scripts/lib/vcpdfr/technique/custom.luau` and `docs/CUSTOMIZE.md` |

@@ -72,6 +72,12 @@ While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a n
 
 `missions/crime_scene.luau` adds what a shooting leaves behind: the weapons of the suspects, cartridge cases where the officer fired, and a photo.
 
+## Characters
+
+`carriere/characters.luau`. The officer being played uses the saved values every module knows. A change puts them aside as `officer_<id>` and brings back those of the other, then tells the modules that keep a copy. So a new value that belongs to an officer only has to go into `KEYS` there, and into `take_over` when a module holds it in memory.
+
+The order of writing protects the career: first the copy, then the mark `loading`, then the values. When the game stops in between, the next start finishes the change.
+
 ## Plugins
 
 `sdk.luau` holds the shapes, `technique/plugins.luau` the loader, fibers and the life of a callout, `technique/plugin_world.luau` what the functions do. The plugin `vcpdfr_core` lists the folders, because Luau in VISE cannot.

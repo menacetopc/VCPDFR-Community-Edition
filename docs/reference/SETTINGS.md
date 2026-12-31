@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-515 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+516 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -171,6 +171,12 @@
 | `REP_SUSPEND` | `10` |  |
 | `REP_GOOD` | `75` |  |
 | `REP` | `{ arrest_ok = 3, arrest_bad = -8, ticket_ok = 2, ticket_weak = 1, t...` |  |
+
+## `carriere/characters.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `OFFICERS_MAX` | `8` | all of VCPDFR has 64 KB to save in |
 
 ## `carriere/locker.luau`
 
@@ -741,7 +747,7 @@
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `API_VERSION` | `"1.2"` |  |
+| `API_VERSION` | `"1.3"` |  |
 | `API_LOOK_S` | `0.25` | how often the state is compared for the events |
 | `API_CALLOUTS` | `64` | of other mods together |
 | `API_NOTICES` | `4` | waiting at the same time |

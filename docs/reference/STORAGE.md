@@ -1,13 +1,13 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Saved values
 
-83 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
+85 values in `scripts/.data/vcpdfr.json`. VISE names the file after the script. The launcher reads and writes some of them too (`installer/Installer.cs`).
 
 | Value | Read in | Written in |
 | --- | --- | --- |
 | `air_pending` | `renforts/air_support.luau` | `renforts/air_support.luau` |
 | `animal_filter` | `technique/spawn.luau` | `vcpdfr.luau` |
-| `armory` | `carriere/locker.luau` | `carriere/locker.luau`, `carriere/modify.luau` |
+| `armory` | `carriere/characters.luau`, `carriere/locker.luau` | `carriere/locker.luau`, `carriere/modify.luau` |
 | `arrests` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `callouts_enabled` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `citations` | `vcpdfr.luau` | `vcpdfr.luau` |
@@ -49,6 +49,8 @@
 | `mil_xp` | `militaire/service.luau` | `militaire/service.luau` |
 | `misconduct` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `morph_on_duty` | `carriere/officer.luau` | `affichage/menu.luau`, `carriere/uniform.luau`, `vcpdfr.luau` |
+| `officer_` | `carriere/characters.luau` | `carriere/characters.luau` |
+| `officers` | `carriere/characters.luau` | `carriere/characters.luau` |
 | `on_duty_saved` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `our_blips` | `vcpdfr.luau` | `vcpdfr.luau` |
 | `own_suspects` | `suspects/suspect.luau` | `affichage/menu.luau`, `vcpdfr.luau` |
@@ -82,7 +84,7 @@
 | `uniform_on_duty` | `carriere/uniform.luau` | `affichage/menu.luau`, `vcpdfr.luau` |
 | `uniform_own_coll` | `carriere/uniform.luau` | `carriere/uniform.luau` |
 | `uniform_pick` | `carriere/uniform.luau` | `carriere/uniform.luau` |
-| `uniform_pieces` | `carriere/uniform.luau` | `carriere/uniform.luau` |
+| `uniform_pieces` | `carriere/characters.luau`, `carriere/uniform.luau` | `carriere/uniform.luau` |
 | `uniform_worn` | `carriere/uniform.luau` | `carriere/uniform.luau` |
 | `voice_language` | `radio/voice.luau` | `radio/voice.luau` |
 | `work` | `technique/resume.luau` | `technique/resume.luau` |

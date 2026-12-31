@@ -26,7 +26,7 @@ function fieldsOf(type) {
 
 // What the game already knows goes into a new report. `from`: { case, person, car }
 function prefill(type, from) {
-  const now = new Date(), me = entry("profile", "me") || {}, s = live("state") || {}, shift = live("shift") || {};
+  const now = new Date(), me = officer() || {}, s = live("state") || {}, shift = live("shift") || {};
   const file = from.case && entry("cases", from.case);
   const person = from.person || file?.name || s.stop?.name || "";
   const things = file ? evidenceOf(file) : all("evidence").filter((e) => person && e.who === person);

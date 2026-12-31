@@ -168,10 +168,38 @@ mistakes|Mistakes|Fehler|Errores|Erreurs|Ошибки|Hatalar|Помилки|失
 time|Time|Zeit|Tiempo|Durée|Время|Süre|Час|时长
 pay|Pay|Lohn|Sueldo|Salaire|Зарплата|Maaş|Платня|工资
 minutes|{1} min|{1} Min.|{1} min|{1} min|{1} мин|{1} dk|{1} хв|{1} 分钟
-profile|Your officer|Dein Beamter|Tu agente|Votre agent|Ваш сотрудник|Memurunuz|Ваш співробітник|你的警官
 p_name|Name|Name|Nombre|Nom|Имя|İsim|Ім'я|姓名
 p_badge|Badge|Dienstnummer|Placa|Matricule|Жетон|Rozet|Жетон|警号
 p_callsign|Callsign|Rufname|Indicativo|Indicatif|Позывной|Çağrı kodu|Позивний|呼号
+p_note|About this character|Über diesen Charakter|Sobre este personaje|À propos du personnage|О персонаже|Bu karakter hakkında|Про персонажа|关于此角色
+officers|Characters|Charaktere|Personajes|Personnages|Персонажи|Karakterler|Персонажі|角色
+officers_info|Each character has a career of their own: rank, money, reputation, weapons, uniform and figures. You change off duty.|Jeder Charakter hat seine eigene Laufbahn: Rang, Geld, Ansehen, Waffen, Uniform und Statistik. Wechseln geht ausser Dienst.|Cada personaje tiene su propia carrera: rango, dinero, reputación, armas, uniforme y estadísticas. Se cambia fuera de servicio.|Chaque personnage a sa propre carrière : grade, argent, réputation, armes, uniforme et statistiques. On change hors service.|У каждого персонажа своя карьера: звание, деньги, репутация, оружие, форма и статистика. Смена вне службы.|Her karakterin kendi kariyeri vardır: rütbe, para, itibar, silah, üniforma ve istatistik. Görev dışında değiştirilir.|Кожен персонаж має власну кар'єру: звання, гроші, репутацію, зброю, форму та статистику. Зміна поза службою.|每个角色都有自己的生涯：警衔、金钱、声誉、武器、制服和统计。下班后才能切换。
+new_officer|New character|Neuer Charakter|Nuevo personaje|Nouveau personnage|Новый персонаж|Yeni karakter|Новий персонаж|新建角色
+play_officer|Play this character|Diesen Charakter spielen|Jugar con este personaje|Jouer ce personnage|Играть этим персонажем|Bu karakterle oyna|Грати цим персонажем|使用此角色
+playing|Active|Aktiv|Activo|Actif|Активен|Etkin|Активний|使用中
+edit|Edit|Bearbeiten|Editar|Modifier|Изменить|Düzenle|Змінити|编辑
+new_portrait|Portrait from the game|Porträt aus dem Spiel|Retrato del juego|Portrait depuis le jeu|Портрет из игры|Oyundan portre|Портрет із гри|从游戏拍摄头像
+off_duty_only|Go off duty first, then you can change.|Beende zuerst den Dienst, dann kannst du wechseln.|Termina el servicio para poder cambiar.|Quittez d'abord le service pour changer.|Сначала закончите службу.|Değiştirmek için önce görevi bitirin.|Спершу завершіть службу.|请先下班再切换。
+sure_officer|Delete this character and the whole career for good?|Diesen Charakter mit der ganzen Laufbahn endgültig löschen?|¿Eliminar este personaje y toda su carrera?|Supprimer ce personnage et toute sa carrière ?|Удалить персонажа и всю его карьеру?|Bu karakter ve tüm kariyeri silinsin mi?|Видалити персонажа та всю його кар'єру?|确定永久删除此角色及其全部生涯？
+uniform|Uniform|Uniform|Uniforme|Uniforme|Форма|Üniforma|Форма|制服
+career|Career|Laufbahn|Carrera|Carrière|Карьера|Kariyer|Кар'єра|生涯
+shifts|Shifts|Schichten|Turnos|Services|Смены|Vardiyalar|Зміни|班次
+everybody|All characters|Alle Charaktere|Todos los personajes|Tous les personnages|Все персонажи|Tüm karakterler|Усі персонажі|所有角色
+hours|{1} h {2} min|{1} Std. {2} Min.|{1} h {2} min|{1} h {2} min|{1} ч {2} мин|{1} sa {2} dk|{1} год {2} хв|{1} 小时 {2} 分
+l_shifts|Shifts|Schichten|Turnos|Services|Смены|Vardiyalar|Зміни|班次
+l_secs|Time on duty|Dienstzeit|Tiempo de servicio|Temps de service|Время службы|Görev süresi|Час служби|执勤时间
+l_calls|Calls|Einsätze|Avisos|Interventions|Вызовы|Çağrılar|Виклики|出警
+l_arrests|Arrests|Festnahmen|Arrestos|Arrestations|Аресты|Tutuklamalar|Арешти|逮捕
+l_citations|Citations|Bussen|Multas|Contraventions|Штрафы|Cezalar|Штрафи|罚单
+l_warnings|Warnings|Verwarnungen|Advertencias|Avertissements|Предупреждения|Uyarılar|Попередження|警告
+l_pursuits|Pursuits|Verfolgungen|Persecuciones|Poursuites|Погони|Takipler|Погоні|追捕
+l_shootouts|Shootouts secured|Schiessereien gesichert|Tiroteos controlados|Fusillades sécurisées|Перестрелки|Güvenceye alınan çatışmalar|Перестрілки|已控制枪战
+l_evidence|Evidence handed in|Beweise abgegeben|Pruebas entregadas|Preuves déposées|Сдано улик|Teslim edilen deliller|Здано доказів|已上交证据
+l_won|Cases won|Fälle gewonnen|Casos ganados|Affaires gagnées|Дел выиграно|Kazanılan davalar|Виграно справ|胜诉
+l_lost|Cases lost|Fälle verloren|Casos perdidos|Affaires perdues|Дел проиграно|Kaybedilen davalar|Програно справ|败诉
+l_force|Serious misconduct|Schwere Verfehlungen|Faltas graves|Fautes graves|Грубые нарушения|Ağır ihlaller|Грубі порушення|严重违规
+l_earned|Money earned|Verdientes Geld|Dinero ganado|Argent gagné|Заработано|Kazanılan para|Зароблено|已赚金钱
+l_best_shift|Best shift|Beste Schicht|Mejor turno|Meilleur service|Лучшая смена|En iyi vardiya|Найкраща зміна|最佳班次
 phone|Phone or tablet|Handy oder Tablet|Móvil o tableta|Téléphone ou tablette|Телефон или планшет|Telefon veya tablet|Телефон або планшет|手机或平板
 phone_info|Opens this page to your home network. Other devices need the PIN. Windows may ask once whether the game may use the network.|Öffnet diese Seite für dein Heimnetz. Andere Geräte brauchen die PIN. Windows fragt vielleicht einmal, ob das Spiel ins Netz darf.|Abre esta página a tu red doméstica. Otros dispositivos necesitan el PIN. Windows puede preguntar una vez si el juego puede usar la red.|Ouvre cette page à votre réseau domestique. Les autres appareils ont besoin du code PIN. Windows peut demander une fois si le jeu peut utiliser le réseau.|Открывает страницу для домашней сети. Другим устройствам нужен PIN. Windows может один раз спросить разрешение для игры.|Bu sayfayı ev ağınıza açar. Diğer cihazlar PIN ister. Windows bir kez oyunun ağı kullanmasına izin verilsin mi diye sorabilir.|Відкриває сторінку для домашньої мережі. Іншим пристроям потрібен PIN. Windows може один раз запитати дозвіл для гри.|向家庭网络开放此页面。其他设备需要 PIN。Windows 可能会询问一次是否允许游戏使用网络。
 health|Mod and interfaces|Mod und Schnittstellen|Mod e interfaces|Mod et interfaces|Мод и интерфейсы|Mod ve arayüzler|Мод та інтерфейси|模组与接口

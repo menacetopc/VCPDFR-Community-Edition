@@ -74,6 +74,12 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - Too little evidence for the crime: no charges and no reward, not even for the arrest. The same when the car burns with the evidence
 - After a shooting: secure weapons and cartridge cases at numbered markers and take a photo of the scene
 
+### Characters
+
+- Up to eight officers with name, badge, callsign and portrait
+- Each has a career of their own: rank, money, reputation, weapons, uniform and military service
+- Figures for their whole life, from arrests to cases won
+
 ### Police computer (MDT)
 
 - A web page beside the game: second screen, phone or tablet, in eight languages

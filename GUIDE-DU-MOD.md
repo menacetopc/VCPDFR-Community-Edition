@@ -81,6 +81,7 @@ Tous ces dossiers sont dans `scripts/lib/vcpdfr/`.
 | `search` | Fouille des personnes, des corps et des voitures, à la place du looting du jeu |
 | `downed` | Menotter une personne à terre après un combat, morte ou assommée |
 | `sdk`, `plugins`, `plugin_world` | Base pour les plugins d'autres auteurs |
+| `characters` | Personnages : chacun sa carrière et ses statistiques |
 | `mdt` | Ordinateur de police dans le navigateur |
 | `prosecutor` | Parquet : poursuites et prime selon les preuves |
 | `evidence` | Preuves : sac à dos, coffre, commissariat |

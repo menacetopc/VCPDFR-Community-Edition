@@ -101,6 +101,7 @@ VISE gives a script eight tick routines. Two are there for `GameFiber.StartNew`,
 | Name | Does |
 | --- | --- |
 | `IsPlayerOnDuty()`, `GetPlayerRank()`, `GetPlayerExperience()` | the officer |
+| `GetPlayerName()`, `GetCurrentOfficer()` | the character: `id`, `name`, `badge`, `callsign`, `rank`, `xp`, `figures` |
 | `AddExperience(points, reason)` | up to 500 at a time, the pay follows |
 | `GetVersion()`, `IsVersionAtLeast("1.2.0")` | the version of VCPDFR |
 | `RegisterCallout(class)`, `UnregisterCallout(class)` | may be called again on every start of the shift |
@@ -130,6 +131,7 @@ There is one stop or pursuit at a time.
 | `OnPursuitStarted`, `OnPursuitEnded` | the pursuit |
 | `OnPedArrested`, `OnPedFrisked`, `OnPedPresentedId` | person and persona. The person is `nil` when it is not the one of the current stop |
 | `OnEvidenceDelivered` | how many pieces |
+| `OnOfficerChanged` | the new character, as `GetCurrentOfficer` |
 | `OnVerdict` | `Name`, `Result` (`charged`, `part`, `dismissed`), `Charges` |
 
 ## World, people and cars

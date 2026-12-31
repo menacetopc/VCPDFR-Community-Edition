@@ -56,6 +56,13 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] The phone can open it with the PIN
 - [ ] The game runs as smoothly as before with the page open
 
+## Characters
+
+- [ ] The career so far belongs to the first character
+- [ ] Create, name and choose a second one: starts as Cadet with $750 and the standard uniform
+- [ ] Back to the first: rank, money, weapons and uniform are as before, also after a restart
+- [ ] The portrait is a real picture
+
 ## Plugins
 
 - [ ] ExampleCallouts is found, its callout is offered, chase and end work

@@ -7,6 +7,7 @@ A web page that belongs to your game: on the second screen, in a window beside t
 | Page | What it does |
 | --- | --- |
 | Overview | the call on offer with Accept and Decline, the current call, the driver license and the car of the person you stopped, quick actions |
+| Characters | your officers, each with name, badge, portrait, career and figures. Create, change and choose them here |
 | Calls | every call with place, result and what happened during it |
 | Lookup | everybody whose papers you checked and every car whose plate was run, with record and history. Asks dispatch for a plate you see on the road |
 | Plate reader | reads the cars around you while you drive and speaks up for stolen cars and wanted owners |
@@ -15,11 +16,22 @@ A web page that belongs to your game: on the second screen, in a window beside t
 | Reports | incident, arrest, citation, traffic stop, search, impound, accident, death, patrol. What the game knows is filled in. Kinds of your own with your own fields |
 | Radio | all pages of the radio in the game, with the same rules |
 | Notes, Statistics, Radio codes | notes, all your shifts, the 10-codes |
-| Settings | your officer, phone access, state of the plugins |
+| Settings | phone access, state of the plugins |
 
 The page speaks the language of the mod. An arrest report for a case earns a little experience, once per case.
 
 The page knows only what you found out: a name appears after the ID check, a car after its plate was run.
+
+## Characters
+
+Up to eight officers, each with a career of their own: rank, experience, money, reputation, weapons, uniform, military service and figures for their whole life. What you played before belongs to the first one.
+
+- **Change** in the police computer or in the radio under "Duty and equipment", "Characters". Only off duty, without prisoners and with all evidence handed in.
+- **Name, badge, callsign and a note** are written in the police computer.
+- **Portrait:** stand in front of the camera in the game and press "Portrait from the game".
+- **Shared by all:** the patrol cars of the garage, your settings, and the files of people and cars.
+
+The body in the game stays the one of Jason or Lucia. A character changes the uniform, not the face.
 
 ## On the phone or tablet
 
@@ -52,7 +64,7 @@ How it works inside: the script `radio/mdt.luau` sends facts to the plugin `vcpd
 | --- | --- |
 | `GET /api/news?rev=&boot=` | everything that changed since `rev` |
 | `POST /api/do` `{ id, value, page }` | an order for the game |
-| `POST /api/save` `{ into, id, value, filed }` | saves a report, note, report type or the officer |
+| `POST /api/save` `{ into, id, value, filed }` | saves a report, note or report type |
 | `POST /api/delete` `{ into, id }` | deletes one of those |
 | `GET /items/x.png`, `/photos/x.jpg` | pictures |
 

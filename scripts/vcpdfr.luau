@@ -2334,7 +2334,7 @@ local function set_duty(me: string, on: boolean)
         if V.duty_mode == "swat" then
             banner("EN SERVICE SWAT", "Appels a haut risque. Kit NOOSE a l'armurerie, vehicules SWAT au garage.", 4)
         else
-            banner("EN SERVICE", rank .. ", vous etes en patrouille. Sante, protection et munitions reapprovisionnees.", 3)
+            banner("EN SERVICE", rank .. " " .. (string.match(V.officer.name, "(%S+)$") or "") .. ", vous etes en patrouille. Sante, protection et munitions reapprovisionnees.", 3)
         end
         V.say({ "j_on_duty", "on_duty" })
     else
@@ -3270,6 +3270,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
     action = function(id: string, value: any, me: string): string?
         if string.sub(id, 1, 4) == "mil_" then return V.mil_action(id, value, me) end
         if id == "custom" then return V.custom_action(value, me) end
+        if id == "officer" or id == "officer_new" then return V.officer_action(id, value) end
         local mine, note = V.central_action(id, value, me)
         if mine then return note end
         if id=="roadblock" or id=="roadblock_clear" or id=="air" or id=="dismiss_units" or id=="availability" or id=="read_transmission" then return V.extra_radio_action(id,value,me)
@@ -4256,11 +4257,16 @@ local plugin_kit = { C = C, V = V, log = log, hint = hint, call = call, valid = 
     on_duty = function() return on_duty end, stop = function() return stop end, offer = function() return offer end, prisoners = function() return prisoners end }
 require("vcpdfr/technique/plugins")(plugin_kit)
 require("vcpdfr/technique/plugin_world")(plugin_kit)
+-- Several officers, each with a career: lib/vcpdfr/carriere/characters.luau
+require("vcpdfr/carriere/characters")({ C = C, V = V, log = log, hint = hint, pick = pick, rand_int = rand_int, xp = function() return xp end,
+    rank = function() return (rank_of(xp)) end, rank_of = function(n: number) return (rank_of(n)) end, on_duty = function() return on_duty end, prisoners = function() return prisoners end,
+    set_career = function(c: any) xp, arrests, citations, pursuits_won = c.xp, c.arrests, c.citations, c.pursuits_won end })
 -- VISE allows eight tick routines. Ours share four; the others belong to modules and plugins, so nothing of theirs can stop us.
 vise.on_tick(MT.watch("military", function(dt: number)
     V.mil_tick(dt)
     V.update_api(dt)
     if V.update_mdt ~= nil then V.update_mdt(V.tick_me, dt) end
+    V.update_officers(dt)
 end))
 vise.on_tick(MT.watch("custom", function(dt: number)
     V.custom_tick(V.tick_me, dt)
