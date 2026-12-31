@@ -3101,7 +3101,7 @@ C.STAGE_NEXT = {
 }
 
 -- Searching people, bodies and cars, with the finds as pictures; on duty instead of the game's looting: lib/vcpdfr/controles/search.luau
-require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, rand = rand, now_s = now_s,
+require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, rand = rand,
     dist_between = dist_between, vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, player_ped = player_ped,
     stop = function() return stop end, show_hud = function() return show_hud end,
     free = function() -- nothing else is going on: a passer-by may be stopped

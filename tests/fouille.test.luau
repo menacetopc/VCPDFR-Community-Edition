@@ -3,7 +3,7 @@
 local T = require("vise_test")
 
 local function world()
-    local w: any = { at = { me = { 0, 0 }, ped = { 0, 1.5 }, car = { 1, 1 } }, dead = {}, cars = {}, calls = {}, hints = {}, peds = {}, now = 0, seed = 3 }
+    local w: any = { at = { me = { 0, 0 }, ped = { 0, 1.5 }, car = { 1, 1 } }, dead = {}, cars = {}, calls = {}, hints = {}, peds = {}, seed = 3 }
     local C: any = { ANIMAL_MODELS = { ["AB"] = true }, CONTROLS = {} }
     local V: any = { pad = true, nearby_peds = function() return table.clone(w.peds) end, ai = function(_, n) table.insert(w.calls, { n }) return true end,
         pad_plain = function() return w.press == true end }
@@ -24,10 +24,10 @@ local function world()
         dist_between = function(a, b) local p, q = w.at[a], w.at[b]; return math.sqrt((p[1] - q[1]) ^ 2 + (p[2] - q[2]) ^ 2) end,
         vehicle_of = function(h) return w.cars[h] end, is_dead = function(h) return w.dead[h] == true end, is_cop_quiet = function(h) return h == "cop" end,
         player_ped = function() return "me" end, stop = function() return w.stop end, show_hud = function() return true end,
-        free = function() return w.busy ~= true end, taken = function() return false end, now_s = function() return w.now end,
+        free = function() return w.busy ~= true end, taken = function() return false end,
         rand = function() w.seed = (w.seed * 16807) % 2147483647; return (w.seed - 1) / 2147483646 end }
     require("vcpdfr/controles/search")(M)
-    function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do w.now += 0.05; V.update_search("me", 0.05) end end
+    function w.run(s) for _ = 1, math.ceil(s / 0.05 - 0.001) do V.update_search("me", 0.05) end end
     function w.count(name, what) local n = 0; for _, c in w.calls do if c[1] == name and (what == nil or c[4] == what) then n += 1 end end; return n end
     return w, V, C
 end
@@ -78,16 +78,16 @@ T.test("fouille: personne controlee, appui court pour parler, long pour fouiller
     T.equal(V.y_button(), nil)
     w.press = false
     T.pad_release("Y"); T.wait(0)
-    w.now += 0.1
+    w.run(0.1)
     T.equal(V.y_button(), "talk")
     T.equal(V.y_button(), nil)
     w.press = true
     T.pad_hold("Y"); T.wait(0)
     T.equal(V.y_button(), nil)
     w.press = false
-    w.now += 0.2
+    w.run(0.2)
     T.equal(V.y_button(), nil)
-    w.now += 0.2
+    w.run(0.2)
     T.equal(V.y_button(), "search")
     T.pad_release("Y"); T.wait(0)
     T.truthy(V.search_begin("me"))

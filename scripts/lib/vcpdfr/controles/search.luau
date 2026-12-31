@@ -264,10 +264,11 @@ return function(M: any)
     -- ---------------------------------------------------------------------
     -- Y: "talk", "search" or nothing. Next to a stopped person the length of the press decides.
     -- ---------------------------------------------------------------------
+    local clock = 0.0 -- seconds of the ticks on duty
     local down_at: number? = nil
     local asked = -math.huge
     function V.y_button(): string?
-        local now = M.now_s()
+        local now = clock
         if now - asked > 0.3 then down_at = nil end -- a menu was open in between
         asked = now
         if V.pad_plain("Y") then
@@ -291,6 +292,7 @@ return function(M: any)
     local wait = 0.0
     -- every tick on duty
     function V.update_search(me: string, dt: number)
+        clock += dt
         wait -= dt
         if wait <= 0 then
             wait = C.SEARCH_LOOK_S
