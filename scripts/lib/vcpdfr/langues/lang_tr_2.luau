@@ -1,5 +1,11 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vol a main armee"] = "Silahlı soygun",
+        ["vol a main armee confirme. un suspect a pris la fuite en voiture."] = "Silahlı soygun doğrulandı. Bir şüpheli araçla kaçtı.",
+        ["vole"] = "ÇALINTI",
+        ["voleur"] = "HIRSIZ",
+        ["vom feuer vf5"] = "Vom Feuer VF5",
+        ["vos menaces ne changent rien. la cible est choisie."] = "Tehditleriniz hiçbir şeyi değiştirmez. Hedef belli.",
         ["vos positions, garage automobile, gares, teleportation."] = "Konumların, garaj, karakollar, ışınlanma.",
         ["votre appareil arrive"] = "Uçağın geliyor",
         ["votre grade : "] = "Rütben: ",
@@ -46,6 +52,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Artık memursun. Görev bitene kadar oyunu kaydetme.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Üsse çok yakınsınız. Kürek çekip uzaklaşın.",
         ["vous l'avez vu vous-meme. +"] = "Kendin gördün. +",
+        ["vous lachez le bras du detenu."] = "Tutukluyu bırakıyorsunuz.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Nakil bekleyen tutuklun yok.",
         ["vous n'avez pas de collegue pour le moment."] = "Şu an ortağın yok.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Görevde değilsin. Önce göreve başla (",

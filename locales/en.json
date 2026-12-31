@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "Left / right: choose another piece of your department.",
   "Les tenues de votre service.": "The uniforms of your department.",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT duty: from the rank of {1} in this department. {2} XP to go.",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT duty is now open to you in this department."
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT duty is now open to you in this department.",
+  "Tenir le detenu par le bras": "Hold the prisoner's arm",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "They walk beside you. Once more to let go.",
+  "Vous lachez le bras du detenu.": "You let go of the prisoner.",
+  "Aucun detenu menotte pres de vous.": "No cuffed prisoner near you.",
+  "Impossible ici : le detenu vous suit.": "Not possible here: the prisoner follows you.",
+  "Vous tenez {1} par le bras.": "You hold {1} by the arm."
 }

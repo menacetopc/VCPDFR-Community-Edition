@@ -1,5 +1,13 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["walk up and talk to the driver"] = "Walk up and talk to the driver",
+        ["walk up and talk."] = "Walk up and talk.",
+        ["walk up, then walk away: runs on foot."] = "Walk up, then walk away: runs on foot.",
+        ["waning sands patrol"] = "Waning Sands Patrol",
+        ["waouh. salut."] = "Whoa. Hi there.",
+        ["was i speeding?"] = "Was I speeding?",
+        ["watson bay patrol"] = "Watson Bay Patrol",
+        ["watson bay patrol 2"] = "Watson Bay Patrol 2",
         ["weapon request rejected"] = "weapon request rejected",
         ["weapon request timed out"] = "weapon request timed out",
         ["weapon unavailable"] = "weapon unavailable",

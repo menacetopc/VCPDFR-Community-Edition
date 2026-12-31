@@ -1,5 +1,13 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["y a-t-il quelque chose d'illegal dans la voiture ?"] = "车内有违法行为吗?",
+        ["y a-t-il quelque chose d'illegal sur vous ?"] = "你有什么违法行为吗?",
+        ["y a-t-il un probleme ?"] = "有问题吗?",
+        ["yeah, it's mine."] = "是的,它是我的。",
+        ["yeah... i know, i messed up."] = "是的...我知道,我搞砸了。",
+        ["yellow"] = "黄色",
+        ["yes ! j'ai un helico de l'armee ! trop facile !"] = "耶！我搞到军用直升机了！太简单了！",
+        ["yes, i've had it for years."] = "是的,我已经拥有它很多年了。",
         ["yes, it's mine."] = "是的,它是我的。",
         ["yes. the registration is in the glove box."] = "是的。行驶证在手套箱里。",
         ["you took too long. call reassigned to another unit."] = "你花了太长时间。警情已重新分配给另一个单位。",

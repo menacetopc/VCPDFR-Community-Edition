@@ -110,3 +110,13 @@ T.test("transport: il attend la fin des menottes", function()
     w.run(80)
     T.equal(w.booked, 1)
 end)
+
+T.test("transport: l'agent le tient par le bras jusqu'au fourgon, puis le lache pour monter", function()
+    local w, V = world()
+    local held, order = false, {}
+    V.escort_start = function(leader, person) held = true; table.insert(order, leader .. " tient " .. person) end
+    V.escort_stop = function() if held then table.insert(order, "lache " .. tostring(w.inside.p)) end held = false end
+    V.escort_holds = function() if held then w.goal.p = nil; w.at.p = { w.at.cop[1] + 0.6, w.at.cop[2] } end return held end
+    w.run(90)
+    T.equal({ order[1], order[2], #order, w.booked, w.left[3] }, { "cop tient p", "lache nil", 2, 1, "p" } :: any)
+end)

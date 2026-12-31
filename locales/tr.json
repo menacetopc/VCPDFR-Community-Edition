@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "Sol / sağ: biriminizin başka bir parçasını seçin.",
   "Les tenues de votre service.": "Biriminizin üniformaları.",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT görevi: bu birimde {1} rütbesinden itibaren. {2} XP kaldı.",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT görevi bu birimde artık size açık."
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "SWAT görevi bu birimde artık size açık.",
+  "Tenir le detenu par le bras": "Tutukluyu kolundan tut",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "Yanınızda yürür. Bırakmak için tekrar seçin.",
+  "Vous lachez le bras du detenu.": "Tutukluyu bırakıyorsunuz.",
+  "Aucun detenu menotte pres de vous.": "Yakınınızda kelepçeli tutuklu yok.",
+  "Impossible ici : le detenu vous suit.": "Burada olmaz: tutuklu sizi takip eder.",
+  "Vous tenez {1} par le bras.": "{1} kolundan tutuluyor."
 }

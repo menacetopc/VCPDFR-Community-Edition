@@ -1,5 +1,12 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["reequiper"] = "Вдягти знову",
+        ["reequiper la tenue"] = "Вдягти форму знову",
+        ["refuser"] = "Відмовитися",
+        ["refuser l'appel"] = "Відхилити виклик",
+        ["refuser l'appel en attente"] = "Відхилити виклик в очікуванні",
+        ["refuser la mission"] = "Відмовитися від завдання",
+        ["refuser un appel"] = "Відхилити виклик",
         ["regardez bien par le hublot, pilote. c'est l'histoire."] = "Дивіться уважно у вікно, пілоте. Це історія.",
         ["regardez la chaussee, les gens conduisent comme si c'etait une piste de course."] = "Стежте за дорогою, тут їздять як на перегонах.",
         ["regardez sauve. en service, vous obtenez desormais exactement ce look (jusqu'au redemarrage du jeu)."] = "Вигляд збережено. На службі ви матимете саме такий вигляд (до перезапуску гри).",
@@ -267,6 +274,7 @@ return {
         ["temoin : le conducteur sentait l'alcool."] = "Свідок: від водія пахло алкоголем.",
         ["temps de service"] = "Час служби",
         ["tenez le pistolet. non verifie : peut planter."] = "Тримати пістолет. Не перевірено: можливий виліт.",
+        ["tenir le detenu par le bras"] = "Вести затриманого під руку",
         ["tenue complete"] = "Уся форма",
         ["tenue d'origine indisponible. utilisez un vestiaire pour vous changer."] = "Не вдалося повернути ваш одяг. Перевдягніться біля шафи або в магазині одягу.",
         ["tenue noose equipee."] = "Форму NOOSE вдягнуто.",
@@ -636,6 +644,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Тепер ви офіцер. Не зберігайте гру, поки не закінчите службу.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Ви надто близько до бази. Гребіть звідси.",
         ["vous l'avez vu vous-meme. +"] = "Ви бачили це самі. +",
+        ["vous lachez le bras du detenu."] = "Ви відпускаєте затриманого.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Ніхто із затриманих не чекає на транспорт.",
         ["vous n'avez pas de collegue pour le moment."] = "Зараз у вас немає напарника.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Ви не на службі. Спершу почніть службу (",

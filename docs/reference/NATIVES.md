@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Game functions
 
-237 functions of the game and of VISE that VCPDFR calls. The signature is the one of `vise.native.call`: `h` entity handle, `i32`/`u32`/`u64` whole numbers, `f32` decimal number, `b` yes or no, `v3` position, `buf` memory; after `->` what comes back.
+240 functions of the game and of VISE that VCPDFR calls. The signature is the one of `vise.native.call`: `h` entity handle, `i32`/`u32`/`u64` whole numbers, `f32` decimal number, `b` yes or no, `v3` position, `buf` memory; after `->` what comes back.
 
 ## CAMERA
 
@@ -29,15 +29,16 @@
 
 | Function | Signature | Used in |
 | --- | --- | --- |
-| `ENTITY::ATTACH_ENTITY_TO_ENTITY` | `h,h,i32,v3,v3,b,b,b,b,i32->` | `controles/evidence.luau` |
-| `ENTITY::DETACH_ENTITY` | `h,b,b->` | `technique/native.luau` |
+| `ENTITY::ATTACH_ENTITY_TO_ENTITY` | `h,h,i32,v3,v3,b,b,b,b,i32->` | `controles/escort.luau`, `controles/evidence.luau` |
+| `ENTITY::DETACH_ENTITY` | `h,b,b->` | `controles/escort.luau`, `technique/native.luau` |
 | `ENTITY::DOES_ENTITY_EXIST` | `h->b` | `carriere/uniform.luau`, `suspects/traffic.luau`, `vcpdfr.luau`, `vcpdfr_core/group.rs` and 3 more |
 | `ENTITY::FREEZE_ENTITY_POSITION` | `h,b->` | `carriere/officer.luau`, `carriere/uniform.luau`, `garage/showroom.luau`, `militaire/acteurs.luau` and 13 more |
 | `ENTITY::GET_ENTITY_ALPHA` | `h->i32` | `missions/shootout.luau` |
+| `ENTITY::GET_ENTITY_ANIM_CURRENT_TIME` | `h,u32,u32->f32` | `controles/escort.luau` |
 | `ENTITY::GET_ENTITY_BONE_INDEX_BY_NAME` | `h,u32->i32` | `controles/command.luau`, `controles/downed.luau`, `controles/evidence.luau` |
 | `ENTITY::GET_ENTITY_COORDS` | `h,b->v3` | `carriere/uniform.luau`, `technique/native.luau`, `vcpdfr.luau`, `vcpdfr_core/backup.rs` and 4 more |
 | `ENTITY::GET_ENTITY_FORWARD_VECTOR` | `h->v3` | `affichage/markers.luau`, `carriere/locker.luau`, `carriere/uniform.luau`, `controles/bord_de_route.luau` and 25 more |
-| `ENTITY::GET_ENTITY_HEADING` | `h->f32` | `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau`, `technique/plugin_world.luau` |
+| `ENTITY::GET_ENTITY_HEADING` | `h->f32` | `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` and 1 more |
 | `ENTITY::GET_ENTITY_HEALTH` | `h->i32` | `carriere/locker.luau`, `militaire/armement.luau`, `missions/shootout.luau`, `radio/central.luau` and 3 more |
 | `ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND` | `h,b->f32` | `militaire/service.luau` |
 | `ENTITY::GET_ENTITY_MAX_HEALTH` | `h->i32` | `carriere/locker.luau`, `controles/downed.luau`, `missions/scene.luau`, `radio/central.luau` and 2 more |
@@ -47,16 +48,17 @@
 | `ENTITY::GET_ENTITY_VELOCITY` | `h,i32->v3` | `militaire/acteurs.luau` |
 | `ENTITY::GET_WORLD_POSITION_OF_ENTITY_BONE` | `h,i32->v3` | `controles/command.luau`, `controles/downed.luau`, `controles/evidence.luau` |
 | `ENTITY::HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY` | `h,h,b,b->b` | `militaire/armement.luau` |
-| `ENTITY::HAS_ENTITY_CLEAR_LOS_TO_COORD` | `h,v3,b,b->b` | `militaire/service.luau`, `missions/shootout.luau` |
+| `ENTITY::HAS_ENTITY_CLEAR_LOS_TO_COORD` | `h,v3,b,b->b` | `controles/escort.luau`, `militaire/service.luau`, `missions/shootout.luau` |
+| `ENTITY::IS_ENTITY_ATTACHED_TO_ENTITY` | `h,h->b` | `controles/escort.luau` |
 | `ENTITY::IS_ENTITY_A_MISSION_ENTITY` | `h->b` | `renforts/backup.luau` |
 | `ENTITY::IS_ENTITY_DEAD` | `h->b` | `controles/evidence.luau`, `militaire/acteurs.luau` |
-| `ENTITY::IS_ENTITY_PLAYING_ANIM` | `h,u32,u32,i32->b` | `controles/command.luau`, `controles/downed.luau` |
+| `ENTITY::IS_ENTITY_PLAYING_ANIM` | `h,u32,u32,i32->b` | `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` |
 | `ENTITY::IS_ENTITY_VISIBLE` | `h->b` | `missions/shootout.luau` |
 | `ENTITY::SET_ENTITY_ALPHA` | `h,i32,b->` | `renforts/parked_support.luau`, `suspects/suspect.luau` |
 | `ENTITY::SET_ENTITY_AS_MISSION_ENTITY` | `h,b,b->` | `carriere/officer.luau`, `carriere/uniform.luau`, `controles/downed.luau`, `garage/showroom.luau` and 18 more |
 | `ENTITY::SET_ENTITY_AS_NO_LONGER_NEEDED` | `buf->` | `missions/scene.luau`, `renforts/backup.luau`, `renforts/group.luau`, `renforts/partner.luau` and 2 more |
 | `ENTITY::SET_ENTITY_COLLISION` | `h,b,b,b->` | `carriere/officer.luau`, `carriere/uniform.luau`, `controles/evidence.luau`, `garage/showroom.luau` and 3 more |
-| `ENTITY::SET_ENTITY_COORDS_NO_OFFSET` | `h,v3,b,b,b,f32->` | `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau`, `garage/showroom.luau` and 13 more |
+| `ENTITY::SET_ENTITY_COORDS_NO_OFFSET` | `h,v3,b,b,b,f32->` | `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` and 14 more |
 | `ENTITY::SET_ENTITY_HEADING` | `h,f32->` | `carriere/locker.luau`, `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau` and 14 more |
 | `ENTITY::SET_ENTITY_HEALTH` | `h,i32,u64,u64,b,b->` | `carriere/locker.luau`, `controles/downed.luau`, `missions/scene.luau`, `vcpdfr.luau` and 1 more |
 | `ENTITY::SET_ENTITY_INVINCIBLE` | `h,b->` | `gyrophares/lights.luau`, `militaire/armement.luau`, `missions/scene.luau`, `renforts/backup.luau` and 2 more |
@@ -178,7 +180,7 @@
 | `PED::IS_PED_MALE` | `h->b` | `carriere/locker.luau`, `carriere/uniform.luau`, `controles/command.luau` |
 | `PED::IS_PED_ON_FOOT` | `h->b` | `suspects/foot.luau` |
 | `PED::IS_PED_PERFORMING_MELEE_ACTION` | `h->b` | `carriere/uniform.luau` |
-| `PED::IS_PED_RAGDOLL` | `h->b` | `controles/downed.luau`, `missions/shootout.luau`, `suspects/foot.luau` |
+| `PED::IS_PED_RAGDOLL` | `h->b` | `controles/downed.luau`, `controles/escort.luau`, `missions/shootout.luau`, `suspects/foot.luau` |
 | `PED::IS_PED_SHOOTING` | `h->b` | `carriere/uniform.luau`, `militaire/armement.luau`, `renforts/group.luau`, `vcpdfr.luau` |
 | `PED::REMOVE_PED_FROM_GROUP` | `h->` | `renforts/group.luau` |
 | `PED::REMOVE_RELATIONSHIP_GROUP` | `u32->` | `missions/shootout.luau` |
@@ -229,10 +231,10 @@
 
 | Function | Signature | Used in |
 | --- | --- | --- |
-| `STREAMING::DOES_ANIM_DICT_EXIST` | `u32->b` | `controles/command.luau` |
-| `STREAMING::HAS_ANIM_DICT_LOADED` | `u32->b` | `controles/command.luau`, `controles/downed.luau` |
+| `STREAMING::DOES_ANIM_DICT_EXIST` | `u32->b` | `controles/command.luau`, `controles/escort.luau` |
+| `STREAMING::HAS_ANIM_DICT_LOADED` | `u32->b` | `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` |
 | `STREAMING::HAS_MODEL_LOADED` | `u64->b` | `controles/evidence.luau`, `garage/showroom.luau`, `militaire/acteurs.luau`, `missions/scene.luau` and 7 more |
-| `STREAMING::REQUEST_ANIM_DICT` | `u32->` | `controles/command.luau`, `controles/downed.luau` |
+| `STREAMING::REQUEST_ANIM_DICT` | `u32->` | `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` |
 | `STREAMING::REQUEST_COLLISION_AT_COORD` | `v3->` | `missions/scene.luau`, `missions/shootout.luau`, `renforts/backup.luau`, `renforts/roadblock.luau` and 3 more |
 | `STREAMING::REQUEST_MODEL` | `u64->` | `controles/evidence.luau`, `garage/showroom.luau`, `militaire/acteurs.luau`, `missions/scene.luau` and 7 more |
 | `STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED` | `u64->` | `garage/showroom.luau`, `militaire/acteurs.luau`, `missions/scene.luau`, `missions/shootout.luau` and 6 more |
@@ -245,8 +247,9 @@
 | `TASK::CLEAR_PED_TASKS` | `h,b->` | `controles/downed.luau`, `controles/evidence.luau`, `controles/interactions.luau`, `controles/search.luau` and 7 more |
 | `TASK::CLEAR_PED_TASKS_IMMEDIATELY` | `h,b,b->` | `carriere/officer.luau`, `controles/command.luau`, `controles/downed.luau`, `militaire/service.luau` and 10 more |
 | `TASK::IS_PED_IN_WRITHE` | `h->b` | `missions/shootout.luau` |
-| `TASK::PLAY_ENTITY_SCRIPTED_ANIM` | `h,sbuf->` | `controles/command.luau`, `controles/downed.luau` |
+| `TASK::PLAY_ENTITY_SCRIPTED_ANIM` | `h,sbuf->` | `controles/command.luau`, `controles/downed.luau`, `controles/escort.luau` |
 | `TASK::SET_PED_DESIRED_MOVE_BLEND_RATIO` | `h,f32->` | `suspects/foot.luau` |
+| `TASK::STOP_ANIM_TASK` | `h,u32,u32,f32->` | `controles/escort.luau` |
 | `TASK::TASK_COMBAT_PED` | `h,h,u32,i32,i32,i32->` | `missions/shootout.luau`, `suspects/armed.luau`, `technique/native.luau`, `technique/plugin_world.luau` |
 | `TASK::TASK_ENTER_VEHICLE` | `h,h,i32,i32,f32,i32->` | `missions/scene.luau`, `renforts/backup.luau`, `renforts/backup_crew.luau`, `technique/plugin_world.luau` and 2 more |
 | `TASK::TASK_FLEE_PED` | `h,h,i32,u64->` | `suspects/foot.luau`, `technique/plugin_world.luau` |
@@ -330,7 +333,7 @@
 | `WEAPON::GET_CURRENT_PED_WEAPON_ENTITY_INDEX` | `h,i32->h` | `carriere/modify.luau`, `technique/native.luau` |
 | `WEAPON::GET_PED_AMMO_TYPE_FROM_WEAPON` | `h,u32->u32` | `carriere/locker.luau`, `technique/native.luau`, `vcpdfr_core/locker.rs` |
 | `WEAPON::HAS_PED_GOT_WEAPON` | `h,u32,i32,b->b` | `technique/native.luau`, `vcpdfr_core/locker.rs` |
-| `WEAPON::IS_PED_ARMED` | `h,i32->b` | `controles/command.luau` |
+| `WEAPON::IS_PED_ARMED` | `h,i32->b` | `controles/command.luau`, `controles/escort.luau` |
 | `WEAPON::IS_PED_CARRYING_WEAPON` | `h,u32->b` | `technique/native.luau`, `vcpdfr_core/locker.rs` |
 | `WEAPON::SET_CURRENT_PED_WEAPON` | `h,u32,b,i32,b,b,i32->` | `controles/command.luau`, `controles/downed.luau`, `technique/native.luau` |
 | `WEAPON::SET_PED_AMMO_BY_TYPE` | `h,u32,i32,u32->` | `carriere/locker.luau`, `technique/native.luau`, `vcpdfr_core/locker.rs` |

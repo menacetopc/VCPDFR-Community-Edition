@@ -164,6 +164,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 - Patrol units, pursuit units and SWAT
 - Helicopter and roadblocks with spike strips *(experimental)*
 - Ambulance, tow truck and prisoner transport
+- The officer holds a prisoner by the arm on the way to the van. You can do the same, in the radio under the interactions *(experimental)*
 - Units that stay at the scene and follow you when it moves
 
 ### SWAT / NOOSE

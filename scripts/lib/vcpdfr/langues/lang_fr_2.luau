@@ -1,5 +1,9 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une liasse de cartes bancaires volees"] = "une liasse de cartes bancaires volées",
+        ["une lumiere verte s'allume. on vole droit !"] = "Une lumière verte s'allume. On vole droit !",
+        ["une patrouille est prise sous le feu de plusieurs suspects. portez assistance aux policiers pieges."] = "Une patrouille est prise sous le feu de plusieurs suspects. Portez assistance aux policiers piégés.",
+        ["une personne alcoolisee perturbe les passants."] = "Une personne alcoolisée perturbe les passants.",
         ["une personne armee en attaque une autre (5 s)"] = "Une personne armée en attaque une autre (5 s)",
         ["une personne armee m'attaque (5 s)"] = "Une personne armée m'attaque (5 s)",
         ["une personne au comportement suspect est signalee."] = "Une personne au comportement suspect est signalée.",
@@ -161,6 +165,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Vous incarnez maintenant l'agent. Ne sauvegardez pas la partie avant la fin de votre service.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Vous êtes trop près d'une base. Partez à la rame.",
         ["vous l'avez vu vous-meme. +"] = "Constaté par vous-même. +",
+        ["vous lachez le bras du detenu."] = "Vous lâchez le bras du détenu.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Vous n'avez aucun détenu en attente de transport.",
         ["vous n'avez pas de collegue pour le moment."] = "Vous n'avez pas d'équipier pour le moment.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Vous n'êtes pas en service. Prenez d'abord votre service (",

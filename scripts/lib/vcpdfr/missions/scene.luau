@@ -107,6 +107,7 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
     -- a truck had come, which hid that nothing was ever spawned). Nothing is towed / treated, the request can be made again.
     local function fail_unit(sc: any, u: any, text: string)
         log(string.format("scene: %s unit FAILED in phase '%s' after %.1f s: %s", u.role, tostring(u.phase), u.t, text))
+        if sc.prisoner ~= nil and V.escort_stop ~= nil then V.escort_stop(sc.prisoner) end
         end_unit(u, true)
         u.car, u.ped = nil, nil
         u.phase = "failed"
@@ -182,8 +183,8 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
         return if #free > 0 then free else list
     end
 
-    local function walk(ped: string, to: string)
-        call("TASK::TASK_GO_TO_ENTITY", "h,h,i32,f32,f32->", ped, to, 20000, 1.2, if dist_between(ped, to) > 8 then 2.0 else 1.2)
+    local function walk(ped: string, to: string, slow: boolean?)
+        call("TASK::TASK_GO_TO_ENTITY", "h,h,i32,f32,f32->", ped, to, 20000, 1.2, if not slow and dist_between(ped, to) > 8 then 2.0 else 1.2)
     end
 
     -- The officer gets out, fetches the prisoner, both walk to the van. The prisoner gets in, then the officer, and it leaves.
@@ -210,14 +211,18 @@ C.VAN_PARTS = { { 0xFDB508CB, 0xBF536A49 }, { 0x3F7F3587, 0x5264ED3A }, { 0xD418
             if again then walk(u.ped, p) end
             if dist_between(u.ped, p) < 2.5 or u.t > u.limit then
                 hint("OFFICIER", "Je les ai d'ici.", 4)
+                if V.escort_start ~= nil then V.escort_start(u.ped, p) end -- takes the arm (controles/escort.luau)
                 step("back", 10 + dist_between(p, u.car) / 1.0)
             end
         elseif u.step == "back" then
+            local held = V.escort_holds ~= nil and V.escort_holds(p)
+            if held ~= u.holding then u.holding, again = held, true end
             if again then
-                walk(u.ped, u.car)
-                walk(p, if dist_between(p, u.ped) < 6 and dist_between(p, u.car) > 6 then u.ped else u.car)
+                walk(u.ped, u.car, held)
+                if not held then walk(p, if dist_between(p, u.ped) < 6 and dist_between(p, u.car) > 6 then u.ped else u.car) end
             end
             if (dist_between(u.ped, u.car) < 4.5 and dist_between(p, u.car) < 5) or u.t > u.limit then
+                if V.escort_stop ~= nil then V.escort_stop(p) end
                 u.seats, u.seat_at = prisoner_seats(u.car), 0
                 call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", u.car, 1)
                 call("TASK::TASK_ENTER_VEHICLE", "h,h,i32,i32,f32,i32->", p, u.car, 20000, u.seats[1], 1.0, 1)

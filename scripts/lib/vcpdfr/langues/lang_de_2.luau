@@ -1,5 +1,10 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une personne alcoolisee perturbe les passants."] = "Eine betrunkene Person belästigt Passanten.",
+        ["une personne armee en attaque une autre (5 s)"] = "Bewaffnete Person greift eine andere an (5 s)",
+        ["une personne armee m'attaque (5 s)"] = "Bewaffnete Person greift mich an (5 s)",
+        ["une personne au comportement suspect est signalee."] = "Eine Person mit verdächtigem Verhalten wurde gemeldet.",
+        ["une personne ivre derange les gens."] = "Eine betrunkene Person stört die Leute.",
         ["une pile d'amendes impayees"] = "ein paar unbezahlte Strafzettel",
         ["une pile de fausses pieces d'identite"] = "ein Stapel gefälschter Ausweise",
         ["une pile de plaques d'immatriculation volees"] = "mehrere gestohlene Kennzeichen",
@@ -157,6 +162,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Du bist jetzt der Officer. Speichere nicht, bevor du den Dienst beendet hast.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Sie sind zu nah an einem Stützpunkt. Rudern Sie weg.",
         ["vous l'avez vu vous-meme. +"] = "Du hast es selbst gesehen. +",
+        ["vous lachez le bras du detenu."] = "Du lässt den Gefangenen los.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Kein Gefangener wartet auf den Transport.",
         ["vous n'avez pas de collegue pour le moment."] = "Du hast gerade keinen Partner.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Du bist nicht im Dienst. Tritt zuerst den Dienst an (",

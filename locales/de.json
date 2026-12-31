@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "Links / rechts: anderes Teil deiner Dienststelle wählen.",
   "Les tenues de votre service.": "Die Uniformen deiner Dienststelle.",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT-Dienst: ab Rang {1} in dieser Dienststelle. Noch {2} XP.",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "Der SWAT-Dienst steht dir in dieser Dienststelle jetzt offen."
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "Der SWAT-Dienst steht dir in dieser Dienststelle jetzt offen.",
+  "Tenir le detenu par le bras": "Gefangenen am Arm führen",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "Er geht neben dir her. Noch einmal, um ihn loszulassen.",
+  "Vous lachez le bras du detenu.": "Du lässt den Gefangenen los.",
+  "Aucun detenu menotte pres de vous.": "Kein gefesselter Gefangener in deiner Nähe.",
+  "Impossible ici : le detenu vous suit.": "Hier nicht möglich: Der Gefangene folgt dir.",
+  "Vous tenez {1} par le bras.": "Du führst {1} am Arm."
 }

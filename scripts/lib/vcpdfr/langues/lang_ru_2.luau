@@ -1,5 +1,11 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["recharge la protection, la sante et les munitions."] = "Восстанавливает броню, здоровье и патроны.",
+        ["recharge les armes de service et leurs reserves."] = "Заряжает служебное оружие и пополняет запас.",
+        ["recherche"] = "ОБЫСК",
+        ["recherche abandonnee."] = "Поиск прекращён.",
+        ["recherche annulee."] = "Поиск отменён.",
+        ["recherche confiee a une autre unite."] = "Поиск продолжит другой экипаж.",
         ["recherche de voiture"] = "Обыск машины",
         ["recommencer dans ce service"] = "Начать заново здесь",
         ["recommencer dans un service ou partout."] = "Начать заново в одном управлении или везде.",
@@ -284,6 +290,7 @@ return {
         ["temoin : le conducteur sentait l'alcool."] = "Свидетель: от водителя пахло алкоголем.",
         ["temps de service"] = "Время службы",
         ["tenez le pistolet. non verifie : peut planter."] = "Держать пистолет. Не проверено: возможен вылет.",
+        ["tenir le detenu par le bras"] = "Вести задержанного под руку",
         ["tenue complete"] = "Вся форма",
         ["tenue d'origine indisponible. utilisez un vestiaire pour vous changer."] = "Не удалось вернуть вашу одежду. Переоденьтесь у шкафа или в магазине одежды.",
         ["tenue noose equipee."] = "Форма NOOSE надета.",
@@ -653,6 +660,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Теперь вы офицер. Не сохраняйте игру, пока не закончите службу.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Вы слишком близко к базе. Гребите отсюда.",
         ["vous l'avez vu vous-meme. +"] = "Вы видели это сами. +",
+        ["vous lachez le bras du detenu."] = "Вы отпускаете задержанного.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "Никто из задержанных не ждёт транспорта.",
         ["vous n'avez pas de collegue pour le moment."] = "Сейчас у вас нет напарника.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Вы не на службе. Сначала начните службу (",

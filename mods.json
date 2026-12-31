@@ -38,6 +38,7 @@
     "scripts/lib/vcpdfr/controles/checks.luau",
     "scripts/lib/vcpdfr/controles/command.luau",
     "scripts/lib/vcpdfr/controles/downed.luau",
+    "scripts/lib/vcpdfr/controles/escort.luau",
     "scripts/lib/vcpdfr/controles/evidence.luau",
     "scripts/lib/vcpdfr/controles/interactions.luau",
     "scripts/lib/vcpdfr/controles/items.luau",

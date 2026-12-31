@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "Gauche / droite : choisir une autre pièce de votre service.",
   "Les tenues de votre service.": "Les tenues de votre service.",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "Service SWAT : à partir du grade {1} dans ce service. Encore {2} XP.",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "Le service SWAT vous est maintenant ouvert dans ce service."
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "Le service SWAT vous est maintenant ouvert dans ce service.",
+  "Tenir le detenu par le bras": "Tenir le détenu par le bras",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "Il marche à côté de vous. Encore une fois pour le lâcher.",
+  "Vous lachez le bras du detenu.": "Vous lâchez le bras du détenu.",
+  "Aucun detenu menotte pres de vous.": "Aucun détenu menotté près de vous.",
+  "Impossible ici : le detenu vous suit.": "Impossible ici : le détenu vous suit.",
+  "Vous tenez {1} par le bras.": "Vous tenez {1} par le bras."
 }

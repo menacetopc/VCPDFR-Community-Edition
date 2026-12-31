@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Settings
 
-525 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
+533 values you can change in `scripts/lib/vcpdfr_custom/settings.luau`, see [CUSTOMIZE.md](../CUSTOMIZE.md). Distances are in metres (`_M`), times in seconds (`_S`), angles in radians. Long numbers such as `0x...` are identifiers of the game: leave them alone. The descriptions are the comments of the code, partly in French.
 
 ## `vcpdfr.luau`
 
@@ -352,6 +352,19 @@
 | `BONE_PELVIS` | `0x8133DE19` |  |
 | `SECURED_LEFT_M` | `250` | left behind further away than this |
 | `PATIENT_M` | `60` | an ambulance called this close comes for the person |
+
+## `controles/escort.luau`
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `ESCORT_HOLD` | `true` | false: prisoners only follow |
+| `ESCORT_REACH_M` | `2.6` | the arm is taken from this close |
+| `ESCORT_X` | `0.61` | the prisoner in the officer's frame: right, ahead. Measured together with ESCORT_PHASE |
+| `ESCORT_Y` | `0.50` | the prisoner in the officer's frame: right, ahead. Measured together with ESCORT_PHASE |
+| `ESCORT_PHASE` | `0.4641` | the frame of the arrest clip with the hand on the elbow |
+| `ESCORT_BLEND_S` | `0.35` |  |
+| `ESCORT_AGAIN_S` | `1.5` | after a wall |
+| `ESCORT_LOAD_S` | `6` |  |
 
 ## `controles/evidence.luau`
 

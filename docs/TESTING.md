@@ -63,6 +63,8 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] Back again: rank, money, weapons and uniform are as before, also after a restart
 - [ ] As a Cadet the SWAT patrol is grey and names the rank, as a Sergeant it works
 - [ ] Prisoner transport: the van stops on the road, the officer fetches the prisoner, both get in, it leaves. Once on the street, once in a yard. If not: the lines with `transport:` and `scene: van unit` in the log
+- [ ] The transport officer holds the prisoner's arm on the way to the van
+- [ ] Radio, "Hold the prisoner's arm": hand on the arm, they walk, run and stop with you. At a wall or in a doorway they go behind you, then the arm is taken again. Into the car: they let go and get in
 - [ ] The locker shows only the uniforms of the department
 - [ ] Highway Patrol: patrol and motorcycle uniform
 - [ ] New stations: Belville, Waning Sands, Kelly County (state prison), Lummox County (in the building of the Highway Patrol)

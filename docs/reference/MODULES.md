@@ -1,7 +1,7 @@
 <!-- Written by tools/build-reference.py. Change the code, then run it again. -->
 # Modules
 
-87 modules, 555 shared functions.
+88 modules, 562 shared functions.
 
 Every module gets the shared tables `C` (settings) and `V` (functions and state) from `vcpdfr.luau`. Listed are the functions it puts into `V`, so other modules can call them. The descriptions are the comments of the code, partly in French.
 
@@ -403,6 +403,20 @@ VCPDFR: securing somebody who is down after a fight, dead or knocked out, as the
 | `patient_taken(e: any)` | the ambulance has them |
 | `update_downed(me: string, dt: number)` | every tick on duty |
 | `leave_downed(me: string?)` | off duty, or the script unloads |
+
+## `controles/escort.luau`
+
+VCPDFR: a hand on the arm. The officer leads a cuffed prisoner: they go a step ahead on the officer's right, hands behind the back, walk, run and stop with them. For the officer of the prisoner transport (missions/scene.luau) and for you. How it is done, the clips and the measurements come from Florinida FR by ItsMK1 (GPL-3.0), patrol/native-custody.inc: the prisoner is attached to the officer and plays the game's own cuffed steps, the officer's right arm holds one frame of the arrest clip while the legs stay their own. Where it cannot be done (a wall, a clip that does not load) they simply follow, as before. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+
+| Function | What it does |
+| --- | --- |
+| `escort_start(leader: string, person: string)` | --------------------------------------------------------------------- For the others --------------------------------------------------------------------- |
+| `escort_stop(person: string)` |  |
+| `escort_clear()` |  |
+| `escort_holds(person: string): boolean` | held right now: no walking task for them, they go along by themselves |
+| `escorted_by(leader: string): string?` |  |
+| `update_escorts(dt: number)` | every frame |
+| `toggle_escort(me: string): string` | --------------------------------------------------------------------- You: a line in the radio takes the arm of the nearest prisoner, and lets go again --------------------------------------------------------------------- |
 
 ## `controles/evidence.luau`
 

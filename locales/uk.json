@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "Вліво / вправо: інша деталь форми вашого управління.",
   "Les tenues de votre service.": "Форма вашого управління.",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "Служба SWAT: зі звання {1} у цьому управлінні. Ще {2} XP.",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "Служба SWAT у цьому управлінні тепер вам доступна."
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "Служба SWAT у цьому управлінні тепер вам доступна.",
+  "Tenir le detenu par le bras": "Вести затриманого під руку",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "Він іде поруч із вами. Ще раз, щоб відпустити.",
+  "Vous lachez le bras du detenu.": "Ви відпускаєте затриманого.",
+  "Aucun detenu menotte pres de vous.": "Поруч немає затриманого в кайданках.",
+  "Impossible ici : le detenu vous suit.": "Тут не можна: затриманий іде за вами.",
+  "Vous tenez {1} par le bras.": "Ви ведете під руку: {1}."
 }

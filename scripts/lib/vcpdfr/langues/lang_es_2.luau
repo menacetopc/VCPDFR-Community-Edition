@@ -1,5 +1,10 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["une unite aerienne est deja engagee."] = "Ya hay una unidad aérea en servicio.",
+        ["une unite recherche le vehicule d'un braquage."] = "Una unidad busca el vehículo de un atraco.",
+        ["une unite signale un refus d'obtemperer en cours."] = "Una unidad señala una negativa a cumplir en curso.",
+        ["une unite tactique noose vient en renfort."] = "Una unidad táctica de NOOSE acude en apoyo.",
+        ["une unite vient vous assister."] = "Una unidad vendrá a ayudarle.",
         ["une vedette a atteint la base."] = "Una lancha llegó a la base.",
         ["une vehicule de patrouille a ete amenee derriere vous."] = "Han traído un coche patrulla detrás de usted.",
         ["une voiture declaree volee a ete apercue."] = "Se avistó un automóvil reportado como robado.",
@@ -148,6 +153,7 @@ return {
         ["vous etes maintenant l'officier. ne sauvegardez pas la partie avant d'avoir quitte votre service."] = "Ahora es el agente. No guarde la partida hasta terminar su servicio.",
         ["vous etes trop pres d'une base. partez a la rame."] = "Está demasiado cerca de una base. Váyase remando.",
         ["vous l'avez vu vous-meme. +"] = "Tú mismo lo viste. +",
+        ["vous lachez le bras du detenu."] = "Sueltas al detenido.",
         ["vous n'avez aucun prisonnier en attente de transport."] = "No tiene ningún detenido a la espera de transporte.",
         ["vous n'avez pas de collegue pour le moment."] = "No tiene compañero en este momento.",
         ["vous n'etes pas en service. prenez d'abord votre service ("] = "Estás fuera de servicio. Vaya de servicio primero (",

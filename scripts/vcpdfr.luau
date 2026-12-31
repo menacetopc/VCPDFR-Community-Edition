@@ -1284,6 +1284,7 @@ end
 C.BOOKED_XP = 200 -- you drove them in yourself (the transport van: 40)
 local function book_prisoner(p: any, by_transport: boolean, keep: boolean?, by_ambulance: boolean?)
     remove_blip(p.blip)
+    V.escort_stop(p.ped)
     if valid(p.ped) then
         call("ENTITY::FREEZE_ENTITY_POSITION", "h,b->", p.ped, false)
         if keep then -- sits in the transport van and rides away with it
@@ -2290,6 +2291,7 @@ local function set_duty(me: string, on: boolean)
         V.clear_scene(false, nil)
         V.clear_shootout(me, nil)
         V.clear_services(true)
+        V.escort_clear()
         V.central_off()
         -- their updates only run on duty, so their markers would stay on the map
         V.end_event("off duty")
@@ -2898,6 +2900,11 @@ local function update_prisoners(me: string, dt: number)
             done = true
         else
             p.timer += dt
+            local held = V.escort_holds(p.ped) -- on your arm: goes along by itself, until you get into the car
+            if V.escorted_by(me) == p.ped and (my_car ~= nil or (p.stage ~= "cuffed" and p.stage ~= "escort")) then
+                V.escort_stop(p.ped)
+                held, p.task_timer = false, 99
+            end
             if V.cuffs_busy(p.ped) and p.stage ~= "transport" then
                 p.timer = 0 -- no new task over the running arrest
             elseif p.stage == "cuffed" and not V.tasks_broken then
@@ -2915,7 +2922,7 @@ local function update_prisoners(me: string, dt: number)
                         p.timer = 0
                         hint("PRISONNIER", p.name .. " monte dans votre voiture.", 3)
                     end
-                elseif (p.task_timer :: number) > 2.5 and d < 60 then
+                elseif (p.task_timer :: number) > 2.5 and d < 60 and not held then
                     p.task_timer = 0
                     prisoner_follow(p, me)
                 end
@@ -3000,7 +3007,7 @@ local function update_prisoners(me: string, dt: number)
                     p.task_timer = 99
                 else
                     p.task_timer = (p.task_timer or 0) + dt
-                    if (p.task_timer :: number) > 2.5 then
+                    if (p.task_timer :: number) > 2.5 and not held then
                         p.task_timer = 0
                         prisoner_follow(p, me)
                     end
@@ -3195,6 +3202,9 @@ require("vcpdfr/controles/search")({ C = C, V = V, call = call, log = log, hint 
         return V.partner ~= nil and V.partner.ped == h
     end })
 
+-- A hand on the prisoner's arm: lib/vcpdfr/controles/escort.luau
+require("vcpdfr/controles/escort")({ C = C, V = V, call = call, log = log, valid = valid, pos = pos, dist_between = dist_between, vehicle_of = vehicle_of,
+    is_dead = is_dead, speed = speed, prisoners = function() return prisoners end })
 -- Handcuffing somebody who is down after a fight, dead or knocked out; an ambulance takes them: lib/vcpdfr/controles/downed.luau
 require("vcpdfr/controles/downed")({ C = C, V = V, call = call, log = log, hint = hint, valid = valid, pos = pos, dist_between = dist_between,
     vehicle_of = vehicle_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, stop = function() return stop end, judge = judge_arrest,
@@ -3290,7 +3300,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
             offer = offer ~= nil, offer_title = if offer ~= nil then offer.title else nil,
             busy = s ~= nil or V.search ~= nil or V.sp ~= nil or V.respond ~= nil or V.scene ~= nil or V.shootout ~= nil or V.callout ~= nil,
             pursuit = s ~= nil and not s.foot and s.stage == "pursuit", secure = V.can_secure(s),
-            partner = V.partner ~= nil, prisoners = #prisoners,
+            partner = V.partner ~= nil, prisoners = #prisoners, escort = me ~= nil and V.escorted_by(me) ~= nil,
             threat = V.threat ~= nil and V.threat.said,
             threat_car = V.threat ~= nil and V.threat.s ~= nil and not V.threat.s.foot and not V.threat.s.driver_out,
             interaction = interaction, callouts = callouts_enabled, hud = show_hud, icons = show_icons,
@@ -3314,6 +3324,7 @@ require("vcpdfr/radio/radio")({ C = C, V = V, log = log, GameUI = GameUI,
         elseif id == "stop" then want_stop = true
         elseif id == "command" then V.pick_n, V.want_command = value, true
         elseif id == "transport" then want_transport = true
+        elseif id == "escort" then return V.toggle_escort(me)
         elseif id == "unit" then V.want_unit = value
         elseif id == "service" then V.want_service = value
         elseif id == "code" then V.radio_want = value
@@ -4173,6 +4184,7 @@ V.tick_body = function(dt: number)
         MT.timed("dispatch", update_dispatch, step)
         MT.timed("stop", update_stop, me, step)
         MT.timed("prisoners", update_prisoners, me, step)
+        V.update_escorts(step)
         V.update_partner(me, step) -- also keeps nearby officers calm (V.calm_cops)
     else
         V.calm_off_duty(me, step)
@@ -4424,6 +4436,7 @@ end)
 
 local function cleanup(reason: string?)
     pcall(V.mil_unload, reason)
+    pcall(V.escort_clear) -- nobody stays attached to somebody
     V.drop_command_prompt()
     V.drop_officers()
     if reason == "reload" then

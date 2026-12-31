@@ -107,6 +107,7 @@ return function(M: any)
                 row(s.interaction or "Interagir avec le citoyen", "stop", s.interaction_info or "Approchez-vous d'une personne ou faites ranger un vehicule.", s.duty),
                 row("Donner un ordre", "page", "Visez d'abord un suspect pour choisir un ordre.", s.duty and s.threat, "orders"),
                 row("Transport de detenus", "transport", "Demander la prise en charge d'un detenu.", s.duty and s.prisoners > 0),
+                row("Tenir le detenu par le bras", "escort", "Il marche a cote de vous. Encore une fois pour le lacher.", s.duty and s.prisoners > 0 and not s.in_car, nil, if s.escort then "ON" else nil),
                 row("Parler a mon partenaire", "partner", "Gerer le collegue qui vous accompagne.", s.duty and s.partner),
                 row("Renvoyer le partenaire", "dismiss", "Mettre fin a la patrouille en binome.", s.duty and s.partner),
             }

@@ -3058,5 +3058,11 @@
   "Gauche / droite : choisir une autre piece de votre service.": "左/右:选择本部门的其他部件。",
   "Les tenues de votre service.": "本部门的制服。",
   "Service SWAT : a partir du grade {1} dans ce service. Encore {2} XP.": "SWAT 任务：需要在本部门达到 {1} 等级。还需要 {2} XP。",
-  "Le service SWAT vous est maintenant ouvert dans ce service.": "你现在可以在本部门执行 SWAT 任务。"
+  "Le service SWAT vous est maintenant ouvert dans ce service.": "你现在可以在本部门执行 SWAT 任务。",
+  "Tenir le detenu par le bras": "抓住被捕人员的手臂",
+  "Il marche a cote de vous. Encore une fois pour le lacher.": "被捕人员走在你旁边。再选一次放开。",
+  "Vous lachez le bras du detenu.": "你放开了被捕人员。",
+  "Aucun detenu menotte pres de vous.": "附近没有被捕人员。",
+  "Impossible ici : le detenu vous suit.": "这里不行：被捕人员会跟随你。",
+  "Vous tenez {1} par le bras.": "你抓住 {1} 的手臂。"
 }
