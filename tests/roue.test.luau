@@ -2,6 +2,20 @@
 -- Pres de la roue des armes : l'icone et les boutons de la radio, seulement avec LB ou Tab maintenu.
 local T = require("vise_test")
 
+-- comme locale.characters, sans charger toutes les langues ; VISE n'a pas la bibliotheque utf8
+local function characters(text: string): { any }
+    local out, i = {}, 1
+    while i <= #text do
+        local b = string.byte(text, i)
+        local n = if b < 0x80 then 1 elseif b < 0xE0 then 2 else 3
+        local code = if n == 1 then b elseif n == 2 then b - 0xC0 else b - 0xE0
+        for j = 1, n - 1 do code = code * 64 + string.byte(text, i + j) - 0x80 end
+        table.insert(out, { string.sub(text, i, i + n - 1), code, 1 })
+        i += n
+    end
+    return out
+end
+
 local function fixture()
     local w: any = { clock = 10, lb = false, images = {}, icons = {}, hud = true }
     local Draw: any = { width = function() return w.width or 1920 end, height = function() return 1080 end,
@@ -15,7 +29,7 @@ local function fixture()
     local C: any = { CONTROLS = { radio = { "F6", "LB + D-pad Down" } } }
     local locale = { text = function(t) return if t == "Ouvrir la radio" then "Funk öffnen" else t end,
         current = function() return "de" end,
-        characters = function(t) local out = {}; for c in string.gmatch(t, "[%z\1-\127\194-\244][\128-\191]*") do table.insert(out, { c, 1, 10 }) end; return out end }
+        characters = characters }
     local V: any = { UI = { draw = Draw, text = Draw.text }, locale = locale, pad = true, cap = function(c) return c end }
     -- les touches de w.lb et w.keys, tenues pour de vrai ; un tick passe quand elles changent
     local down: { [string]: boolean } = { TAB = true, ALT = true, LB = true }
