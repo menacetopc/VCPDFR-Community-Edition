@@ -8,6 +8,7 @@ VCPDFR Community Edition is a modified version of [Leonida Dispatch](https://git
 - **letilav0** and contributors: VISE, the script runtime and UI kit
 - Kerosene / ACDevkit, GTA VI Explorer, LPDFR for GTA VI, Save Garage / NotHGM, RadioReference, FFmpeg
 - Voices: Qwen3-TTS, Piper, Kokoro and the datasets listed in the notices. Some historical voice resources come from RyanSpeech (CC BY-NC-SA 4.0). All voices are synthetic.
+- Launcher picture: provided by menacetopc
 - Fonts: Noto Sans CJK SC, Source Sans 3, Inter, Barlow Condensed
 
 Full texts: [third-party notices](scripts/leonida_dispatch/third_party_notices.txt).
