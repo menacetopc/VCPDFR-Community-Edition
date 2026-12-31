@@ -45,7 +45,15 @@ try {
     $rule = New-Object Security.AccessControl.FileSystemAccessRule($me, "CreateDirectories", "None", "None", "Deny")
     $acl = Get-Acl "$coupe\scripts\lib"; $acl.AddAccessRule($rule); Set-Acl "$coupe\scripts\lib" $acl
 
-    $a = Launch $neuf; $b = Launch $deja; $c = Launch $coupe
+    # 4. Leonida Dispatch est installe : la carriere suit, ses scripts et ses plugins partent
+    $ancien = Join-Path $base "ancien"
+    New-Item -ItemType Directory "$ancien\scripts\.data", "$ancien\scripts\lib\leonida_dispatch", "$ancien\plugins" | Out-Null
+    [IO.File]::WriteAllText("$ancien\vodka.exe", "MZ")
+    [IO.File]::WriteAllText("$ancien\scripts\leonida_dispatch.luau", "-- ancien")
+    [IO.File]::WriteAllText("$ancien\scripts\.data\leonida_dispatch.json", '{"xp":4321}')
+    foreach ($n in "leonida_native", "leonida_rs", "leonida_fr_swat", "leonida_ui", "autre_mod") { [IO.File]::WriteAllText("$ancien\plugins\$n.asi", "MZ") }
+
+    $a = Launch $neuf; $b = Launch $deja; $c = Launch $coupe; $d = Launch $ancien
     Is "sans VISE, Windows par defaut : installe" (Done $a) 0
     Is "sans VISE : chargeur en place" (Test-Path "$neuf\xinput1_4.dll") $true
     Is "sans VISE : version ecrite" (Get-Content "$neuf\scripts\vcpdfr\vcpdfr-version.txt" -ErrorAction SilentlyContinue) $version
@@ -56,7 +64,13 @@ try {
     Is "carriere gardee" ([IO.File]::ReadAllText("$deja\scripts\.data\vcpdfr.json") -match '"xp":\s*1234') $true
     Is "installation coupee : echec annonce" (Done $c) 1
     Is "installation coupee : pas de version" (Test-Path "$coupe\scripts\vcpdfr\vcpdfr-version.txt") $false
-    if ($script:bad) { foreach ($r in $a, $b, $c) { "--- $($r.Target)"; Get-Content $r.Log -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 15 } }
+    Is "Leonida Dispatch : installe" (Done $d) 0
+    Is "Leonida Dispatch : carriere reprise" ([IO.File]::ReadAllText("$ancien\scripts\.data\vcpdfr.json") -match '"xp":\s*4321') $true
+    Is "Leonida Dispatch : ancien script parti" ((Test-Path "$ancien\scripts\leonida_dispatch.luau") -or (Test-Path "$ancien\scripts\lib\leonida_dispatch")) $false
+    Is "Leonida Dispatch : anciens plugins partis" (@(Get-ChildItem "$ancien\plugins\leonida_*.asi").Count) 0
+    Is "nouveaux plugins" (@(Get-ChildItem "$ancien\plugins\vcpdfr_*.asi").Count) 3
+    Is "plugin d'un autre mod garde" (Test-Path "$ancien\plugins\autre_mod.asi") $true
+    if ($script:bad) { foreach ($r in $a, $b, $c, $d) { "--- $($r.Target)"; Get-Content $r.Log -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -Last 15 } }
 }
 finally {
     if ($lock) { $lock.Dispose() }

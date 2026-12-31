@@ -50,14 +50,15 @@ jobs:
         shell: powershell
         run: .\tools\build-plugins.ps1 -Installer -Sdk $env:SDK
 
-      - name: Test the scripts
-        shell: powershell
-        run: .\tools\verifier.ps1 -Sdk $env:SDK -Vise $env:BUNDLE -Paralleles 4
-
       - name: Build the launcher
         shell: powershell
+        run: .\installer\build-installer.ps1
+
+      - name: Test the scripts and the launcher
+        shell: powershell
         run: |
-          .\installer\build-installer.ps1
+          .\tools\verifier.ps1 -Sdk $env:SDK -Vise $env:BUNDLE -Paralleles 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Move-Item VCPDFR-Launcher.exe "VCPDFR-Launcher-$env:VERSION.exe"
 
       - uses: actions/upload-artifact@v4
