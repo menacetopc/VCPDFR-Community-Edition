@@ -2942,12 +2942,13 @@
   "Objet suspect": "可疑物品",
   "ILLEGAL": "非法",
   "LEGAL": "合法",
-  "INFRACTION": "违规",
   "FOUILLE": "搜查",
   "Fouille interrompue.": "搜查中断。",
   "Objet illegal trouve : arrestation justifiee": "发现非法物品：可以逮捕",
   "Infraction constatee : contravention possible": "发现违规：可以开罚单",
   "Rien d'illegal": "没有非法物品",
   "Approchez-vous de la personne.": "请靠近此人。",
-  "Fouiller": "搜查"
+  "Fouiller": "搜查",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "这里没有非法物品。继续搜查。",
+  "Objet illegal trouve": "发现非法物品"
 }

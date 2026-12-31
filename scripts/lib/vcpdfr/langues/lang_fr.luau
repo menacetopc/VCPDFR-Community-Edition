@@ -1089,7 +1089,6 @@ return {
         ["individu arme"] = "Individu armé",
         ["individu arme dans le secteur. intervention prioritaire."] = "Individu armé dans le secteur. Intervention prioritaire.",
         ["information"] = "INFORMATION",
-        ["infraction"] = "INFRACTION",
         ["infraction au code de la route"] = "Infraction au code de la route",
         ["infraction constatee : contravention possible"] = "Infraction constatée : contravention possible",
         ["injured driver not treated"] = "conducteur blessé non soigné",
@@ -1599,6 +1598,7 @@ return {
         ["nowhere in particular, just driving."] = "Nulle part en particulier, je roule, c'est tout.",
         ["numpad"] = "PAVÉ NUM.",
         ["objectifs du service et primes."] = "Objectifs du service et primes.",
+        ["objet illegal trouve"] = "Objet illégal trouvé",
         ["objet illegal trouve : arrestation justifiee"] = "Objet illégal trouvé : arrestation justifiée",
         ["objet suspect"] = "Objet suspect",
         ["objet trouve"] = "OBJET TROUVÉ",
@@ -2034,6 +2034,7 @@ return {
         ["rien"] = "RIEN",
         ["rien au radar de mon cote. continuez."] = "Rien au radar de mon côté. Continuez.",
         ["rien d'illegal"] = "Rien d'illégal",
+        ["rien d'illegal dans cette partie. continuez la fouille."] = "Rien d'illégal dans cette partie. Continuez la fouille.",
         ["rien d'illegal dans la voiture."] = "Rien d'illégal dans la voiture.",
         ["rien dans cette partie. continuez la fouille."] = "Rien dans cette partie. Continuez la fouille.",
         ["rien sur eux."] = "Rien sur la personne.",
@@ -2525,8 +2526,6 @@ return {
         ["votre service : service, appels, secours, radio."] = "Votre service : prise de service, appels, secours, radio.",
         ["votre travail propre a ete remarque. le central vous confie desormais des appels serieux."] = "Votre sérieux a été remarqué. Le central vous confie désormais des appels importants.",
         ["votre vehicule"] = "VOTRE VÉHICULE",
-        ["votre vehicule a disparu. essayez le suivant."] = "Votre véhicule a disparu. Essayez le suivant.",
-        ["votre voiture est en route."] = "Votre voiture est en route.",
     },
     prefixes = {
         [" "] = {

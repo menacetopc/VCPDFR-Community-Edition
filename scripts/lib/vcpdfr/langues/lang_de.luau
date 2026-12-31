@@ -1089,7 +1089,6 @@ return {
         ["individu arme"] = "Bewaffnete Person",
         ["individu arme dans le secteur. intervention prioritaire."] = "Bewaffnete Person in der Gegend. Dringender Einsatz.",
         ["information"] = "INFORMATION",
-        ["infraction"] = "VERSTOSS",
         ["infraction au code de la route"] = "Verkehrsverstoß",
         ["infraction constatee : contravention possible"] = "Verstoß festgestellt: Bußgeld möglich",
         ["injured driver not treated"] = "verletzter Fahrer nicht versorgt",
@@ -1599,6 +1598,7 @@ return {
         ["nowhere in particular, just driving."] = "Nirgendwohin, ich fahre nur herum.",
         ["numpad"] = "NUMPAD",
         ["objectifs du service et primes."] = "Schichtziele und Prämien.",
+        ["objet illegal trouve"] = "Illegaler Gegenstand gefunden",
         ["objet illegal trouve : arrestation justifiee"] = "Illegaler Gegenstand gefunden: Festnahme begründet",
         ["objet suspect"] = "Verdächtiger Gegenstand",
         ["objet trouve"] = "FUND",
@@ -2034,6 +2034,7 @@ return {
         ["rien"] = "NICHTS",
         ["rien au radar de mon cote. continuez."] = "Auf meinem Radar ist nichts. Weitermachen.",
         ["rien d'illegal"] = "Nichts Illegales",
+        ["rien d'illegal dans cette partie. continuez la fouille."] = "Nichts Illegales in diesem Bereich. Suchen Sie weiter.",
         ["rien d'illegal dans la voiture."] = "Nichts Illegales im Auto.",
         ["rien dans cette partie. continuez la fouille."] = "Hier ist nichts. Such weiter.",
         ["rien sur eux."] = "Nichts dabei.",
@@ -2530,8 +2531,6 @@ return {
         ["votre voiture n'est pas la. recuperez-en une au magasin de vehicules de patrouille, les voitures que vous possedez y sont gratuites."] = "Dein Auto ist nicht da. Hol dir eins in der Polizeigarage, eigene Autos sind dort gratis.",
         ["vous : 10-4, copie."] = "Du: 10-4, verstanden.",
         ["vous : 10-8, remise en service."] = "Du: 10-8, wieder im Dienst.",
-        ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Du: Code 4, Ort ist gesichert. Keine weiteren Einheiten nötig.",
-        ["vous : demande de renforts sur ma position."] = "Du: Ich brauche Verstärkung an meiner Position.",
     },
     prefixes = {
         [" "] = {

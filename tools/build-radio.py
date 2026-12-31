@@ -197,7 +197,7 @@ def radio(look):
     slab("badge_ring", disc(CX, y + 38, 27), 38, 50, body, bevel=2.5)
     slab("badge_metal", disc(CX, y + 38, 23.5), 44, 51.2, metal, bevel=1.2)
     slab("badge_disc", disc(CX, y + 38, 21.5), 44, 52, dark, bevel=0.8)
-    letters("LD", CX, y + 38, 52.2, 27, metal)
+    letters("VC", CX, y + 38, 52.2, 27, metal)
 
     # battery foot with its latch
     foot = slab("foot", rounded([(48, y + 639), (CX - 84, y + 639), (CX - 60, y + 639), (CX + 60, y + 639), (CX + 84, y + 639), (WIDTH - 48, y + 639),

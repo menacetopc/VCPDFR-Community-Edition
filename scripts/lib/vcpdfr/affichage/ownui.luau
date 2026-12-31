@@ -115,6 +115,21 @@ return function(M: any)
         end
     end
 
+    -- as V.record, beside something recorded before. false: no plugin or no room left, nothing was drawn
+    function V.record_beside(paint: any, ...: any): boolean
+        if not own then return false end
+        local from, last = #cmds, last_paint
+        V.record(paint, ...)
+        local size = 0
+        for _, c in cmds do size += #c + 1 end
+        if size > MOST then
+            while #cmds > from do table.remove(cmds) end
+            last_paint = last
+            return false
+        end
+        return true
+    end
+
     -- once a tick, after the kit's tick
     function V.ui_flush(dt: number)
         resend += dt

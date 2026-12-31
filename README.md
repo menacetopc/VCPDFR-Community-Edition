@@ -61,8 +61,8 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 
 - On duty, Y next to a body searches it instead of looting. Off duty the game is unchanged
 - People you have stopped and vehicles are searched from the radio
-- 38 objects as 3D pictures, from keys to cocaine. Above each stands legal, violation or illegal, below what it justifies
-- If you walk away, the search breaks off and proves nothing
+- What is found appears one after the other as 3D pictures in a menu at the bottom: green is legal, red is illegal
+- 38 objects, from keys to cocaine
 
 ### Built from source
 

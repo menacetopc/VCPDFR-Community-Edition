@@ -141,6 +141,7 @@ VCPDFR: menus drawn by our own renderer (plugins/vcpdfr_ui.asi, source plugins-s
 | --- | --- |
 | `own_ui_ready(): boolean return own end` |  |
 | `record(paint: any, ...: any)` |  |
+| `record_beside(paint: any, ...: any): boolean` | as V.record, beside something recorded before. false: no plugin or no room left, nothing was drawn |
 | `ui_flush(dt: number)` | once a tick, after the kit's tick |
 
 ## `affichage/reperes.luau`
@@ -367,7 +368,8 @@ Citizen movement, removal of restraints, physical vehicle search, and towing.
 | `follow_tick(s: Stop, me: string, dt: number)` |  |
 | `detach_car(car: string): boolean` | Convert a traffic stop to an on-foot stop before a tow removes its car. |
 | `search_area(s: Stop, me: string): (string?, number)` |  |
-| `begin_vehicle_search(s: Stop, area: string): boolean` | true = the officer searches; the finds come up on the screen (controles/search.luau) |
+| `begin_vehicle_search(s: Stop, area: string)` |  |
+| `search_tick(s: Stop, me: string, dt: number)` |  |
 | `vehicle_search_menu(s: Stop, reopen: any)` |  |
 
 ## `controles/items.luau`
@@ -376,20 +378,18 @@ VCPDFR: the objects a search can find. Every id has a picture, scripts/vcpdfr/it
 
 ## `controles/search.luau`
 
-VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y. on foot next to a body   Y searches it (keyboard: the stop key) everything else          from the radio: the person we stopped, and the car part by part (controles/interactions.luau) The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal. Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
+VCPDFR: what a search looks like, and the search of bodies. Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal. How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car. New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting. Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up. Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 
 | Function | What it does |
 | --- | --- |
 | `car_finds(r: any, area: string): { any }` |  |
-| `searching_now(): boolean` |  |
-| `begin_finds(me: string, o: any): boolean` | o: title, name, items, target (who or what must stay in reach), far (metres), s (its stop), finish() |
-| `cancel_finds(why: string?)` | why = nil: silently |
-| `search_person(me: string, s: any): boolean` |  |
-| `frisk(_r: any)` | the radio's line "Palper" |
+| `show_finds(o: any)` | --------------------------------------------------------------------- The finds on the screen. This only shows: whatever the search means is decided by the caller. --------------------------------------------------------------------- o: title, name, items; work = seconds until everything is shown; s = its stop; after() when everything is shown |
+| `hide_finds()` |  |
+| `frisk(r: any)` | the radio's line "Palper": the check itself is done at once, as it always was |
 | `search_begin(me: string): boolean` |  |
 | `update_search(me: string, dt: number)` | every tick on duty |
 | `leave_search()` |  |
-| `draw_finds()` |  |
+| `draw_finds(beside: boolean?): boolean` | beside: the radio is open. false = no room for the pictures, the caller shows the text instead |
 
 ## `controles/talk.luau`
 

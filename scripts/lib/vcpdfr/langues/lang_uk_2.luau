@@ -1,8 +1,10 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["revenir a votre place de stationnement, pres de la base."] = "Повернутися на стоянку поруч із базою.",
         ["rien"] = "НІЧОГО",
         ["rien au radar de mon cote. continuez."] = "На радарі чисто. Продовжуйте.",
         ["rien d'illegal"] = "Нічого незаконного",
+        ["rien d'illegal dans cette partie. continuez la fouille."] = "Тут нічого незаконного. Продовжуйте обшук.",
         ["rien d'illegal dans la voiture."] = "В авто нічого незаконного.",
         ["rien dans cette partie. continuez la fouille."] = "Тут нічого. Шукайте далі.",
         ["rien sur eux."] = "При людині нічого немає.",

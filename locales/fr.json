@@ -2942,12 +2942,13 @@
   "Objet suspect": "Objet suspect",
   "ILLEGAL": "ILLÉGAL",
   "LEGAL": "LÉGAL",
-  "INFRACTION": "INFRACTION",
   "FOUILLE": "FOUILLE",
   "Fouille interrompue.": "Fouille interrompue.",
   "Objet illegal trouve : arrestation justifiee": "Objet illégal trouvé : arrestation justifiée",
   "Infraction constatee : contravention possible": "Infraction constatée : contravention possible",
   "Rien d'illegal": "Rien d'illégal",
   "Approchez-vous de la personne.": "Approchez-vous de la personne.",
-  "Fouiller": "Fouiller"
+  "Fouiller": "Fouiller",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "Rien d'illégal dans cette partie. Continuez la fouille.",
+  "Objet illegal trouve": "Objet illégal trouvé"
 }

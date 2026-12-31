@@ -82,32 +82,57 @@ function V.search_area(s: Stop, me: string): (string?, number)
     return if right < 0 then "driver" else "passenger", if right < 0 then 0 else 1
 end
 
--- true = the officer searches; the finds come up on the screen (controles/search.luau)
-function V.begin_vehicle_search(s: Stop, area: string): boolean
+function V.begin_vehicle_search(s: Stop, area: string)
     local me = player_ped()
     if me == nil or s.foot or not valid(s.vehicle) or not s.driver_out or vehicle_of(s.driver) ~= nil then
         hint("RECHERCHE", "Faites sortir le conducteur d'abord.", 4)
-        return false
+        return
     end
+    if V.searching ~= nil then return end
     local here, door = V.search_area(s, me)
     if vehicle_of(me) ~= nil or dist_between(me, s.vehicle) > 5 or here ~= area then
         hint("RECHERCHE", "Placez-vous pres de la partie a fouiller.", 5)
-        return false
+        return
     end
     local r: any = s.record
     if r.searched or (r.areas ~= nil and r.areas[area]) then
         hint("RECHERCHE", "Cette partie a deja ete fouillee.", 4)
-        return false
+        return
     end
     if r.spot == nil then r.spot = pick(C.SEARCH_ORDER) end
+    local x, y = pos(me)
+    local cx, cy = pos(s.vehicle)
+    if x ~= nil and cx ~= nil then
+        call("ENTITY::SET_ENTITY_HEADING", "h,f32->", me, math.atan2(-(cx - x), (cy :: number) - (y :: number))) -- radians
+    end
     call("VEHICLE::SET_VEHICLE_DOOR_OPEN", "h,i32,b,b->", s.vehicle, door, false, false)
-    return V.begin_finds(me, { title = C.SEARCH_AREAS[area], name = r.plate or "", items = V.car_finds(r, area), target = s.vehicle, far = 7, s = s,
-        finish = function()
-            r.areas = r.areas or {}
-            r.areas[area] = true
-            r.searched = (r.contraband ~= nil and r.spot == area)
-                or (r.areas.driver and r.areas.passenger and r.areas.rear and r.areas.trunk) == true
-        end })
+    V.ai("search", "TASK::TASK_START_SCENARIO_IN_PLACE_HASH", "h,u32,i32,b,u32,f32,b->", me, 0xA23C560A, 3000, true, 0, 0.0, false)
+    V.searching = { s = s, left = 3, area = area, door = door }
+    V.show_finds({ title = C.SEARCH_AREAS[area], name = r.plate or "", items = V.car_finds(r, area), work = 3, s = s })
+    hint("RECHERCHE", "Fouille en cours...", 3)
+end
+
+function V.search_tick(s: Stop, me: string, dt: number)
+    local job = V.searching
+    if job == nil or job.s ~= s then return end
+    job.left -= dt
+    local cancel = s.foot or s.stage ~= "stopped" or vehicle_of(me) ~= nil or dist_between(me, s.vehicle) > 7
+    if job.left > 0 and not cancel then return end
+    V.searching = nil
+    call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
+    if cancel then V.hide_finds(); return end
+    local r: any = s.record
+    r.areas = r.areas or {}
+    r.areas[job.area] = true
+    if r.contraband ~= nil and r.spot == job.area then
+        r.searched = true
+        V.result("RECHERCHE", "Vous avez trouve " .. r.contraband.text .. " dans la voiture.")
+    elseif r.contraband == nil and r.areas.driver and r.areas.passenger and r.areas.rear and r.areas.trunk then
+        r.searched = true
+        V.result("RECHERCHE", "Rien d'illegal dans la voiture.")
+    else
+        V.result("RECHERCHE", "Rien d'illegal dans cette partie. Continuez la fouille.")
+    end
 end
 
 function V.vehicle_search_menu(s: Stop, reopen: any)
@@ -122,7 +147,8 @@ function V.vehicle_search_menu(s: Stop, reopen: any)
         reopen = function() V.vehicle_search_menu(s, reopen) end,
         on_select = function(index: number)
             V.talk_open = false
-            if M.stop() ~= s or not V.begin_vehicle_search(s, C.SEARCH_ORDER[index]) then V.menu_next = reopen end
+            if M.stop() == s then V.begin_vehicle_search(s, C.SEARCH_ORDER[index]) end
+            V.menu_next = reopen
         end,
         on_cancel = function() V.talk_open = false end,
     })

@@ -1,5 +1,7 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous : code 4, la scene est securisee. aucune autre unite n'est necessaire."] = "Du: Code 4, Ort ist gesichert. Keine weiteren Einheiten nötig.",
+        ["vous : demande de renforts sur ma position."] = "Du: Ich brauche Verstärkung an meiner Position.",
         ["vous : le central, montrez-moi le statut ?"] = "Du: Zentrale, wie ist mein Status?",
         ["vous avez abattu un appareil sans sommation."] = "Du hast eine Maschine ohne Warnung abgeschossen.",
         ["vous avez coule un bateau pendant un controle."] = "Du hast bei einer Kontrolle ein Boot versenkt.",

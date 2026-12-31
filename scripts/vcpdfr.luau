@@ -1173,7 +1173,12 @@ local function clear_stop(release: boolean)
     if V.clear_air_support ~= nil then V.clear_air_support(player_ped()) end
     if V.finish_incident_backups ~= nil then V.finish_incident_backups(s) end
     V.following = nil
-    if V.searching_now() then V.cancel_finds(nil) end
+    if V.searching ~= nil then
+        V.searching = nil
+        V.hide_finds()
+        local me = player_ped()
+        if me ~= nil then call("TASK::CLEAR_PED_TASKS", "h,b->", me, true) end
+    end
     remove_blip(s.blip)
     remove_prompt(s.prompt)
     if V.talk_open then
@@ -2621,6 +2626,7 @@ local function update_stop(me: string, dt: number)
     end
 
     local d = dist_between(me, s.vehicle)
+    V.search_tick(s, me, dt)
     V.follow_tick(s, me, dt)
 
     V.update_twist(s, dt)

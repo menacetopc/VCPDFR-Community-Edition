@@ -2942,12 +2942,13 @@
   "Objet suspect": "Подозрительный предмет",
   "ILLEGAL": "НЕЗАКОННО",
   "LEGAL": "ЗАКОННО",
-  "INFRACTION": "НАРУШЕНИЕ",
   "FOUILLE": "ОБЫСК",
   "Fouille interrompue.": "Обыск прерван.",
   "Objet illegal trouve : arrestation justifiee": "Найдено незаконное: арест обоснован",
   "Infraction constatee : contravention possible": "Нарушение: можно выписать штраф",
   "Rien d'illegal": "Ничего незаконного",
   "Approchez-vous de la personne.": "Подойдите ближе к человеку.",
-  "Fouiller": "Обыскать"
+  "Fouiller": "Обыскать",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "Здесь ничего незаконного. Продолжайте обыск.",
+  "Objet illegal trouve": "Найден незаконный предмет"
 }

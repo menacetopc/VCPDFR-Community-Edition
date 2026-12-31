@@ -1,5 +1,6 @@
 -- Generated from locales/*.json. Edit the JSON and rebuild.
 return {
+        ["vous avez d'abord besoin d'un collegue de patrouille (parlez a un officier a pied)."] = "Primero necesita un compañero de patrulla (hable con un agente a pie).",
         ["vous avez deja un collegue. renvoyez-les d'abord."] = "Ya tiene un compañero. Despídalo primero.",
         ["vous avez ete promu a "] = "Has sido ascendido a ",
         ["vous avez ete rafistole sur place."] = "Le curaron en el lugar.",

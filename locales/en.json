@@ -2942,12 +2942,13 @@
   "Objet suspect": "Suspicious object",
   "ILLEGAL": "ILLEGAL",
   "LEGAL": "LEGAL",
-  "INFRACTION": "VIOLATION",
   "FOUILLE": "SEARCH",
   "Fouille interrompue.": "Search broken off.",
   "Objet illegal trouve : arrestation justifiee": "Illegal item found: arrest justified",
   "Infraction constatee : contravention possible": "Violation found: ticket possible",
   "Rien d'illegal": "Nothing illegal",
   "Approchez-vous de la personne.": "Move closer to the person.",
-  "Fouiller": "Search"
+  "Fouiller": "Search",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "Nothing illegal in this part. Keep searching.",
+  "Objet illegal trouve": "Illegal item found"
 }

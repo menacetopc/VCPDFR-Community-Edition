@@ -463,12 +463,13 @@ return function(M: any)
         if not is_top then return end
         local d = UI().draw
         -- Notifications and documents continue to use their existing game HUD.
-        if V.draw_radio_toast ~= nil then V.draw_radio_toast(p.toast) end
+        if V.finds == nil and V.draw_radio_toast ~= nil then V.draw_radio_toast(p.toast) end
         if V.own_ui_ready ~= nil and V.own_ui_ready() then
             V.record(paint_radio, p, true)
         elseif native_radio() or p.unseen > C.RADIO_UNSEEN_S then
             paint_radio(p, false)
         end
+        if V.finds ~= nil and not V.draw_finds(true) then V.draw_radio_toast(p.toast) end
         -- Keep the original document card separate from the radio. A long result
         -- has priority; the card can appear as soon as the sprite budget permits.
         if p.dialog ~= nil and V.card ~= nil and V.draw_doc ~= nil and (d.count == nil or d.count() < 120) then
@@ -665,12 +666,10 @@ return function(M: any)
     function V.radio_tick(me: string, dt: number)
         expected_dialog = false
         local p = active
-        local away = V.radio_away == true -- the officer needs both hands (controles/search.luau)
-        V.radio_away = false
         if p == nil then return end
         local job = pending
         pending = nil
-        if away or not M.available(me) then
+        if not M.available(me) then
             if V.panel == p and UI() ~= nil then pcall(UI().unfocus, p) end
             if p.dialog ~= nil then return_from_dialog(p) end
             active = nil

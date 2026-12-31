@@ -7,6 +7,7 @@ For everybody, human or AI, who continues this project. Read `docs/ARCHITECTURE.
 - **Do not change VISE.** It is the ground we build on. Everything from Leonida Dispatch may be rebuilt.
 - **Commits** run under `menacetopc` with the anonymous GitHub address. The message is a short changelog. An AI is named as co-author. No links to chat sessions, no other data of the AI.
 - **English** on GitHub. The comments in the code are partly French, from the original.
+- **Searching** works as in Leonida Dispatch, from the radio. Only its look is new: objects as pictures, green legal, red illegal. Y searches bodies and nothing else.
 - **Releases** only when the owner says so. A tag `v1.2.3` publishes at once.
 - **Say honestly** what has not been tested in the game.
 - **Credits** to Fritix, Zockernext and the others stay (GPL-3.0). Pictures are listed in `CREDITS.md`.

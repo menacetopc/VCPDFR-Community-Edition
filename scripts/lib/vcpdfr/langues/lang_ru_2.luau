@@ -18,6 +18,7 @@ return {
         ["rien"] = "НИЧЕГО",
         ["rien au radar de mon cote. continuez."] = "На радаре чисто. Продолжайте.",
         ["rien d'illegal"] = "Ничего незаконного",
+        ["rien d'illegal dans cette partie. continuez la fouille."] = "Здесь ничего незаконного. Продолжайте обыск.",
         ["rien d'illegal dans la voiture."] = "В машине ничего незаконного.",
         ["rien dans cette partie. continuez la fouille."] = "Здесь ничего. Ищите дальше.",
         ["rien sur eux."] = "При человеке ничего нет.",

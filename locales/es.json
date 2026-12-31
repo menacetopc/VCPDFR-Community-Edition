@@ -2942,12 +2942,13 @@
   "Objet suspect": "Objeto sospechoso",
   "ILLEGAL": "ILEGAL",
   "LEGAL": "LEGAL",
-  "INFRACTION": "INFRACCIÓN",
   "FOUILLE": "REGISTRO",
   "Fouille interrompue.": "Registro interrumpido.",
   "Objet illegal trouve : arrestation justifiee": "Objeto ilegal: detención justificada",
   "Infraction constatee : contravention possible": "Infracción: se puede multar",
   "Rien d'illegal": "Nada ilegal",
   "Approchez-vous de la personne.": "Acérquese a la persona.",
-  "Fouiller": "Registrar"
+  "Fouiller": "Registrar",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "Nada ilegal en esta parte. Siga registrando.",
+  "Objet illegal trouve": "Objeto ilegal encontrado"
 }

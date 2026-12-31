@@ -2942,12 +2942,13 @@
   "Objet suspect": "Verdächtiger Gegenstand",
   "ILLEGAL": "ILLEGAL",
   "LEGAL": "LEGAL",
-  "INFRACTION": "VERSTOSS",
   "FOUILLE": "DURCHSUCHUNG",
   "Fouille interrompue.": "Durchsuchung abgebrochen.",
   "Objet illegal trouve : arrestation justifiee": "Illegaler Gegenstand gefunden: Festnahme begründet",
   "Infraction constatee : contravention possible": "Verstoß festgestellt: Bußgeld möglich",
   "Rien d'illegal": "Nichts Illegales",
   "Approchez-vous de la personne.": "Gehen Sie näher an die Person heran.",
-  "Fouiller": "Durchsuchen"
+  "Fouiller": "Durchsuchen",
+  "Rien d'illegal dans cette partie. Continuez la fouille.": "Nichts Illegales in diesem Bereich. Suchen Sie weiter.",
+  "Objet illegal trouve": "Illegaler Gegenstand gefunden"
 }

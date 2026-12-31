@@ -1,12 +1,13 @@
 -- @sans-script-principal
--- La fouille : cible, objets trouves et leur statut, preuve seulement a la fin, looting du jeu coupe.
+-- La fouille : objets montres et leur couleur, Y pour les corps seulement, looting du jeu coupe, le reste comme avant.
 local T = require("vise_test")
 
 local function world()
-    local w: any = { at = { me = { 0, 0 }, ped = { 0, 1.5 }, car = { 1, 1 } }, dead = {}, cars = {}, calls = {}, hints = {}, peds = {}, seed = 3 }
+    local w: any = { at = { me = { 0, 0 }, ped = { 0, 1.5 }, car = { 1, 1 } }, dead = {}, cars = {}, calls = {}, hints = {}, results = {}, peds = {}, seed = 3 }
     local C: any = { ANIMAL_MODELS = { ["AB"] = true }, CONTROLS = {} }
     local V: any = { pad = true, nearby_peds = function() return table.clone(w.peds) end, ai = function(_, n) table.insert(w.calls, { n }) return true end }
     w.C, w.V = C, V
+    V.result = function(_, text) table.insert(w.results, text) end
     V.record_for = function(_, kind) w.kind = kind; return { name = "Ana Ray", carry = w.carry } end
     local M: any = { C = C, V = V, log = function() end, hint = function(_, text) table.insert(w.hints, text) end,
         call = function(n, _, ...)
@@ -29,60 +30,101 @@ end
 local BLOCK = "PAD::DISABLE_CONTROL_ACTION"
 
 T.test("fouille: Y fouille un corps, une fois, avec ses objets et leur statut", function()
-    local w, V = world()
+    local w, V, C = world()
     w.peds, w.dead.ped, w.carry = { "bird", "cop", "ped" }, true, { text = "un sac de cocaine", arrest = true }
     w.at.bird, w.at.cop, w.dead.bird, w.dead.cop = { 0, 0.5 }, { 0, 0.6 }, true, true
     w.run(0.3)
     T.equal(V.search_near, "ped", "ni un animal ni un collegue")
     T.truthy(V.search_begin("me"))
-    local f = V.finds
-    local found = {}
+    local f, found = V.finds, {}
     for i, e in f.items do
         T.truthy(type(e.name) == "string" and e.at < f.work)
-        if e.status == "illegal" then table.insert(found, e.id); T.truthy(i > 1) else T.equal(e.status, "legal") end
+        if e.illegal then table.insert(found, e.id); T.truthy(i > 1) end
     end
     T.equal(found, { "cocaine" })
     T.truthy(#f.items >= 3 and #f.items <= 5)
-    T.equal(V.radio_away, true)
     local told
     vise.events.on("vcpdfr.search", function(p) told = p end)
     w.run(f.work - 0.2)
     T.equal(f.done, false)
     w.run(0.4)
-    T.equal({ f.done, (select(2, V.finds_verdict(f))) }, { true, "illegal" })
+    T.equal({ f.done, V.finds_verdict(f) }, { true, "Objet illegal trouve", true })
     T.equal({ told.name, told.result, string.find(told.items, "cocaine", 1, true) ~= nil }, { "Ana Ray", "illegal", true })
-    w.run(w.C.FINDS_KEEP_S + 0.5)
+    w.run(C.FINDS_KEEP_S + 0.5)
     T.equal({ V.finds, V.search_near }, {}, "un corps ne se fouille qu'une fois")
 end)
 
-T.test("fouille: une personne controlee se fouille par la radio, jamais avec Y", function()
-    local w, V = world()
+T.test("fouille: la palpation fait ce qu'elle a toujours fait, seules les images sont nouvelles", function()
+    local w, V, C = world()
     local r = { name = "Bo Li", carry = { text = "un couteau pliant", arrest = false } }
     w.stop, w.peds = { stage = "stopped", driver = "ped", vehicle = "car", record = r }, { "ped" }
-    w.cars.ped = "car"
     V.frisk(r)
-    T.equal({ V.finds, w.hints[1] }, { nil, "Faites sortir le conducteur d'abord." })
-    w.cars.ped = nil
-    w.run(0.3)
-    T.equal(V.search_near, nil, "vivant : Y ne le fouille pas")
-    V.frisk(r)
-    for _, e in V.finds.items do T.equal(e.status, "legal", "un conducteur : ni arrestation ni contravention pour un couteau") end
-    T.equal(r.frisked, nil, "pas de preuve avant la fin")
+    T.equal(r.frisked, true, "aussitot")
+    for _, e in V.finds.items do T.equal(e.illegal, false, "un conducteur : ni arrestation ni contravention pour un couteau") end
+    T.equal(w.count("TASK::CLEAR_PED_TASKS") + w.count("TASK::TASK_START_SCENARIO_IN_PLACE_HASH"), 0, "l'agent ne fait rien de plus")
+    T.equal(#w.results, 0)
+    w.at.me = { 0, -50 } -- s'eloigner n'interrompt rien
     w.run(V.finds.work + 0.1)
-    T.equal(r.frisked, true)
+    T.equal(w.results, { "Vous avez trouve un couteau pliant." })
     local first = {}
     for _, e in V.finds.items do first[e.id] = true end
     V.frisk(r)
     for _, e in V.finds.items do T.truthy(first[e.id], "les memes objets la deuxieme fois") end
-    -- le controle est fini : l'image part vite
+    V.frisk({ name = "Cy" })
+    T.equal(#w.results, 2, "une image remplacee donne quand meme son message")
     w.run(V.finds.work + 0.1)
-    w.stop = nil
-    w.run(2.3)
+    T.equal(w.results[3], "Rien sur eux.")
+    w.stop = nil -- le controle est fini : l'image part vite
+    w.run(2.2)
     T.equal(V.finds, nil)
-    -- a pied, le catalogue connait une contravention
-    w.stop = { stage = "stopped", foot = true, driver = "ped", vehicle = "ped", record = { name = "Cy", carry = { text = "un slim jim et un tournevis", arrest = false } } }
-    V.frisk(w.stop.record)
-    T.equal((select(2, V.finds_verdict(V.finds))), "fine")
+    -- a pied, le catalogue connait une contravention : rouge
+    w.stop = { stage = "stopped", foot = true, driver = "ped", vehicle = "ped" }
+    V.frisk({ name = "Cy", carry = { text = "un slim jim et un tournevis", arrest = false } })
+    T.equal({ V.finds_verdict(V.finds) }, { "Infraction constatee : contravention possible", true })
+    -- pendant la fouille de la voiture, les images de la voiture restent
+    local car = V.finds
+    V.searching = {}
+    V.frisk({ name = "Cy" })
+    T.equal({ V.finds == car, w.results[#w.results] }, { true, "Rien sur eux." })
+    T.truthy(C.FINDS_KEEP_S > 2)
+end)
+
+T.test("fouille: les objets de la voiture, l'illegal seulement a sa place", function()
+    local _, V = world()
+    local r = { spot = "trunk", contraband = { text = "une canette de biere ouverte", arrest = false } }
+    for _, area in { "driver", "passenger", "rear", "trunk" } do
+        local illegal = 0
+        for _, e in V.car_finds(r, area) do if e.illegal then illegal += 1; T.equal({ e.id, e.fine }, { "beer", true }) end end
+        T.equal(illegal, if area == "trunk" then 1 else 0)
+    end
+end)
+
+T.test("fouille: les objets apparaissent l'un apres l'autre dans leur case, a cote de la radio aussi", function()
+    local w, V, C = world()
+    for _, name in { "G_C", "G_T", "G_M", "G_W", "G_H" } do C[name] = { 1, 1, 1, 1 } end
+    for _, width in { 1440, 1920, 2560 } do
+        for _, beside in { false, true } do
+            local shown = {}
+            V.UI = { draw = { width = function() return width end, height = function() return 1080 end, set_alpha = function() end, rect = function() end,
+                round_rect = function(x, _, rw) T.truthy(x >= 20 and x + rw <= width - (if beside then 430 else 0), width) end } }
+            V.put, V.cap = function() end, function(n) return n end
+            V.wrap_lines = function(_, text) return { text } end
+            V.picture = function(path, x, y, s) shown[path] = { x + s / 2, y + s / 2, s } end
+            V.record = function(fn, ...) fn(...) end
+            V.record_beside = function(fn, ...) fn(...) return true end
+            V.show_finds({ title = "X", name = "Y", items = V.car_finds({ spot = "rear", contraband = { text = "un sachet de cocaine", arrest = true }, car_things = { rear = { "gator" } } }, "rear"), work = 3 })
+            w.run(0.5)
+            V.draw_finds(beside)
+            local early = shown["vcpdfr/items/gator.png"]
+            T.truthy(early ~= nil and shown["vcpdfr/items/cocaine.png"] == nil, "le premier seulement")
+            w.run(2.7)
+            V.draw_finds(beside)
+            local a, b = shown["vcpdfr/items/gator.png"], shown["vcpdfr/items/cocaine.png"]
+            T.truthy(b[1] > a[1] and math.abs(a[2] - b[2]) < 1 and a[2] > 800)
+            T.near(a[1], early[1], 0.01)
+            T.near(a[2], early[2], 0.01)
+        end
+    end
 end)
 
 T.test("fouille: un passant vivant n'est jamais une cible", function()
@@ -95,16 +137,16 @@ T.test("fouille: un passant vivant n'est jamais une cible", function()
     T.equal(V.search_near, "ped")
 end)
 
-T.test("fouille: interrompue si l'agent s'eloigne ou si la personne attaque", function()
-    for _, change in { function(w) w.at.me = { 0, -9 } end, function(w) w.stop.armed = {} end, function(w) w.stop = nil end, function(w) w.cars.me = "car" end } do
+T.test("fouille: celle d'un corps s'arrete si l'agent s'eloigne, et ne compte pas", function()
+    for _, change in { function(w) w.at.me = { 0, -9 } end, function(w) w.cars.me = "car" end, function(w) w.dead.me = true end } do
         local w, V = world()
-        w.stop = { stage = "stopped", driver = "ped", vehicle = "car", record = { name = "Bo Li" } }
-        V.frisk(w.stop.record)
-        local r = w.stop.record
+        w.peds, w.dead.ped = { "ped" }, true
+        w.run(0.3)
+        V.search_begin("me")
         w.run(0.5)
         change(w)
         w.run(0.1)
-        T.equal({ V.finds, r.frisked }, {})
+        T.equal(V.finds, nil)
         T.equal(w.hints[#w.hints], "Fouille interrompue.")
         T.equal(w.count("TASK::CLEAR_PED_TASKS"), 1)
     end

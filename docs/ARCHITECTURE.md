@@ -50,9 +50,11 @@ The game measures angles in **radians**: 0 looks north and grows against the clo
 
 `controles/search.luau`, the objects in `controles/items.luau`. On duty and on foot the game's looting actions (`INPUT_LOOT` and its relatives) are switched off every tick. The game names its actions by the joaat hash of their name; `INPUT_ENTER` and `INPUT_CONTEXT` fit that rule. The actions that share Y are taken away only next to a body.
 
-Four times a second the script looks for a body in reach; Y searches it. Living people and cars are searched from the radio only, that is the wish of the owner. What is found comes from the record of the person (`carry`, `contraband`); everyday objects only fill the pockets and stay the same when the search is repeated. Only a finished search counts as proof (`frisked`, `searched`).
+Four times a second the script looks for a body in reach; Y searches it. Living people and cars are searched from the radio only, and that works as it did in Leonida Dispatch: `controles/interactions.luau` decides when a search counts. The pictures only show it.
 
-The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing.
+`V.show_finds` takes the finds and shows them one after the other in a menu at the bottom of the screen. Green is legal, red is illegal. The illegal ones come from the record of the person (`carry`, `contraband`); everyday objects only fill it up and stay the same when the search is repeated.
+
+The pictures are drawn by `vcpdfr_ui`, or by the game when the plugin is missing. Beside the open radio there may be no room left for them in one frame; the text message is shown then.
 
 ## Weapons and items
 

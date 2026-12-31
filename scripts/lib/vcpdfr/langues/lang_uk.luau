@@ -1089,7 +1089,6 @@ return {
         ["individu arme"] = "Озброєна людина",
         ["individu arme dans le secteur. intervention prioritaire."] = "Озброєна людина в районі. Терміновий виїзд.",
         ["information"] = "ІНФОРМАЦІЯ",
-        ["infraction"] = "ПОРУШЕННЯ",
         ["infraction au code de la route"] = "Порушення ПДР",
         ["infraction constatee : contravention possible"] = "Порушення: можна виписати штраф",
         ["injured driver not treated"] = "пораненому водієві не допомогли",
@@ -1599,6 +1598,7 @@ return {
         ["nowhere in particular, just driving."] = "Нікуди, просто катаюся.",
         ["numpad"] = "NUMPAD",
         ["objectifs du service et primes."] = "Цілі зміни та премії.",
+        ["objet illegal trouve"] = "Знайдено незаконний предмет",
         ["objet illegal trouve : arrestation justifiee"] = "Знайдено незаконне: арешт обґрунтований",
         ["objet suspect"] = "Підозрілий предмет",
         ["objet trouve"] = "ЗНАЙДЕНО",
@@ -2030,7 +2030,6 @@ return {
         ["retrouver un vehicule recherche"] = "Знайти авто в розшуку",
         ["retrouver un vehicule vole qui circule dans le secteur."] = "Знайти викрадене авто, що їздить у районі.",
         ["revenir"] = "Повернутися",
-        ["revenir a votre place de stationnement, pres de la base."] = "Повернутися на стоянку поруч із базою.",
     },
     prefixes = {
         [" "] = {

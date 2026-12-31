@@ -1,7 +1,7 @@
--- VCPDFR: searching people, bodies and cars. While on duty it takes the place of the game's looting on Y.
---   on foot next to a body   Y searches it (keyboard: the stop key)
---   everything else          from the radio: the person we stopped, and the car part by part (controles/interactions.luau)
--- The finds appear one after the other as pictures at the bottom of the screen, above each whether it is illegal.
+-- VCPDFR: what a search looks like, and the search of bodies.
+-- Every search shows its finds as pictures: one after the other in a menu at the bottom, green = legal, red = illegal.
+-- How searches of people and cars work is not decided here: they start from the radio, controles/interactions.luau does the car.
+-- New is only the body: while on duty Y searches it (keyboard: the stop key) instead of the game's looting.
 -- Nothing changes hands: the officer finds what the record says (r.carry, r.contraband), everyday things only fill it up.
 -- Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
 local Items = require("vcpdfr/controles/items")
@@ -11,10 +11,9 @@ return function(M: any)
     local call, log, hint, valid, dist_between, vehicle_of, is_dead = M.call, M.log, M.hint, M.valid, M.dist_between, M.vehicle_of, M.is_dead
 
     C.SEARCH_BODY_M = 2.4
-    C.SEARCH_STOP_M = 2.6
-    C.SEARCH_LEAVE_M = 4.0 -- further away the search ends
+    C.SEARCH_LEAVE_M = 4.0 -- further away the search of a body ends
     C.SEARCH_LOOK_S = 0.25 -- how often a body is looked for
-    C.SEARCH_START_S, C.SEARCH_ITEM_S = 1.0, 0.8 -- until the first find, then per find
+    C.FINDS_START_S, C.FINDS_ITEM_S = 0.4, 0.75 -- until the first find, then per find
     C.FINDS_KEEP_S = 9 -- the finds stay on the screen after the search
     C.BODY = { id = "self", title = "Fouille", on_foot = true, warrant = 0.15, contraband = 0.35 }
     -- The game's own looting. Its actions are named by joaat like the others we use (INPUT_ENTER is 0xCEFD9220):
@@ -24,18 +23,12 @@ return function(M: any)
     C.LOOT_SHARED = { 0xCEFD9220, 0xB73BCA77, 0xD51B784F }
     C.SEARCH_SCENARIO = 0xA23C560A -- the officer rummages, as at a car
 
-    V.finds = nil -- the search on the screen: { title, name, items, t, work, done, s, target, far, finish }
+    V.finds = nil -- the search on the screen, see V.show_finds
     V.search_near = nil -- the body in reach
 
     -- ---------------------------------------------------------------------
     -- What is found
     -- ---------------------------------------------------------------------
-    -- arrest = a reason to arrest; a ticket only where the fine catalogues know one (C.OFFENSES, C.FOOT_OFFENSES)
-    local function status(item: any, car: boolean, on_foot: boolean): string
-        if item.arrest then return "illegal" end
-        return if car or on_foot then "fine" else "legal"
-    end
-
     local function some(pool: { string }, count: number): { string }
         local left, out = table.clone(pool), {}
         for _ = 1, count do
@@ -48,16 +41,15 @@ return function(M: any)
     local function finds_of(known: { string }, find: any, car: boolean, on_foot: boolean): { any }
         local list: { any } = {}
         for _, id in known do
-            table.insert(list, { id = id, name = Items.NAMES[id], status = "legal" })
+            table.insert(list, { id = id, name = Items.NAMES[id], illegal = false })
         end
         if find ~= nil then
             local id = Items.id_of(find.text)
+            -- illegal: it justifies an arrest, or a ticket the fine catalogues know (C.OFFENSES, C.FOOT_OFFENSES)
+            local fine = not find.arrest and (car or on_foot)
             -- without a picture of its own the text says what it is
-            local entry = { id = id, name = if id == "evidence" then find.text else Items.NAMES[id], status = status(find, car, on_foot) }
+            local entry = { id = id, name = if id == "evidence" then find.text else Items.NAMES[id], illegal = find.arrest == true or fine, fine = fine }
             table.insert(list, if #list == 0 then 1 else 2 + math.floor(M.rand() * #list), entry) -- never the first one
-        end
-        for i, entry in list do
-            entry.at = C.SEARCH_START_S + (i - 1) * C.SEARCH_ITEM_S
         end
         return list
     end
@@ -78,111 +70,75 @@ return function(M: any)
     end
 
     -- ---------------------------------------------------------------------
-    -- The search itself
+    -- The finds on the screen. This only shows: whatever the search means is decided by the caller.
     -- ---------------------------------------------------------------------
-    local function face(me: string, target: string)
-        local x, y = M.pos(me)
-        local tx, ty = M.pos(target)
-        if x ~= nil and tx ~= nil then
-            call("ENTITY::SET_ENTITY_HEADING", "h,f32->", me, math.atan2(-(tx - x), (ty :: number) - (y :: number))) -- radians
-        end
-    end
-
-    function V.searching_now(): boolean
-        return V.finds ~= nil and not V.finds.done
-    end
-
-    -- o: title, name, items, target (who or what must stay in reach), far (metres), s (its stop), finish()
-    function V.begin_finds(me: string, o: any): boolean
-        if V.searching_now() then return false end
-        o.t, o.done = 0, false
-        o.work = C.SEARCH_START_S + math.max(1, #o.items) * C.SEARCH_ITEM_S
-        V.finds = o
-        V.radio_away = true -- both hands are needed
-        face(me, o.target)
-        V.ai("search", "TASK::TASK_START_SCENARIO_IN_PLACE_HASH", "h,u32,i32,b,u32,f32,b->", me, C.SEARCH_SCENARIO,
-            math.floor(o.work * 1000), true, 0, 0.0, false)
-        log("search: " .. o.title .. ", " .. #o.items .. " things")
-        return true
-    end
-
-    -- why = nil: silently
-    function V.cancel_finds(why: string?)
-        if V.finds == nil then return end
-        local open = not V.finds.done
+    -- o: title, name, items; work = seconds until everything is shown; s = its stop; after() when everything is shown
+    function V.show_finds(o: any)
+        local before = V.finds
         V.finds = nil
-        if open then
-            local me = M.player_ped()
-            if me ~= nil then call("TASK::CLEAR_PED_TASKS", "h,b->", me, true) end
-            if why ~= nil then hint("RECHERCHE", why, 4) end
+        if before ~= nil and not before.done and before.after ~= nil then before.after() end -- its message is not lost
+        local n = #o.items
+        o.t, o.done = 0, false
+        o.work = o.work or C.FINDS_START_S + math.max(1, n) * C.FINDS_ITEM_S
+        for i, entry in o.items do
+            entry.at = C.FINDS_START_S + (i - 1) * (o.work - C.FINDS_START_S) / n
         end
+        V.finds = o
     end
 
-    local function count(items: { any }, what: string): number
-        local n = 0
-        for _, entry in items do
-            if entry.status == what then n += 1 end
-        end
-        return n
+    function V.hide_finds()
+        V.finds = nil
     end
 
-    -- the line under the pictures
-    local function verdict(f: any): (string, string)
-        if count(f.items, "illegal") > 0 then return "Objet illegal trouve : arrestation justifiee", "illegal" end
-        if count(f.items, "fine") > 0 then return "Infraction constatee : contravention possible", "fine" end
-        return "Rien d'illegal", "legal"
+    local function verdict(f: any): (string, boolean)
+        local fine = false
+        for _, entry in f.items do
+            if entry.illegal and not entry.fine then return if f.body ~= nil then "Objet illegal trouve" else "Objet illegal trouve : arrestation justifiee", true end
+            fine = fine or entry.fine == true
+        end
+        if fine then return if f.body ~= nil then "Objet illegal trouve" else "Infraction constatee : contravention possible", true end
+        return "Rien d'illegal", false
     end
     V.finds_verdict = verdict
-
-    local function broken_off(f: any, me: string): boolean
-        local s = f.s
-        return is_dead(me) or vehicle_of(me) ~= nil or not valid(f.target) or dist_between(me, f.target) > f.far
-            or (s ~= nil and (M.stop() ~= s or s.stage ~= "stopped" or s.armed ~= nil))
-    end
 
     local function update_finds(me: string, dt: number)
         local f = V.finds
         if f == nil then return end
         f.t += dt
-        if not f.done then
-            if broken_off(f, me) then
-                V.cancel_finds("Fouille interrompue.")
-            elseif f.t >= f.work then
-                f.done = true
-                call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
-                f.finish()
-                local names, ids = {}, {}
-                for _, entry in f.items do
-                    table.insert(names, entry.id .. "=" .. entry.status)
-                    table.insert(ids, entry.id)
-                end
-                vise.events.emit("vcpdfr.search", { name = f.name, items = table.concat(ids, " "), result = select(2, verdict(f)) }) -- docs/API.md
-                log("search done: " .. (if #names > 0 then table.concat(names, ", ") else "nothing"))
+        if f.body ~= nil and not f.done
+            and (is_dead(me) or vehicle_of(me) ~= nil or not valid(f.body) or dist_between(me, f.body) > C.SEARCH_LEAVE_M) then
+            V.finds = nil
+            call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
+            hint("RECHERCHE", "Fouille interrompue.", 4)
+            return
+        end
+        if not f.done and f.t >= f.work then
+            f.done = true
+            local names, ids = {}, {}
+            for _, entry in f.items do
+                table.insert(names, entry.id .. (if entry.illegal then "=illegal" else "=legal"))
+                table.insert(ids, entry.id)
             end
-        elseif f.t >= f.work + C.FINDS_KEEP_S or (f.s ~= nil and M.stop() ~= f.s and f.t < f.work + C.FINDS_KEEP_S - 2) then
-            -- the stop is over: two more seconds to read
-            if f.t >= f.work + C.FINDS_KEEP_S then V.finds = nil else f.t = f.work + C.FINDS_KEEP_S - 2 end
+            log("search done: " .. (if #names > 0 then table.concat(names, ", ") else "nothing"))
+            if f.after ~= nil then f.after() end
+            vise.events.emit("vcpdfr.search", { name = f.name, items = table.concat(ids, " "), result = if select(2, verdict(f)) then "illegal" else "legal" }) -- docs/API.md
         end
+        if f.s ~= nil and M.stop() ~= f.s then f.t = math.max(f.t, f.work + C.FINDS_KEEP_S - 2) end -- the stop is over: two seconds to read
+        if f.t >= f.work + C.FINDS_KEEP_S then V.finds = nil end
     end
 
-    function V.search_person(me: string, s: any): boolean
-        local r = s.record
-        if vehicle_of(s.driver) ~= nil then
-            hint("RECHERCHE", "Faites sortir le conducteur d'abord.", 4)
-            return false
+    -- the radio's line "Palper": the check itself is done at once, as it always was
+    function V.frisk(r: any)
+        r.frisked = true
+        local s = M.stop()
+        local function tell()
+            V.result("Fouille", if r.carry ~= nil then "Vous avez trouve " .. r.carry.text .. "." else "Rien sur eux.")
         end
-        if vehicle_of(me) ~= nil or dist_between(me, s.driver) > C.SEARCH_STOP_M + 0.6 then
-            hint("RECHERCHE", "Approchez-vous de la personne.", 4)
-            return false
+        if V.searching ~= nil then -- the car is being searched: its finds stay on the screen
+            tell()
+            return
         end
-        return V.begin_finds(me, { title = "FOUILLE", name = r.name, items = person_finds(r, s.foot == true), target = s.driver,
-            far = C.SEARCH_LEAVE_M, s = s, finish = function() r.frisked = true end })
-    end
-
-    -- the radio's line "Palper"
-    function V.frisk(_r: any)
-        local me, s = M.player_ped(), M.stop()
-        if me ~= nil and s ~= nil then V.search_person(me, s) end
+        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, s ~= nil and s.foot == true), s = s, after = tell })
     end
 
     -- ---------------------------------------------------------------------
@@ -198,7 +154,7 @@ return function(M: any)
     end
 
     local function look(me: string): string?
-        if vehicle_of(me) ~= nil or V.searching_now() then return nil end
+        if vehicle_of(me) ~= nil or V.searching ~= nil or (V.finds ~= nil and V.finds.body ~= nil and not V.finds.done) then return nil end
         local s = M.stop()
         if s ~= nil and people[s.driver] == nil then
             if people_n >= 40 then people, people_n = {}, 0 end
@@ -225,10 +181,18 @@ return function(M: any)
         if body == nil or not valid(body) then return false end
         V.search_near = nil
         local r = people[body] or V.record_for(body, C.BODY, false)
-        return V.begin_finds(me, { title = "FOUILLE", name = r.name, items = person_finds(r, true), target = body, far = C.SEARCH_LEAVE_M,
-            finish = function()
-                searched[body], r.frisked = true, true
-            end })
+        V.show_finds({ title = "FOUILLE", name = r.name, items = person_finds(r, true), body = body, after = function()
+            searched[body], r.frisked = true, true
+            call("TASK::CLEAR_PED_TASKS", "h,b->", me, true)
+        end })
+        local x, y = M.pos(me)
+        local bx, by = M.pos(body)
+        if x ~= nil and bx ~= nil then
+            call("ENTITY::SET_ENTITY_HEADING", "h,f32->", me, math.atan2(-(bx - x), (by :: number) - (y :: number))) -- radians
+        end
+        V.ai("search", "TASK::TASK_START_SCENARIO_IN_PLACE_HASH", "h,u32,i32,b,u32,f32,b->", me, C.SEARCH_SCENARIO,
+            math.floor(V.finds.work * 1000), true, 0, 0.0, false)
+        return true
     end
 
     local wait = 0.0
@@ -243,7 +207,7 @@ return function(M: any)
             for _, h in C.LOOT_CONTROLS do -- an officer searches, he does not loot
                 call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
             end
-            if V.pad == true and (V.search_near ~= nil or V.searching_now()) then
+            if V.pad == true and V.search_near ~= nil then
                 for _, h in C.LOOT_SHARED do
                     call("PAD::DISABLE_CONTROL_ACTION", "i32,u32,b->", 0, h, false)
                 end
@@ -254,74 +218,71 @@ return function(M: any)
 
     function V.leave_search() -- off duty
         V.search_near = nil
-        V.cancel_finds(nil)
+        V.hide_finds()
     end
 
     -- ---------------------------------------------------------------------
     -- On the screen
     -- ---------------------------------------------------------------------
-    local TW, TILE, CHIP, GAP, PAD = 156, 138, 28, 12, 22
-    local LOOKS = {
-        illegal = { word = "ILLEGAL", bg = { 214, 40, 52, 1 }, ink = { 255, 255, 255, 1 } },
-        fine = { word = "INFRACTION", bg = { 255, 178, 56, 1 }, ink = { 18, 20, 26, 1 } },
-        legal = { word = "LEGAL", bg = { 34, 140, 84, 1 }, ink = { 255, 255, 255, 1 } },
-    }
+    local TW, TILE, CHIP, GAP, PAD = 150, 122, 26, 12, 22 -- units of a screen 1080 high
+    local PICTURE, POP_S = 108, 0.2
+    local RED, GREEN, WHITE = { 214, 40, 52, 1 }, { 34, 140, 84, 1 }, { 255, 255, 255, 1 }
+    local RADIO_W = 436 -- the open radio, bottom right
 
-    local function tile(f: any, entry: any, x: number, y: number)
-        local Draw = V.UI.draw
-        local age = f.t - entry.at
-        if age < 0 then -- not found yet
-            Draw.round_rect(x, y + CHIP + 6, TW, TILE, 10, { 32, 51, 67, 0.45 })
-            V.put("?", x + TW / 2, y + CHIP + 6 + TILE / 2 - 16, 32, "bold", { 126, 146, 166, 0.6 }, "center")
-            return
-        end
-        local look_ = LOOKS[entry.status]
-        local pop = math.clamp(age / 0.2, 0, 1)
-        if entry.status ~= "legal" then -- a coloured edge
-            Draw.round_rect(x - 3, y + CHIP + 3, TW + 6, TILE + 6, 12, look_.bg)
-        end
-        Draw.round_rect(x, y + CHIP + 6, TW, TILE, 10, { 62, 86, 108, 1 })
-        local size = 118 * (0.7 + 0.3 * pop)
-        V.picture(Items.picture(entry.id), x + (TW - size) / 2, y + CHIP + 6 + (TILE - size) / 2, size, size, { 255, 255, 255, pop })
-        if age >= 0.3 then -- first the object, then the verdict
-            Draw.round_rect(x, y, TW, CHIP, 6, look_.bg)
-            V.put(look_.word, x + TW / 2, y + 8, 12, "bold", look_.ink, "center", TW - 12)
-        end
-        local text = if V.locale ~= nil then V.locale.text(entry.name) else entry.name
-        for i, line in V.wrap_lines(entry, text, V.cap(11, "plain"), TW - 4) do
-            if i <= 2 then
-                V.put(line, x + TW / 2, y + CHIP + TILE + 17 + (i - 1) * 20, 11, "plain", C.G_W, "center", TW)
-            end
-        end
-    end
-
-    local function paint(f: any)
+    local function paint(f: any, beside: boolean)
         local Draw = V.UI.draw
         local n = #f.items
-        local W = math.max(560, PAD * 2 + n * TW + math.max(0, n - 1) * GAP)
-        local H = 58 + (if n > 0 then CHIP + TILE + 62 else 0) + 46
-        local x, y = (Draw.width() - W) / 2, Draw.height() - 56 - H
+        local full = math.max(560, PAD * 2 + n * TW + math.max(0, n - 1) * GAP)
+        local right = Draw.width() - (if beside then RADIO_W else 24)
+        local k = math.min(1, (right - 24) / full) -- narrow screens
+        local W, H = full * k, (58 + (if n > 0 then CHIP + TILE + 58 else 0) + 42) * k
+        local x, y = math.clamp((Draw.width() - W) / 2, 24, math.max(24, right - W)), Draw.height() - 40 - H
+        local function put(text: string, tx: number, ty: number, size: number, face: string, col: any, align: string?, room: number?)
+            V.put(text, tx, ty, size * k, face, col, align, room)
+        end
         Draw.set_alpha(math.min(1, f.t / 0.15, math.max(0, f.work + C.FINDS_KEEP_S - f.t) / 0.25))
-        Draw.round_rect(x, y, W, H, 14, { 8, 20, 32, 0.9 })
-        V.put(f.title, x + PAD, y + 19, 17, "bold", C.G_W)
-        V.put(f.name, x + W - PAD, y + 21, 13, "plain", C.G_M, "right", W * 0.55)
-        local tint = C.G_C
+        Draw.round_rect(x, y, W, H, 14 * k, { 8, 20, 32, 0.9 })
+        put(f.title, x + PAD * k, y + 19 * k, 17, "bold", C.G_W, nil, W * 0.55)
+        put(f.name, x + W - PAD * k, y + 21 * k, 13, "plain", C.G_M, "right", W * 0.4)
+        local line = GREEN
         for _, entry in f.items do
-            if entry.status == "illegal" and f.t >= entry.at + 0.3 then tint = LOOKS.illegal.bg end
+            if entry.illegal and f.t >= entry.at then line = RED end
         end
-        Draw.rect(x + PAD, y + 48, W - PAD * 2, 3, C.G_T)
-        Draw.rect(x + PAD, y + 48, (W - PAD * 2) * math.clamp(f.t / f.work, 0, 1), 3, tint)
-        local left = x + (W - n * TW - math.max(0, n - 1) * GAP) / 2
+        Draw.rect(x + PAD * k, y + 48 * k, W - PAD * 2 * k, 3 * k, C.G_T)
+        Draw.rect(x + PAD * k, y + 48 * k, (W - PAD * 2 * k) * math.clamp(f.t / f.work, 0, 1), 3 * k, line)
+
+        local left = x + (W - (n * TW + math.max(0, n - 1) * GAP) * k) / 2
+        local w, side, top = TW * k, TILE * k, y + (64 + CHIP + 6) * k
         for i, entry in f.items do
-            tile(f, entry, left + (i - 1) * (TW + GAP), y + 64)
+            local tx = left + (i - 1) * (TW + GAP) * k
+            local age = f.t - entry.at
+            if age >= 0 then
+                local tint = if entry.illegal then RED else GREEN
+                Draw.round_rect(tx - 3 * k, top - 3 * k, w + 6 * k, side + 6 * k, 12 * k, tint)
+                Draw.round_rect(tx, top, w, side, 10 * k, { 62, 86, 108, 1 })
+                Draw.round_rect(tx, top - (CHIP + 6) * k, w, CHIP * k, 6 * k, tint)
+                put(if entry.illegal then "ILLEGAL" else "LEGAL", tx + w / 2, top - (CHIP - 2) * k, 12, "bold", WHITE, "center", w - 12 * k)
+                local text = if V.locale ~= nil then V.locale.text(entry.name) else entry.name
+                for row, words in V.wrap_lines(entry, text, V.cap(11 * k, "plain"), w - 4) do
+                    if row <= 2 then
+                        put(words, tx + w / 2, top + side + (11 + (row - 1) * 20) * k, 11, "plain", C.G_W, "center", w)
+                    end
+                end
+                local pop = math.clamp(age / POP_S, 0, 1)
+                local size = PICTURE * k * (0.8 + 0.2 * pop)
+                V.picture(Items.picture(entry.id), tx + (w - size) / 2, top + (side - size) / 2, size, size, { 255, 255, 255, pop })
+            else
+                Draw.round_rect(tx, top, w, side, 10 * k, { 32, 51, 67, 0.45 })
+            end
         end
-        local fy = y + H - 34
-        if not f.done then
-            V.put("Fouille en cours...", x + W / 2, fy, 13, "plain", C.G_M, "center")
-            return
+
+        local fy = y + H - 34 * k
+        if f.done then
+            local text, bad = verdict(f)
+            put(text, x + W / 2, fy, 14, "bold", if bad then { 255, 120, 124, 1 } else { 110, 220, 160, 1 }, "center", W - PAD * 2 * k)
+        else
+            put("Fouille en cours...", x + W / 2, fy, 13, "plain", C.G_M, "center", W - PAD * 2 * k)
         end
-        local text, how = verdict(f)
-        V.put(text, x + W / 2, fy, 14, "bold", if how == "illegal" then { 255, 120, 124, 1 } elseif how == "fine" then C.G_H else { 110, 220, 160, 1 }, "center", W - PAD * 2)
     end
 
     -- the button beside a body
@@ -334,12 +295,21 @@ return function(M: any)
         V.draw_prompt(p, x + 18, y + 10, 30)
     end
 
-    function V.draw_finds()
-        if V.finds ~= nil then
-            V.record(paint, V.finds)
-            V.UI.draw.set_alpha(1)
-        elseif V.search_near ~= nil and M.show_hud() then
-            paint_prompt()
+    -- beside: the radio is open. false = no room for the pictures, the caller shows the text instead
+    function V.draw_finds(beside: boolean?): boolean
+        local Draw = V.UI.draw
+        if V.finds == nil then
+            if beside ~= true and V.search_near ~= nil and M.show_hud() then paint_prompt() end
+            return true
         end
+        local drawn = true
+        if beside ~= true then
+            V.record(paint, V.finds, false)
+        elseif not V.record_beside(paint, V.finds, true) then
+            drawn = Draw.count == nil or Draw.count() < 150 -- the game draws ~360 pieces a frame
+            if drawn then paint(V.finds, true) end
+        end
+        Draw.set_alpha(1)
+        return drawn
     end
 end

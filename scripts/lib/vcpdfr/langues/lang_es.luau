@@ -1089,7 +1089,6 @@ return {
         ["individu arme"] = "Individuo armado",
         ["individu arme dans le secteur. intervention prioritaire."] = "Individuo armado en la zona. Intervención prioritaria.",
         ["information"] = "INFORMACIÓN",
-        ["infraction"] = "INFRACCIÓN",
         ["infraction au code de la route"] = "Infracción de tráfico",
         ["infraction constatee : contravention possible"] = "Infracción: se puede multar",
         ["injured driver not treated"] = "conductor lesionado no tratado",
@@ -1599,6 +1598,7 @@ return {
         ["nowhere in particular, just driving."] = "A ningún lugar en particular, solo conduciendo.",
         ["numpad"] = "TECL NUMÉRICO",
         ["objectifs du service et primes."] = "Objetivos del servicio y primas.",
+        ["objet illegal trouve"] = "Objeto ilegal encontrado",
         ["objet illegal trouve : arrestation justifiee"] = "Objeto ilegal: detención justificada",
         ["objet suspect"] = "Objeto sospechoso",
         ["objet trouve"] = "ARTÍCULO ENCONTRADO",
@@ -2034,6 +2034,7 @@ return {
         ["rien"] = "NADA",
         ["rien au radar de mon cote. continuez."] = "Nada en mi radar. Continúe.",
         ["rien d'illegal"] = "Nada ilegal",
+        ["rien d'illegal dans cette partie. continuez la fouille."] = "Nada ilegal en esta parte. Siga registrando.",
         ["rien d'illegal dans la voiture."] = "No hay nada ilegal en el vehículo.",
         ["rien dans cette partie. continuez la fouille."] = "Nada en esta zona. Continúe el registro.",
         ["rien sur eux."] = "La persona no lleva nada.",
@@ -2535,7 +2536,6 @@ return {
         ["vous : le central, montrez-moi le statut ?"] = "Usted: central, ¿cuál es mi estado?",
         ["vous avez abattu un appareil sans sommation."] = "Ha derribado una aeronave sin previo aviso.",
         ["vous avez coule un bateau pendant un controle."] = "Ha hundido un barco durante un control.",
-        ["vous avez d'abord besoin d'un collegue de patrouille (parlez a un officier a pied)."] = "Primero necesita un compañero de patrulla (hable con un agente a pie).",
     },
     prefixes = {
         [" "] = {

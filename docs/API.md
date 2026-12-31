@@ -105,7 +105,7 @@ Listen with `vise.events.on(name, function(p) ... end)`. The state is compared f
 | `vcpdfr.call` | `activity`, `before`, `call`, `title` | the officer's activity or call changes |
 | `vcpdfr.stop` | `stage`, `before`, `name` | a stop moves on; `stage` is `"over"` at the end |
 | `vcpdfr.arrest` | `name`, `call` | somebody is put in handcuffs |
-| `vcpdfr.search` | `name`, `items`, `result` | a search is finished. `items` are the names of the pictures, separated by spaces, `result` is `"legal"`, `"fine"` or `"illegal"` |
+| `vcpdfr.search` | `name`, `items`, `result` | a search is finished. `items` are the names of the pictures, separated by spaces, `result` is `"legal"` or `"illegal"` |
 | `vcpdfr.custody` | `prisoners`, `before` | a prisoner comes or goes |
 
 `name` is the name on the papers of the person. Stages of a stop include `locate`, `halting`, `stopped`, `pursuit`, `foot_chase` and `armed_fight`.
