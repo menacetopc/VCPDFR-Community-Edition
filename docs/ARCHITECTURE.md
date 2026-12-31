@@ -66,7 +66,7 @@ Every value of every script stands in the shared table `C`, every function other
 
 Backpack, trunk and waiting cases are saved (`evidence`). When the game removes the car, the next patrol car has the evidence; only a burnt car loses it.
 
-`carriere/prosecutor.luau` weighs a case when its evidence has arrived. The seriousness comes from the thing or the charge (`CASE_SEVERITY`), the pieces needed from `CASE_NEED`, the bonus from `CASE_BONUS`. The experience for the arrest itself waits in `case.pay`: without charges nobody gets it. Things that are lost prove nothing. Cases without evidence to hand in, such as a breath test or a warrant, go to court at once (`career.luau`).
+`carriere/prosecutor.luau` weighs a case when its evidence has arrived. The seriousness comes from the thing or the charge (`CASE_SEVERITY`), the pieces needed from `CASE_NEED` (never more than the case has to offer), the bonus from `CASE_BONUS`. The experience for the arrest itself waits in `case.pay`: without charges nobody gets it. Things that are lost prove nothing. Cases without evidence to hand in, such as a breath test or a warrant, go to court at once (`career.luau`).
 
 While evidence is on its way, `V.evidence_due()` keeps dispatch from sending a new call. The player can give the case up with the key that ends a call.
 

@@ -36,7 +36,7 @@ end)
 T.test("parquet: faits graves, trop peu de preuves : rien du tout", function()
     local w, V = world()
     V.prosecute(case(ASSAULT), 0, { secured = 1, total = 6 }) -- une trace, et ce que l'agent a vu
-    V.prosecute(case(thing("une arme de poing")), 1, nil)
+    V.prosecute(case(thing("une arme de poing"), { text = "Vehicle theft", proven = false, how = "plate check" }), 1, nil)
     V.prosecute(case(thing("un sac de cocaine", false)), 0, nil) -- perdues en route
     T.equal(w.xp, 0)
     T.equal(w.notes, { { false }, { false }, { false } })
@@ -47,10 +47,18 @@ T.test("parquet: le salaire de l'arrestation attend aussi la decision", function
     local w, V, C = world()
     local c = case(thing("une arme de poing"))
     c.pay = 160
-    V.prosecute(c, 1, nil)
+    V.prosecute(c, 0, nil)
     T.equal(w.xp, 0)
-    V.prosecute(c, 3, nil)
+    V.prosecute(c, 1, nil)
     T.equal(w.xp, 160 + C.CASE_BONUS[3])
+end)
+
+T.test("parquet: jamais plus de preuves que l'affaire n'en offre", function()
+    local w, V, C = world()
+    V.prosecute(case(thing("une arme de poing")), 1, nil) -- l'arme est tout ce qu'il y avait
+    T.equal(w.xp, C.CASE_BONUS[3])
+    V.prosecute(case(ASSAULT, thing("une arme de poing")), 1, nil)
+    T.equal(w.xp, C.CASE_BONUS[3] * 2)
 end)
 
 T.test("parquet: assez, mais pas tout : demi-prime", function()
@@ -60,6 +68,6 @@ T.test("parquet: assez, mais pas tout : demi-prime", function()
     V.prosecute(case(TEST, thing("un sac de cocaine"), { text = "Vehicle theft", proven = false, how = "plate check" }), 1, nil)
     T.equal(w.xp, C.CASE_BONUS[3] / 2 + C.CASE_BONUS[2] / 2)
     -- ce que l'agent a vu ne compte qu'une fois
-    V.prosecute(case(ASSAULT, { text = "Fleeing a police officer", proven = true }), 1, nil)
+    V.prosecute(case(ASSAULT, { text = "Fleeing a police officer", proven = true }), 0, { secured = 1, total = 5 })
     T.equal(w.notes[3], { false })
 end)

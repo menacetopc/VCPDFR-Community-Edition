@@ -9,7 +9,7 @@ return function(M: any)
     local C: any, V: any, log, hint = M.C, M.V, M.log, M.hint
 
     -- light, medium, serious
-    C.CASE_NEED = { 1, 2, 3 } -- pieces of evidence for charges
+    C.CASE_NEED = { 1, 2, 3 } -- pieces of evidence for charges, never more than the case has to offer
     C.CASE_BONUS = { 40, 120, 260 } -- experience, the pay follows
     C.CASE_PARTIAL = 0.5 -- of it when something is missing
     C.CASE_SEVERITY = { -- what somebody had on them, by picture (controles/items.luau)
@@ -35,8 +35,10 @@ return function(M: any)
     -- pieces: what arrived for this person; scene: { secured, total } of the shooting, or nil
     function V.prosecute(case: any, pieces: number, scene: any)
         local complete = true
-        local seen = 0
+        local seen, there = 0, 0 -- there: what could have been secured at all
+        local watched = 0
         for _, c in case.charges do
+            if c.bag or c.how ~= nil then there += 1 else watched = 1 end
             if not c.proven then
                 complete = false
             elseif not c.bag then
@@ -44,12 +46,14 @@ return function(M: any)
             end
         end
         pieces += seen
+        there += watched
         if scene ~= nil then
             pieces += scene.secured
+            there += scene.total
             complete = complete and scene.secured >= scene.total
         end
         local severity = V.case_severity(case)
-        local need = C.CASE_NEED[severity]
+        local need = math.clamp(there, 1, C.CASE_NEED[severity])
         log(string.format("prosecution: %s, severity %d, %d of %d pieces, complete %s", case.name, severity, pieces, need, tostring(complete)))
         if pieces < need then
             V.note("case", false)

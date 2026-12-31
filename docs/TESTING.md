@@ -41,7 +41,8 @@ The automatic tests check the scripts, the plugins and the launcher, but not the
 - [ ] At the trunk: it opens, the backpack lies in it, it closes again
 - [ ] At the station: take it out, hand it in, experience and verdict follow
 - [ ] No new call while evidence is not handed in, one again afterwards
-- [ ] Weapon found and nothing else: no charges, no experience. With casings and photo: charges and bonus
+- [ ] A weapon found in a traffic stop and handed in: charges and full bonus
+- [ ] After a shootout only one of the traces secured: no charges, no experience. All of them: charges and full bonus
 - [ ] After a restart the evidence is still there
 - [ ] After a shootout: numbered markers at the weapons, the cartridge cases and the photo
 - [ ] Taking the photo: viewfinder and flash

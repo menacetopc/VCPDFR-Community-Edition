@@ -210,7 +210,7 @@
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `CASE_NEED` | `{ 1, 2, 3 }` | pieces of evidence for charges |
+| `CASE_NEED` | `{ 1, 2, 3 }` | pieces of evidence for charges, never more than the case has to offer |
 | `CASE_BONUS` | `{ 40, 120, 260 }` | experience, the pay follows |
 | `CASE_PARTIAL` | `0.5` | of it when something is missing |
 | `CASE_SEVERITY` | `{ pistol = 3, shotgun = 3, cocaine = 2, meth = 2, deal = 2, electro...` | what somebody had on them, by picture (controles/items.luau) |
