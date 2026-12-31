@@ -15,7 +15,7 @@ local function fixture()
     local C: any = { CONTROLS = { radio = { "F6", "LB + D-pad Down" } } }
     local locale = { text = function(t) return if t == "Ouvrir la radio" then "Funk öffnen" else t end,
         current = function() return "de" end,
-        characters = function(t) local out = {}; for _, c in utf8.codes(t) do table.insert(out, { utf8.char(c), c }) end; return out end }
+        characters = function(t) local out = {}; for c in string.gmatch(t, "[%z\1-\127\194-\244][\128-\191]*") do table.insert(out, { c, 1, 10 }) end; return out end }
     local V: any = { UI = { draw = Draw, text = Draw.text }, locale = locale, pad = true, cap = function(c) return c end }
     -- les touches de w.lb et w.keys, tenues pour de vrai ; un tick passe quand elles changent
     local down: { [string]: boolean } = { TAB = true, ALT = true, LB = true }
