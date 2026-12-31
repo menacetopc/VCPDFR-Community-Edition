@@ -147,7 +147,8 @@ if (-not (Test-ViseFolder $Target)) {
     exit 1
 }
 $Scripts = Join-Path $Target "scripts"
-$PluginNames = @("leonida_native.asi", "leonida_rs.asi", "leonida_fr_swat.asi", "leonida_ui.asi")
+$PluginNames = @("vcpdfr_core.asi", "vcpdfr_gear.asi", "vcpdfr_ui.asi")
+$OldPluginNames = @("leonida_native.asi", "leonida_rs.asi", "leonida_fr_swat.asi", "leonida_ui.asi") # would do the same work a second time
 
 # The running game locks a loaded plugin: it can be moved, but not overwritten.
 function Move-OldPlugin([string]$PluginFile) {
@@ -184,7 +185,7 @@ if ($Uninstall) {
     foreach ($f in $ModFiles) { $p = Join-Path $Scripts $f; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force } }
     foreach ($d in $ModDirs) { $p = Join-Path $Scripts $d; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force } }
     Remove-Modules
-    foreach ($name in $PluginNames) { Move-OldPlugin (Join-Path $Target ("plugins\" + $name)) }
+    foreach ($name in $PluginNames + $OldPluginNames) { Move-OldPlugin (Join-Path $Target ("plugins\" + $name)) }
     Say "VCPDFR removed from $Scripts (your saved data in scripts\.data is kept)." "Green"
     exit 0
 }
@@ -205,6 +206,7 @@ foreach ($d in $ModDirs) {
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     Copy-Item -Path (Join-Path (Join-Path $Source $d) "*") -Destination $dest -Recurse -Force
 }
+foreach ($name in $OldPluginNames) { Move-OldPlugin (Join-Path $Target ("plugins\" + $name)) }
 foreach ($name in $PluginNames) {
     $PluginFile = Join-Path $Target ("plugins\" + $name)
     $newPlugin = Join-Path $RepoRoot ("plugins\" + $name)

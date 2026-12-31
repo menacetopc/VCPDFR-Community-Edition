@@ -3,7 +3,7 @@
 -- This module gives NO task orders after the join; it only sets the officer up and watches.
 -- Same setup as the vise-menu bodyguards (VISE 0.4.0, trainer.cpp configure_bodyguard) plus two guards against
 -- pulling the player out of the car. One failing native switches the experiment off for the session (V.ai_off.group).
--- With the Rust plugin (leonida_rs, "group" in lp.rs.pong) the watch step (join check, wheel, boarding help, attack on
+-- With the Rust plugin (vcpdfr_core, "group" in vcpdfr.core.pong) the watch step (join check, wheel, boarding help, attack on
 -- the player) runs there; setup and release stay here. Without it nobody joins the group.
 -- Log prefix: "group:". Confirmed in game 2026-12-12 with the test button: got into the passenger side, got out with the
 -- player, fought the armed attacker. Use as the partner is untested.
@@ -65,11 +65,11 @@ return function(M: any)
     local rs_ready, rs_ping = false, 0.0
     local function rs_reset()
         if rs_ready then
-            vise.events.emit("lp.rs.group.reset")
+            vise.events.emit("vcpdfr.core.group.reset")
         end
     end
     -- the pong carries the names of the plugin's ready modules
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]group%f[^%w_]") then
             rs_ready = true
             rs_reset() -- after a script reload the plugin still has the old officer
@@ -77,7 +77,7 @@ return function(M: any)
         end
     end)
     -- "<ped hex> <code>": the plugin wants the officer out; done in our tick
-    vise.events.on("lp.rs.group.out", function(text: any)
+    vise.events.on("vcpdfr.core.group.out", function(text: any)
         local g = V.group_test
         local ped, code = string.match(tostring(text), "(%x+) (%a+)")
         if g ~= nil and ped == V.hex(g.ped) then
@@ -277,7 +277,7 @@ return function(M: any)
         if report then
             g.report_t = 0.0
         end
-        vise.events.emit("lp.rs.group.check", string.format("%s %s %s %d %d %d %.1f %d", V.hex(g.ped), V.hex(me), V.hex(g.group),
+        vise.events.emit("vcpdfr.core.group.check", string.format("%s %s %s %d %d %d %.1f %d", V.hex(g.ped), V.hex(me), V.hex(g.group),
             if confirm then 1 else 0, if g.held then 1 else 0, if V.ai_off.board then 0 else 1, g.age, if report then 1 else 0))
     end
 
@@ -287,7 +287,7 @@ return function(M: any)
             rs_ping -= dt
             if rs_ping <= 0 then
                 rs_ping = 5.0
-                vise.events.emit("lp.rs.ping")
+                vise.events.emit("vcpdfr.core.ping")
             end
         end
         local g = V.group_test

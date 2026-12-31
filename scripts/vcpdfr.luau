@@ -146,7 +146,7 @@ C.STYLE_RUSHED = 1074528293 -- the old flee style (kept for a rollback): rushed,
 -- empty cars and objects, may take the opposite lane (512), shortest path (2048), shortcuts (262144), changes lanes
 -- around blockers (524288). Flag meanings are from community lists, not verified in this build.
 C.STYLE_FLEE = 1074530860
--- our units with lights on (the same number as in plugins-source/leonida_rs/src/backup.rs): round cars, people and objects,
+-- our units with lights on (the same number as in plugins-source/vcpdfr_core/src/backup.rs): round cars, people and objects,
 -- oncoming lane, short cuts, lane changes; without the flags for "wait behind the car ahead" and "keep to the road's direction"
 C.STYLE_URGENT = 0xC023C
 -- suspect flight: the style of the game's own flee mission (Library Driving-calls.csv, dirtracermallrobbery)
@@ -3128,6 +3128,10 @@ require("vcpdfr/technique/teleport")({ C = C, V = V, log = log, hint = hint, cal
 require("vcpdfr/technique/native")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, pos = pos, dist_between = dist_between, is_dead = is_dead,
     is_cop_quiet = is_cop_quiet, hex = function(h: string): string return V.hex(h) end,
     on_duty = function() return on_duty end })
+-- What other mods may ask, hear and add, and the self check of our parts: lib/vcpdfr/technique/api.luau
+C.MOD_VERSION = "1.0.0" -- as in mods.json
+require("vcpdfr/technique/api")({ C = C, V = V, log = log, hint = hint, on_duty = function() return on_duty end, stop = function() return stop end,
+    offer = function() return offer end, xp = function() return xp end, rank = function() return (rank_of(xp)) end, prisoners = function() return prisoners end })
 require("vcpdfr/renforts/group")({ C = C, V = V, log = log, hint = hint, call = call, valid = valid, dist_between = dist_between,
     vehicle_of = vehicle_of, driver_of = driver_of, is_dead = is_dead, is_cop_quiet = is_cop_quiet, handle_buf = handle_buf,
     stop = function() return stop end })
@@ -4127,6 +4131,10 @@ end
 -- the military service, with its own step budget
 vise.on_tick(MT.watch("military", function(dt: number)
     V.mil_tick(dt)
+end))
+-- other mods: their orders in, our news out
+vise.on_tick(MT.watch("api", function(dt: number)
+    V.update_api(dt)
 end))
 -- the save file: one write at a time, and as few as possible while shots are fired or a car is chased
 vise.on_tick(MT.watch("save", function(dt: number)

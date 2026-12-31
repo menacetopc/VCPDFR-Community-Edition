@@ -186,7 +186,7 @@ return function(M: any)
     local caps_for = ""
     function V.cap(n: number, face: string): number
         if V.recording then
-            return n -- leonida_ui takes the cap height itself
+            return n -- vcpdfr_ui takes the cap height itself
         end
         local Draw = V.UI.draw
         local now = Draw.font_source() .. tostring(Draw.state.screen_h)

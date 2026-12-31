@@ -1,57 +1,97 @@
--- Changement de tenue : la demande part au plugin rapide, sa reponse suffit, et l'ancien plugin prend le relais sinon.
+-- Changement de tenue et armes : la demande part au plugin, sa reponse suffit, sinon une seconde demande, puis rien.
 local T = require("vise_test")
 
-local FINISHED = "leonida.uniform.finished"
+local FINISHED = "vcpdfr.gear.uniform.done"
+local asked: { any } = {}
+vise.events.on("vcpdfr.gear.uniform", function(p) table.insert(asked, p) end)
 
-local function fixture(): any
-    local V: any, C: any = {}, { HEAD_WAIT_S = 1.2 }
-    require("vcpdfr/technique/native")({ C = C, V = V, log = vise.log, hint = function() end,
-        call = function() return false end, valid = function() return true end, pos = function() return 0, 0, 0 end,
+local function fixture(call: any?): any
+    local V: any, C: any = {}, {}
+    table.clear(asked)
+    require("vcpdfr/technique/native")({ C = C, V = V, log = vise.log, hint = function() end, is_dead = function() return false end,
+        call = call or function() return false end, valid = function(h) return h ~= nil end, pos = function() return 0, 0, 0 end,
         dist_between = function() return 0 end, is_cop_quiet = function() return false end,
         hex = function(h: string): string return h end, on_duty = function() return true end })
     return V, C
 end
 
-T.test("tenue: la reponse du plugin rapide libere l'habillage aussitot", function()
+T.test("tenue: la reponse du plugin libere l'habillage aussitot", function()
     local V = fixture()
     T.truthy(V.uniform_ready(0.1), "rien en attente")
-    local before = vise.storage.get("native_cmd")
     V.native_uniform(11, 12, 13, "14:9925C067")
-    local cmd = vise.storage.get("uniform_cmd")
-    T.equal(cmd.seq, V.native_seq)
-    T.equal({ cmd.own, cmd.dst, cmd.src, cmd.pieces }, { 11, 12, 13, "14:9925C067" })
-    T.equal(vise.storage.get("native_cmd"), before, "l'ancien plugin n'est pas sollicite")
+    local q = asked[1]
+    T.equal({ q.seq, q.own, q.dst, q.src, q.pieces }, { V.native_seq, 11, 12, 13, "14:9925C067" })
     T.equal(V.uniform_ready(0.1), false)
-    vise.events.emit(FINISHED, { seq = cmd.seq - 1, ok = true })
+    vise.events.emit(FINISHED, { seq = q.seq - 1, ok = true })
     T.equal(V.uniform_ready(0.1), false, "reponse d'une ancienne demande")
-    vise.events.emit(FINISHED, { seq = cmd.seq, ok = true })
-    T.truthy(V.uniform_ready(0.1))
+    vise.events.emit(FINISHED, { seq = q.seq, ok = true })
+    T.truthy(V.uniform_ready(0.1) and V.uniform_sure)
 end)
 
-T.test("tenue: sans reponse, l'ancien plugin recoit la meme demande une seule fois", function()
-    local V, C = fixture()
-    V.native_uniform(21, 22, 23)
-    local first = V.native_seq
-    T.truthy(C.UNIFORM_ANSWER_S >= 2, "la lecture a cote du jeu prend 0,2 s ici, plus sur un petit PC")
-    for _ = 1, 9 do
-        T.equal(V.uniform_ready(C.UNIFORM_ANSWER_S / 10), false)
+T.test("tenue: sans reponse ou apres un refus, une seconde demande, puis l'attente s'arrete", function()
+    for _, refuse in { false, true } do
+        local V, C = fixture()
+        V.native_uniform(21, 22, 23)
+        if refuse then vise.events.emit(FINISHED, { seq = V.native_seq, ok = false }) end
+        T.equal(V.uniform_ready(if refuse then 0.05 else C.UNIFORM_ANSWER_S), false)
+        T.equal({ #asked, asked[2].own, asked[2].seq }, { 2, 21, asked[1].seq + 1 })
+        T.equal(V.uniform_ready(C.UNIFORM_ANSWER_S / 2), false)
+        T.truthy(V.uniform_ready(C.UNIFORM_ANSWER_S))
+        T.equal({ #asked, V.uniform_sure }, { 2, false })
     end
-    T.equal(V.native_seq, first)
-    T.equal(V.uniform_ready(C.UNIFORM_ANSWER_S / 9), false)
-    local cmd = vise.storage.get("native_cmd")
-    T.equal({ cmd.op, cmd.own, cmd.dst, cmd.src, cmd.seq }, { "uniform", 21, 22, 23, first + 1 })
-    vise.events.emit(FINISHED, { seq = first, ok = true })
-    T.equal(V.uniform_ready(1.0), false, "une reponse tardive ne coupe pas l'attente de l'ancien plugin")
-    T.equal(V.native_seq, first + 1)
-    T.truthy(V.uniform_ready(0.3))
 end)
 
-T.test("tenue: un refus du plugin rapide passe tout de suite a l'ancien", function()
-    local V = fixture()
-    V.native_uniform(31, 32, 33)
-    vise.events.emit(FINISHED, { seq = V.native_seq, ok = false })
-    T.equal(V.uniform_ready(0.05), false)
-    T.equal(vise.storage.get("native_cmd").own, 31)
+T.test("armes: VISE donne l'arme, et la demande est repetee tant qu'il refuse", function()
+    local tries, given, has, taken = 0, nil, false, 0
+    local V, C = fixture(function(name, _, ...)
+        if name == "VISE::_GIVE_ITEM_TO_PED" then
+            tries += 1
+            given = { ... }
+            return true, taken
+        end
+        if name == "WEAPON::HAS_PED_GOT_WEAPON" then return true, has end
+        return true, false
+    end)
+    local got
+    T.truthy(V.native_give("ped", "pistol", { on_done = function(ok) got = ok end }))
+    T.equal(given, { "ped", C.NATIVE_WEAPONS.pistol.key, 1, 2 })
+    V.update_native("me", 0.1)
+    T.equal({ tries, #V.give_queue }, { 2, 1 })
+    taken = 1
+    V.update_native("me", 0.1)
+    T.equal({ tries, #V.give_queue }, { 3, 0 })
+    has = true
+    V.update_native("me", 0.1)
+    T.equal({ got, #V.native_jobs, tries }, { true, 0, 3 })
+    V.native_item("ped", 77)
+    T.equal(given, { "ped", 77, 1, 0 }, "un objet ne prend qu'une place libre")
+end)
+
+T.test("armes: le Taser passe par l'inventaire, puis par le don normal si le plugin refuse ou se tait", function()
+    for _, refuse in { true, false } do
+        local gives, seq = 0, nil
+        local V, C = fixture(function(name)
+            if name == "VISE::_GIVE_ITEM_TO_PED" then gives += 1; return true, 1 end
+            return true, false
+        end)
+        vise.events.on("vcpdfr.gear.acquire", function(p) seq = p.seq end)
+        V.native_give("me", "taser", { fit = "keep" })
+        T.equal({ gives, seq }, { 0, V.native_seq })
+        if refuse then
+            vise.events.emit("vcpdfr.gear.acquire.done", { seq = seq, ok = false })
+            V.update_native("me", 0.01)
+        else
+            V.update_native("me", 0.5)
+            T.equal(gives, 0)
+            V.update_native("me", C.ACQUIRE_WAIT_S)
+        end
+        T.equal(gives, 1)
+        V.update_native("me", 0.1)
+        T.equal(gives, 1, "une seule fois")
+        V.story_ped = "officer"
+        V.native_give("me", "taser")
+        T.equal(gives, 2, "le corps d'un policier prend le don normal")
+    end
 end)
 
 T.test("tenue: Lucia ne recoit pas la copie de Jason, et chacun retrouve ses vetements", function()

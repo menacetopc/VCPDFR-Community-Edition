@@ -1654,7 +1654,7 @@ class MainForm : Form
 
     // Every install fetches the newest VISE release from GitHub. The bundle inside this exe (resource vise_bundle.zip) is
     // only the fallback without a connection; older than MinVise does not work with our plugin.
-    const string BundledVise = "1.2.1", MinVise = "0.8.0";
+    const string BundledVise = "1.2.1", MinVise = "0.9.0";
     const string ViseReleases = "https://github.com/letilav0/VISE/releases/";
 
     static string Sha(string file)
@@ -2067,10 +2067,9 @@ class MainForm : Form
     // Install or remove each plugin independently.
     static bool SetPlugins(string target, bool install)
     {
-        bool native = SetPlugin(target, install, "leonida_native"), rs = SetPlugin(target, install, "leonida_rs");
-        bool swat = SetPlugin(target, install, "leonida_fr_swat");
-        bool ui = SetPlugin(target, install, "leonida_ui");
-        return native || rs || swat || ui;
+        // those of the former mods would do the same work a second time
+        bool changed = new[] { "leonida_native", "leonida_rs", "leonida_fr_swat", "leonida_ui" }.Count(n => SetPlugin(target, false, n)) > 0;
+        return new[] { "vcpdfr_core", "vcpdfr_gear", "vcpdfr_ui" }.Count(n => SetPlugin(target, install, n)) > 0 || changed;
     }
 
     // The game keeps a loaded plugin locked: it can be renamed but not overwritten, so the old one moves to
@@ -2094,8 +2093,9 @@ class MainForm : Form
                 catch (Exception) { bak = Path.Combine(old, name + "." + DateTime.Now.Ticks + ".asi.bak"); }
             }
             File.Move(file, bak);
+            if (!install) return true;
         }
-        if (!install) return true;
+        if (!install) return false;
         Directory.CreateDirectory(dir);
         File.WriteAllBytes(file, fresh);
         return true;

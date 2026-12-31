@@ -1,9 +1,9 @@
--- VCPDFR: bridge to our own native plugin (plugins/leonida_native.asi 0.4.23; outfits and SWAT weapons: leonida_fr_swat.asi, plugins-source/leonida_fr_swat).
--- Luau cannot give weapons itself (the async give native needs a script task token). The plugin does it:
--- we write a command into our own storage (key "native_cmd", file scripts/.data/vcpdfr.json) and the
--- plugin picks it up within ~100 ms. The result is read from game state (HAS_PED_GOT_WEAPON), so the mod
--- works the same when the plugin is missing: the job just times out with a log line.
--- Untested in game (2026-12-11). Log prefix: "native:".
+-- VCPDFR: weapons, items and uniforms.
+--   weapons and items  VISE gives them (VISE::_GIVE_ITEM_TO_PED), no plugin of ours is needed
+--   vcpdfr_gear.asi    the three things VISE cannot do: a uniform on the player's own body, the SWAT parts on the Duke 556,
+--                      and a weapon straight into the inventory of Jason or Lucia (plugins-source/vcpdfr_gear)
+-- The plugin is asked with events and answers each request once, with the same number (docs/PLUGINS.md). Without it the mod
+-- goes on: the uniform is not put on, the rifle keeps its standard parts. Log prefix: "native:".
 
 return function(M: any)
     local C: any, V: any = M.C, M.V
@@ -20,20 +20,13 @@ return function(M: any)
         -- Research Library keys (Kerosene + ViceHook lists), untested in game. The Duke 556 is the game's M4.
         rifle = { key = 0x298D4E30, name = "Duke 556", ammo = 240 },
         baton = { key = 0x304358ED, name = "Baton", ammo = 1 },
-        -- the script give refuses it for Jason and Lucia: it goes through the inventory (plugin 0.4.17)
+        -- the script give refuses it for Jason and Lucia: it goes through the inventory (vcpdfr_gear)
         taser = { key = 0xF591E1D5, name = "Coil Shocker", ammo = 20, via = "inv" },
     }
     C.NATIVE_GIVE_TIMEOUT_S = 8
+    C.ACQUIRE_WAIT_S = 2.5 -- not in the inventory by then: the normal give
 
-    -- the highest number used so far: it is in the commands themselves, so a command costs one write to disk, not two
-    -- ("native_seq" is only read: older versions kept it on its own)
-    V.native_seq = tonumber(vise.storage.get("native_seq")) or 0
-    for _, key in { "native_cmd", "swat_weapon_cmd", "uniform_cmd" } do
-        local old = vise.storage.get(key)
-        if type(old) == "table" then
-            V.native_seq = math.max(V.native_seq, tonumber(old.seq) or 0)
-        end
-    end
+    V.native_seq = 0 -- number of the last request to the plugin
     V.native_jobs = {} :: { any }
     V.native_fights = {} :: { any }
     C.NATIVE_FIGHT_S = 5.0
@@ -49,29 +42,44 @@ return function(M: any)
         return okc and carry == true
     end
 
-    local vt: any = (vise :: any).time
-    local clock: any = if vt ~= nil then vt.clock else nil
-
-    local function send(cmd: any, channel: string?)
+    local function ask(event: string, request: any): number
         V.native_seq += 1
-        cmd.seq = V.native_seq
-        local t0 = if clock ~= nil then clock() else 0
-        vise.storage.set(channel or "native_cmd", cmd)
-        local ms = if clock ~= nil then (clock() - t0) * 1000 else 0
-        if ms >= 30 then
-            log(string.format("native: disk busy, the command took %.0f ms", ms))
+        request.seq = V.native_seq
+        vise.events.emit(event, request)
+        return V.native_seq
+    end
+
+    -- What VISE's give does with the weapon that is already in that place.
+    C.GIVE_FIT = { keep = 0, drop = 1, swap = 2, store = 3 }
+    C.GIVE_RETRY_S = 5.0 -- VISE takes no give until a script of the game runs
+    V.give_queue = {} :: { any }
+
+    local function vise_give(ped: string, item: number, count: number, fit: string): boolean
+        local ok, taken = call("VISE::_GIVE_ITEM_TO_PED", "h,u32,i32,i32->i32", ped, item, count, C.GIVE_FIT[fit] or C.GIVE_FIT.swap)
+        return ok and taken == 1
+    end
+
+    -- asked again each tick until VISE takes it
+    local function give(ped: string, item: number, count: number, fit: string)
+        if not vise_give(ped, item, count, fit) then
+            table.insert(V.give_queue, { ped = ped, item = item, count = count, fit = fit, t = 0.0 })
         end
     end
 
-    -- VISE::_CREATE_PED; when it says 0 (VISE 0.8.0 does not find its task token) the plugin spawns instead.
-    -- Same answer as VISE: 1 = asked for. The ped is found by its model, as before.
-    V.spawn_seq = tonumber(vise.storage.get("native_spawn_seq")) or 0
-    for i = 0, 3 do
-        local old = vise.storage.get("native_spawn" .. i)
-        if type(old) == "table" then
-            V.spawn_seq = math.max(V.spawn_seq, tonumber(old.seq) or 0)
+    local function give_tick(dt: number)
+        for i = #V.give_queue, 1, -1 do
+            local g = V.give_queue[i]
+            g.t += dt
+            if not valid(g.ped) or vise_give(g.ped, g.item, g.count, g.fit) then
+                table.remove(V.give_queue, i)
+            elseif g.t >= C.GIVE_RETRY_S then
+                log(string.format("native: the game did not take item %08X", g.item))
+                table.remove(V.give_queue, i)
+            end
         end
     end
+
+    -- VISE::_CREATE_PED. 1 = asked for, 0 = refused; the ped is found by its model afterwards.
     -- tracked (optional): also gives a request number for V.created_ped, nil on a VISE without it.
     function V.create_ped(model: string, x: number, y: number, z: number, heading: number, tracked: boolean?): (number, number?)
         if tracked then
@@ -80,16 +88,7 @@ return function(M: any)
                 return 1, req
             end
         end
-        local taken = vise.native.call("VISE::_CREATE_PED", "u64,v3,f32->i32", model, x, y, z, heading)
-        if taken ~= 0 or type(model) ~= "string" then
-            return taken
-        end
-        call("STREAMING::REQUEST_MODEL", "u64->", model)
-        V.spawn_seq += 1
-        vise.storage.set("native_spawn" .. (V.spawn_seq % 4),
-            { seq = V.spawn_seq, model = model, x = x, y = y, z = z, h = heading })
-        log("native: VISE gave 0, ped asked from the plugin (spawn " .. V.spawn_seq .. ")")
-        return 1
+        return (vise.native.call("VISE::_CREATE_PED", "u64,v3,f32->i32", model, x, y, z, heading))
     end
 
     -- The ped of a tracked request (nil until it is there), and true once the request is over.
@@ -103,7 +102,7 @@ return function(M: any)
         return if ok and state == 2 and valid(ped) then ped else nil, true
     end
 
-    -- Ask the plugin to put a weapon into a ped's inventory. Returns false if there is nothing to do.
+    -- Put a weapon into a ped's inventory. Returns false if there is nothing to do.
     -- opts (all optional): fight = true -> the ped attacks `target` (default: the officer) for C.NATIVE_FIGHT_S seconds
     -- fit: "swap" (default) throws out what is in the weapon's carry class, "keep" only takes a free place.
     -- once armed; target = ped handle; on_done = function(has) called once the weapon is there (or the wait ran out).
@@ -120,63 +119,53 @@ return function(M: any)
             table.insert(V.native_jobs, { ped = ped, id = id, t = 0.0, fight = opts.fight == true, target = opts.target, on_done = opts.on_done, seconds = opts.seconds, timeout = opts.timeout, hold = opts.hold })
             return true
         end
-        local via = if V.story_ped == nil then w.via else nil -- an officer body takes the normal give
-        send({ op = "give", ped = M.hex(ped), item = string.format("%08X", w.key), fit = opts.fit or "swap", via = via,
-            qty = if via ~= nil then w.ammo else nil })
-        table.insert(V.native_jobs, { ped = ped, id = id, t = 0.0, fight = opts.fight == true, target = opts.target, on_done = opts.on_done, seconds = opts.seconds, timeout = opts.timeout, hold = opts.hold })
-        log("native: give " .. w.name .. " requested (seq " .. tostring(V.native_seq) .. ")")
+        local job = { ped = ped, id = id, t = 0.0, fight = opts.fight == true, target = opts.target, on_done = opts.on_done, seconds = opts.seconds, timeout = opts.timeout, hold = opts.hold, fit = opts.fit or "swap" } :: any
+        if w.via == "inv" and V.story_ped == nil then -- an officer body takes the normal give
+            job.acquire, job.acquire_t = ask("vcpdfr.gear.acquire", { ped = M.hex(ped), item = string.format("%08X", w.key), ammo = w.ammo }), 0.0
+        else
+            give(ped, w.key, 1, job.fit)
+        end
+        table.insert(V.native_jobs, job)
+        log("native: give " .. w.name .. (if job.acquire ~= nil then " through the inventory" else ""))
         return true
     end
 
-    -- A plain inventory item (same give as the weapons); takes a free place only.
-    -- qty: counted items (consumables) only, plugin 0.4.16
+    -- A plain inventory item; takes a free place only. qty: counted items (consumables) only
     function V.native_item(ped: string, item: number, qty: number?)
-        send({ op = "give", ped = M.hex(ped), item = string.format("%08X", item), fit = "keep", qty = qty })
-        log(string.format("native: give item %08X requested (seq %d)", item, V.native_seq))
-    end
-
-    -- Any native by hash through the plugin (op "call", plugin 0.3.0). args = "h:<32 hex> i:-1 u:7 f:1.5 b:1 q:<hex>",
-    -- no pointer arguments. The return value only appears in the log ("leonida_native: call seq N ... ret 0x...").
-    function V.native_call(hash: string, args: string)
-        send({ op = "call", hash = hash, args = args })
-        log("native: call " .. hash .. " " .. args .. " (seq " .. tostring(V.native_seq) .. ")")
+        give(ped, item, qty or 1, "keep")
+        log(string.format("native: give item %08X", item))
     end
 
     -- The uniform on the player's own body: dst = a copy of the player as they are now, own = their own clothes (says what
-    -- is body), src = a copy of an officer (the clothes). leonida_fr_swat reads beside the game and answers with an event;
-    -- without an answer the same job goes to leonida_native, which froze the game for 2-3 s (one memory check per item tag).
-    C.UNIFORM_ANSWER_S = 4.0 -- the plugin reads beside the game: 0.2 s, more on a slow PC
-    V.uniform_pending = nil :: any -- { seq, t, job, old = the old plugin has it }
+    -- is body), src = a copy of an officer (the clothes). The plugin reads beside the game: 0.2 s, more on a slow PC.
+    C.UNIFORM_ANSWER_S = 4.0
+    C.UNIFORM_TRIES = 2
+    V.uniform_pending = nil :: any -- { seq, t, job, try }
     function V.native_uniform(own: number, dst: number, src: number, pieces: string?)
-        local job = { op = "uniform", own = own, dst = dst, src = src, pieces = pieces or "" }
-        send(table.clone(job), "uniform_cmd")
-        V.uniform_pending = { seq = V.native_seq, t = 0.0, job = job, old = false }
-        V.uniform_sure = false -- true once a plugin says the uniform is in the copy
-        log(string.format("native: uniform own %d, officer %d -> %d (seq %d)", own, src, dst, V.native_seq))
+        local job = { own = own, dst = dst, src = src, pieces = pieces or "" }
+        V.uniform_sure = false -- true once the plugin says the uniform is in the copy
+        V.uniform_pending = { seq = ask("vcpdfr.gear.uniform", table.clone(job)), t = 0.0, job = job, try = 1 }
+        log(string.format("native: uniform own %d, officer %d -> %d (request %d)", own, src, dst, V.native_seq))
     end
 
-    -- each tick while a uniform is being put together: true once it can be put on
+    -- each tick while a uniform is being put together: true once it is decided. V.uniform_sure says whether it is in the copy
     function V.uniform_ready(dt: number): boolean
         local p = V.uniform_pending
         if p == nil then
             return true
         end
         p.t += dt
-        if not p.old and p.t >= C.UNIFORM_ANSWER_S then
-            log("native: no answer for uniform seq " .. tostring(p.seq) .. ", asking leonida_native")
-            send(p.job)
-            p.old, p.t = true, 0.0
-        elseif p.old and p.t >= C.HEAD_WAIT_S then
-            V.uniform_pending = nil
-            return true
+        if p.t < C.UNIFORM_ANSWER_S then
+            return false
         end
-        return false
-    end
-
-    function V.native_ping()
-        send({ op = "ping" })
-        V.native_call_test_t = 0.6 -- then one harmless call: GET_ENTITY_HEALTH of the player (the log shows 'call ... ret')
-        log("native: ping sent (seq " .. tostring(V.native_seq) .. "), look for 'leonida_native: ping' in the log")
+        if p.try < C.UNIFORM_TRIES then
+            log("native: no uniform for request " .. tostring(p.seq) .. ", asking once more")
+            p.seq, p.t, p.try = ask("vcpdfr.gear.uniform", table.clone(p.job)), 0.0, p.try + 1
+            return false
+        end
+        log("native: no uniform (vcpdfr_gear.asi missing, or the game's clothes could not be read)")
+        V.uniform_pending = nil
+        return true
     end
 
     local function arm(ped: string, w: any)
@@ -195,31 +184,36 @@ return function(M: any)
         if not valid(ped) or not owns_weapon(ped, C.NATIVE_WEAPONS.rifle.key) then
             return false
         end
-        send({ op = "swat_weapon", ped = M.hex(ped) }, "swat_weapon_cmd")
         V.swat_object_fallback = false
-        V.swat_weapon_pending = { seq = V.native_seq, t = 43 }
-        log("native: Duke 556 SWAT configuration requested (seq " .. tostring(V.native_seq) .. ")")
+        V.swat_weapon_pending = { seq = ask("vcpdfr.gear.weapon", { ped = M.hex(ped) }), t = 43 }
+        log("native: Duke 556 SWAT parts (request " .. tostring(V.native_seq) .. ")")
         return true
     end
     function V.native_cancel_swat()
         if V.swat_weapon_pending ~= nil then
-            send({ op = "swat_cancel" }, "swat_weapon_cmd")
+            vise.events.emit("vcpdfr.gear.weapon.cancel", {})
             V.swat_weapon_pending = nil
         end
         V.swat_object_fallback = false
     end
     if vise.events ~= nil and type(vise.events.on) == "function" then
-        vise.events.on("leonida.uniform.finished", function(payload: any)
+        vise.events.on("vcpdfr.gear.uniform.done", function(payload: any)
             local p = V.uniform_pending
-            if p == nil or p.old or type(payload) ~= "table" or payload.seq ~= p.seq then return end
+            if p == nil or type(payload) ~= "table" or payload.seq ~= p.seq then return end
             if payload.ok == true then
                 V.uniform_pending = nil
                 V.uniform_sure = true
             else
-                p.t = C.UNIFORM_ANSWER_S -- could not read the outfits: the old plugin gets its try
+                p.t = C.UNIFORM_ANSWER_S -- could not read the outfits: next try, or the end
             end
         end)
-        vise.events.on("leonida.swat_weapon.finished", function(payload: any)
+        vise.events.on("vcpdfr.gear.acquire.done", function(payload: any)
+            if type(payload) ~= "table" or payload.ok == true then return end
+            for _, j in V.native_jobs do
+                if j.acquire == payload.seq then j.acquire_t = C.ACQUIRE_WAIT_S end -- refused: the normal give, now
+            end
+        end)
+        vise.events.on("vcpdfr.gear.weapon.done", function(payload: any)
             local pending = V.swat_weapon_pending
             if pending == nil or type(payload) ~= "table" or payload.seq ~= pending.seq then return end
             V.swat_weapon_pending = nil
@@ -476,13 +470,7 @@ return function(M: any)
                 M.hint("ARMURERIE", "Montage des accessoires sur l'arme en cours.", 5)
             end
         end
-        if V.native_call_test_t ~= nil then
-            V.native_call_test_t -= dt
-            if V.native_call_test_t <= 0 then
-                V.native_call_test_t = nil
-                V.native_call("0x158C3F087DC97878", "h:" .. M.hex(me))
-            end
-        end
+        give_tick(dt)
         if V.mod_tick ~= nil then
             V.mod_tick(me, dt)
         end
@@ -518,6 +506,7 @@ return function(M: any)
         for i = #jobs, 1, -1 do
             local j = jobs[i]
             j.t += dt
+            if j.acquire ~= nil then j.acquire_t += dt end
             local w = C.NATIVE_WEAPONS[j.id]
             local done = false
             if not valid(j.ped) then
@@ -529,6 +518,10 @@ return function(M: any)
                     log("native: " .. w.name .. " given and armed after " .. string.format("%.1f", j.t) .. " s")
                     start_fight(j, me, true)
                     done = true
+                elseif j.acquire ~= nil and j.acquire_t >= C.ACQUIRE_WAIT_S then
+                    log("native: " .. w.name .. " not in the inventory, normal give")
+                    j.acquire = nil
+                    give(j.ped, w.key, 1, j.fit)
                 elseif j.timeout ~= nil and j.t >= j.timeout then
                     log("native: " .. w.name .. " did not arrive within " .. tostring(j.timeout) .. " s")
                     start_fight(j, me, false)
@@ -537,7 +530,7 @@ return function(M: any)
                     -- The check was unreliable once (2026-12-12: ped held the pistol, check said no): arm anyway.
                     arm(j.ped, w)
                     log("native: " .. w.name .. " not confirmed by HAS_PED_GOT_WEAPON after " ..
-                        tostring(C.NATIVE_GIVE_TIMEOUT_S) .. " s, armed anyway (see 'leonida_native:' lines)")
+                        tostring(C.NATIVE_GIVE_TIMEOUT_S) .. " s, armed anyway")
                     start_fight(j, me, false)
                     done = true
                 end

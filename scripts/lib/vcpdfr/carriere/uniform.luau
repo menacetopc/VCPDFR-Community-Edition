@@ -232,7 +232,7 @@ return function(M: any)
     if C.UNIFORMS[V.uniform_pick] == nil or C.UNIFORMS[V.uniform_pick].swat_only then
         V.uniform_pick = 1
     end
-    -- Uniform shop rows. slots = the game's item categories (LeonidaNative kCategories), optional = can be left off
+    -- Uniform shop rows. slots = the game's item categories (VcpdfrGear kCategories), optional = can be left off
     C.SHOP = {
         { id = "full", text = "Tenue complete", info = "Change toute la tenue." },
         { id = "hat", text = "Coiffe", slots = "9925C067,119F1244", optional = true },
@@ -361,11 +361,10 @@ return function(M: any)
         return nil
     end
 
-    -- The officer's clothes on the player's own body. Our plugin (LeonidaNative, op "uniform") works on a copy of the
+    -- The officer's clothes on the player's own body. Our plugin (VcpdfrGear, op "uniform") works on a copy of the
     -- player: their clothes come off, the officer's go on, then the shop's parts from the other officer copies. The items
     -- only exist while such an officer is loaded, so with none nearby one is spawned, hidden, copied and deleted again
     -- once the player is dressed.
-    C.HEAD_WAIT_S = 1.2 -- the plugin looks at its command file every 0.1 s
     C.FETCH_DRESS_S = 1.0 -- a spawned officer needs a moment before he is dressed
     C.FETCH_GIVE_UP_S = 6
     V.head_job = nil :: any -- { t }

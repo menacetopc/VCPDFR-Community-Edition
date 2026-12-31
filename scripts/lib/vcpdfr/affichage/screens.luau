@@ -148,7 +148,7 @@ return function(M: any)
 
     -- The look of the radio and the patrol HUD: slanted blades with a brighter end and an icon. The pictures come from
     -- tools/build-vestiaire.py; the blade is white and takes its colour here. One picture and one icon a row, no more: a whole
-    -- panel has to fit into one message to leonida_ui (4096 bytes, see ownui.luau).
+    -- panel has to fit into one message to vcpdfr_ui (4096 bytes, see ownui.luau).
     local ART = "vcpdfr/vestiaire/"
     local BLUE, ROW = { 30, 124, 255, 1 }, { 58, 86, 110, 1 }
     local ICONS = { armour = "shield", heal = "medic", ammo = "crosshair", full = "check", uniform = "partner", weapons = "gun",

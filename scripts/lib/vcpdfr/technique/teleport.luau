@@ -115,11 +115,11 @@ return function(M: any)
         end
     end
 
-    -- The Rust plugin (plugins/leonida_rs.asi) does the jump. This module also says once when it does not answer.
+    -- The Rust plugin (plugins/vcpdfr_core.asi) does the jump. This module also says once when it does not answer.
     local rs_ready, rs_ping, rs_waited = false, 0.0, 0.0
     local rs_job: any = nil
     -- the pong carries the names of the plugin's ready modules
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]teleport%f[^%w_]") then
             rs_ready = true
             log("teleport: rust plugin ready")
@@ -131,7 +131,7 @@ return function(M: any)
         if not rs_ready or rs_job ~= nil then
             return false
         end
-        vise.events.emit("lp.rs.tp", string.format("%s %.2f %.2f %.2f %d", V.hex(ent), x, y, z, math.floor(C.TP_FREEZE_S * 1000)))
+        vise.events.emit("vcpdfr.core.tp", string.format("%s %.2f %.2f %.2f %d", V.hex(ent), x, y, z, math.floor(C.TP_FREEZE_S * 1000)))
         rs_job = { ent = ent, t = 0.0 }
         return true
     end
@@ -140,19 +140,19 @@ return function(M: any)
         if not rs_ready then
             rs_waited += dt
             if rs_waited >= 15 and rs_waited - dt < 15 then
-                log("rust plugin not answering: plugins\\leonida_rs.asi is missing or was not loaded")
-                hint("VCPDFR", "Plugin leonida_rs.asi indisponible. Reinstallez le mod et relancez le jeu.", 10)
+                log("rust plugin not answering: plugins\\vcpdfr_core.asi is missing or was not loaded")
+                hint("VCPDFR", "Plugin vcpdfr_core.asi indisponible. Reinstallez le mod et relancez le jeu.", 10)
             end
             rs_ping -= dt
             if rs_ping <= 0 then
                 rs_ping = 5.0
-                vise.events.emit("lp.rs.ping")
+                vise.events.emit("vcpdfr.core.ping")
             end
         end
         if rs_job ~= nil then
             rs_job.t += dt
             if not valid(rs_job.ent) then
-                vise.events.emit("lp.rs.tp.cancel")
+                vise.events.emit("vcpdfr.core.tp.cancel")
                 rs_job = nil
             elseif rs_job.t >= C.TP_FREEZE_S then
                 rs_job = nil
@@ -173,10 +173,10 @@ return function(M: any)
         local ent = vehicle_of(me) or me
         local x, y, z = s.x, s.y, s.z + C.TP_LIFT_M
         if not rs_ready then
-            hint("TELEPORTATION", "Plugin leonida_rs.asi indisponible. Relancez le jeu.", 4)
+            hint("TELEPORTATION", "Plugin vcpdfr_core.asi indisponible. Relancez le jeu.", 4)
             return
         end
-        vise.events.emit("lp.rs.tp", string.format("%s %.2f %.2f %.2f %d", V.hex(ent), x, y, z, math.floor(C.TP_FREEZE_S * 1000)))
+        vise.events.emit("vcpdfr.core.tp", string.format("%s %.2f %.2f %.2f %d", V.hex(ent), x, y, z, math.floor(C.TP_FREEZE_S * 1000)))
         rs_job = { ent = ent, t = 0.0 }
         log("teleport: to " .. M.station_name(s))
 

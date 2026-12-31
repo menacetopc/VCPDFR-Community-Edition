@@ -1,0 +1,79 @@
+# Builds everything from source on Windows and tests it: the plugins, the scripts in VISE's test runner, the launcher.
+# A tag such as v1.0.0 also publishes the launcher as a release, where the launchers of the players look for updates.
+name: Build
+on:
+  push:
+    branches: [main, dev]
+    paths-ignore: ["**.md", "docs/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  VISE_VERSION: "1.2.1"
+  VISE_SDK_SHA: "7dbfed631d6709149d42e21c4f09e0b285c33ffea9dc5e7bffdcd030d18541f3"
+  VISE_BUNDLE_SHA: "b874dc72a866b4664751e998f58dc87a9cf3fdd95afe233f6984e1f7f20348aa"
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        shell: pwsh
+        run: |
+          $version = (Get-Content mods.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME does not match version $version in mods.json" }
+          if ((Get-Content scripts/vcpdfr.luau -Raw) -notmatch "C\.MOD_VERSION = `"$([regex]::Escape($version))`"") { throw "C.MOD_VERSION in scripts/vcpdfr.luau is not $version" }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Reference pages are up to date
+        run: python tools/build-reference.py --check
+
+      - name: Fetch VISE and check it
+        shell: pwsh
+        run: |
+          $from = "https://github.com/letilav0/VISE/releases/download/v$env:VISE_VERSION"
+          foreach ($f in @("VISE-Developer-SDK", $env:VISE_SDK_SHA), @("VISE-Runner-Bundle", $env:VISE_BUNDLE_SHA)) {
+            $zip = "$env:RUNNER_TEMP\$($f[0]).zip"
+            Invoke-WebRequest "$from/$($f[0])-$env:VISE_VERSION-windows-x64.zip" -OutFile $zip
+            if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $f[1]) { throw "$($f[0]): wrong checksum" }
+            Expand-Archive $zip "$env:RUNNER_TEMP\$($f[0])"
+          }
+          Copy-Item "$env:RUNNER_TEMP\VISE-Runner-Bundle.zip" installer/vise-bundle.zip
+          "SDK=$((Get-ChildItem "$env:RUNNER_TEMP\VISE-Developer-SDK" -Directory)[0].FullName)" >> $env:GITHUB_ENV
+          "BUNDLE=$((Get-ChildItem "$env:RUNNER_TEMP\VISE-Runner-Bundle" -Directory)[0].FullName)" >> $env:GITHUB_ENV
+
+      - name: Build and test the plugins
+        shell: powershell
+        run: .\tools\build-plugins.ps1 -Installer -Sdk $env:SDK
+
+      - name: Test the scripts
+        shell: powershell
+        run: .\tools\verifier.ps1 -Sdk $env:SDK -Vise $env:BUNDLE -Paralleles 4
+
+      - name: Build the launcher
+        shell: powershell
+        run: |
+          .\installer\build-installer.ps1
+          Move-Item VCPDFR-Launcher.exe "VCPDFR-Launcher-$env:VERSION.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VCPDFR-Launcher
+          path: VCPDFR-Launcher-*.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: plugins/*.asi
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME (Get-Item VCPDFR-Launcher-*.exe).FullName --title "VCPDFR Community Edition $env:GITHUB_REF_NAME" --notes-file RELEASE-NOTES.md

@@ -190,7 +190,7 @@ return function(M: any)
 
 
     local function draw(m: any)
-        V.record(paint, m) -- our renderer when leonida_ui is there
+        V.record(paint, m) -- our renderer when vcpdfr_ui is there
     end
 
     function V.draw_backup_menu()

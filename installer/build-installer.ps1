@@ -40,7 +40,12 @@ $out = Join-Path $root "VCPDFR-Launcher.exe"
 $refs = @("/r:System.Windows.Forms.dll", "/r:System.Drawing.dll", "/r:System.IO.Compression.dll", "/r:System.IO.Compression.FileSystem.dll", "/r:System.Web.Extensions.dll")
 $viseZip = Join-Path $PSScriptRoot "vise-bundle.zip"
 if (-not (Test-Path $viseZip)) { throw "installer\vise-bundle.zip is missing (the VISE Runner Bundle zip, see CONTRIBUTING.md)" }
-$res = @("/resource:$viseZip,vise_bundle.zip", "/resource:$zipPath,payload.zip", "/resource:$logoPath,logo.jpg", "/resource:$(Join-Path $PSScriptRoot 'launcher-locales.json'),launcher_locales.json", "/resource:$(Join-Path $root 'plugins\leonida_native.asi'),leonida_native.asi", "/resource:$(Join-Path $root 'plugins\leonida_fr_swat.asi'),leonida_fr_swat.asi", "/resource:$(Join-Path $root 'plugins\leonida_rs.asi'),leonida_rs.asi", "/resource:$(Join-Path $root 'plugins\leonida_ui.asi'),leonida_ui.asi")
+$res = @("/resource:$viseZip,vise_bundle.zip", "/resource:$zipPath,payload.zip", "/resource:$logoPath,logo.jpg", "/resource:$(Join-Path $PSScriptRoot 'launcher-locales.json'),launcher_locales.json")
+foreach ($name in "vcpdfr_core.asi", "vcpdfr_gear.asi", "vcpdfr_ui.asi") {
+    $file = Join-Path $root "plugins\$name"
+    if (-not (Test-Path $file)) { throw "plugins\$name is missing: run tools\build-plugins.ps1 -Installer first" }
+    $res += "/resource:$file,$name"
+}
 
 # icon.ico is drawn by the program itself: redraw it with "VCPDFR-Launcher.exe --make-icon <file>" when the tile changes
 & $csc /nologo /target:winexe /optimize+ "/win32icon:$(Join-Path $PSScriptRoot 'icon.ico')" "/out:$out" @res @refs $csPath (Join-Path $PSScriptRoot "LauncherLanguages.cs") (Join-Path $PSScriptRoot "GameFolder.cs")

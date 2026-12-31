@@ -17,6 +17,7 @@
 - [First steps in the game](#first-steps-in-the-game)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
+- [For authors of other mods](#for-authors-of-other-mods)
 - [For developers](#for-developers)
 
 ## What is new in this edition?
@@ -55,6 +56,18 @@ The game measures angles in radians, but the mod passed degrees in many places. 
 - New design with a sidebar, its own logo and its own picture
 - Updates come from this repository
 - Settings from the Leonida Dispatch launcher are carried over
+
+### Built from source
+
+- `leonida_native.asi`, a compiled file without its source, is gone. VISE gives weapons and items now.
+- The other three plugins are rebuilt as `vcpdfr_core`, `vcpdfr_gear` and `vcpdfr_ui`. GitHub builds them from the code in this repository.
+- Scripts and plugins talk through events instead of a file on the disk. Every request is answered.
+- Every change is tested automatically on Windows.
+
+### Open to other mods
+
+- An API lets other mods add their own calls, read the officer's state and listen to events
+- A self check writes to `vise.log` which parts are running
 
 ### Name
 
@@ -198,25 +211,42 @@ You can change the keyboard keys in the launcher or in the radio under **Setting
 ## Troubleshooting
 
 - **The mod does not load:** check in the launcher that the right build folder is selected, then reinstall the mod.
+- **Something does not work:** look for `health:` in `vise.log`. It shows whether the plugins `core`, `gear` and `ui` are running.
 - **The radio icon is in the wrong place:** its position and the weapon wheel key are at the top of `scripts/lib/vcpdfr/affichage/roue.luau`.
 - **Reporting a bug:** open an [issue](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) with your build, the mod version, the steps to reproduce it and your `vise.log`. Remove personal details and paths first.
-- **Antivirus:** some scanners may flag the launcher. The source code is open in this repository. Only the plugin `leonida_native.asi` comes precompiled from the original project.
+- **Antivirus:** some scanners may flag the launcher. The source code is open in this repository, and GitHub builds the launcher and all plugins from it.
+
+## For authors of other mods
+
+Add your own calls with a few lines, without changing VCPDFR:
+
+```luau
+vise.exports.call("vcpdfr.register_callout", "mymod.theft", {
+    title = "Theft at the harbor",
+    brief = "A man is carrying boxes out of a warehouse.",
+    on_foot = true, crime = "theft", places = { "shop" },
+})
+```
+
+All functions, fields and events are in the [API documentation](docs/API.md), a complete mod is in [examples](examples/harbor_calls.luau).
 
 ## For developers
 
 | Folder | Contents |
 | --- | --- |
 | `scripts/` | the mod in Luau, with pictures and radio voices |
-| `plugins/`, `plugins-source/` | the plugins and their source code |
+| `plugins-source/` | the source code of the three plugins |
+| `docs/` | how everything works, and a reference of all interfaces |
+| `examples/` | an example for the API |
 | `locales/` | all translations |
 | `installer/` | the launcher |
 | `tests/`, `tools/` | tests and tools |
 
-The script, its folders and the saved career are named `vcpdfr`. The four plugins keep their `leonida_*` names: those are compiled in, and an older copy is replaced this way instead of being loaded twice. The [mod guide](GUIDE-DU-MOD.md) explains more (in French).
+The script, its folders and the saved career are named `vcpdfr`. Start with the [documentation](docs/README.md) and the [working rules](AGENTS.md).
 
 **Publishing a new version**
 
-1. Enter the new number in `mods.json` and describe the changes in `RELEASE-NOTES.md`.
+1. Enter the new number in `mods.json` and as `C.MOD_VERSION` in `scripts/vcpdfr.luau`, and describe the changes in `RELEASE-NOTES.md`.
 2. Create a tag with the same number, for example `v1.0.1`. GitHub then builds and publishes the launcher.
 
 ## License and credits
@@ -225,4 +255,4 @@ The script, its folders and the saved career are named `vcpdfr`. The four plugin
 
 An independent community project, not affiliated with Rockstar Games or Take-Two Interactive.
 
-Powered by Claude
+By menacetopc. Co-author: Claude. Powered by Claude

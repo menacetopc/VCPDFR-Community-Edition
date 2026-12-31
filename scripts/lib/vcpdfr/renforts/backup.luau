@@ -12,7 +12,7 @@
 -- Up to C.BACKUP_MAX units, one per task (V.backups): "assist" (the above), "chase"
 -- (TASK_VEHICLE_CHASE on the fleeing driver) and "lane" (parks behind the stopped car).
 --
--- With the Rust plugin (plugins/leonida_rs.asi, "backup" in lp.rs.pong) the driving of a manned unit runs there
+-- With the Rust plugin (plugins/vcpdfr_core.asi, "backup" in vcpdfr.core.pong) the driving of a manned unit runs there
 -- (LeonidaRust/src/backup.rs, its copy of the numbers below): lights and siren, patrol and approach, pursuit, lane,
 -- parking. Request, spawn, road points, group time, release and radio stay here. Without it there is no backup.
 --
@@ -98,15 +98,15 @@ return function(M: any)
     local rs_ready, rs_ping = false, 0.0
     local RS_STEP_S, NONE = 0.1, string.rep("0", 32)
     local RS_GROUPS = { "pull", "chase", "ram", "skill" } -- bit order as in backup.rs
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]backup%f[^%w_]") then
             rs_ready = true
-            vise.events.emit("lp.rs.backup.reset") -- after a script reload the plugin still has the old units
+            vise.events.emit("vcpdfr.core.backup.reset") -- after a script reload the plugin still has the old units
             log("backup: rust plugin ready")
         end
     end)
     -- "<car hex> <phase>": applied in our tick
-    vise.events.on("lp.rs.backup.report", function(text: any)
+    vise.events.on("vcpdfr.core.backup.report", function(text: any)
         local car, what = string.match(tostring(text), "(%x+) (%a+)")
         for _, b in V.backups do
             if b.rs and b.car ~= nil and V.hex(b.car) == car then
@@ -114,7 +114,7 @@ return function(M: any)
             end
         end
     end)
-    vise.events.on("lp.rs.backup.off", function(group: any)
+    vise.events.on("vcpdfr.core.backup.off", function(group: any)
         local name = string.match(tostring(group), "%a+")
         if name ~= nil and table.find(RS_GROUPS, name) then
             V.ai_off[name] = true
@@ -656,7 +656,7 @@ return function(M: any)
         V.backups[b.task] = nil
         if V.shop_dress_cancel ~= nil then V.shop_dress_cancel(b.dress) end
         if b.rs then
-            vise.events.emit("lp.rs.backup.drop", b.task) -- no step on its handles any more
+            vise.events.emit("vcpdfr.core.backup.drop", b.task) -- no step on its handles any more
         end
         if b.phase == "load" or b.phase == "find_car" or b.phase == "find_ped" or b.phase == "seat" then
             V.backup_ready[b.task] = 0 -- nothing came: no cooldown
@@ -830,7 +830,7 @@ return function(M: any)
 
     function V.request_backup(me: string, task: string)
         if not rs_ready then
-            hint("RADIO", "Plugin leonida_rs.asi indisponible. Relancez le jeu.", 4)
+            hint("RADIO", "Plugin vcpdfr_core.asi indisponible. Relancez le jeu.", 4)
             return
         end
         if assistance(task) and spawning() then
@@ -992,7 +992,7 @@ return function(M: any)
             rs_ping -= dt
             if rs_ping <= 0 then
                 rs_ping = 5.0
-                vise.events.emit("lp.rs.ping")
+                vise.events.emit("vcpdfr.core.ping")
             end
         end
         if V.want_backup then
@@ -1331,7 +1331,7 @@ return function(M: any)
             end
             goal = b.goal or ""
         end
-        vise.events.emit("lp.rs.backup.step", string.format("%s %s %s %s %s %s %s %s %s %d %.3f %.3f %d%s", b.task, b.phase,
+        vise.events.emit("vcpdfr.core.backup.step", string.format("%s %s %s %s %s %s %s %s %s %d %.3f %.3f %d%s", b.task, b.phase,
             V.hex(b.car), V.hex(b.ped), V.hex(me), hex(mine), hex(last), hex(s ~= nil and s.vehicle or nil),
             hex(s ~= nil and s.driver or nil), math.floor(flags), b.t, b.rs_dt, math.floor(off), goal))
         b.rs_dt, b.rs_retask = 0, nil

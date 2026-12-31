@@ -379,26 +379,26 @@ return function(M: any)
         return job
     end
 
-    -- The Rust plugin (leonida_rs, "shop" in lp.rs.pong) makes the part calls once it has answered: the rest of a job
+    -- The Rust plugin (vcpdfr_core, "shop" in vcpdfr.core.pong) makes the part calls once it has answered: the rest of a job
     -- goes to it in one message, at the same rate per tick. Planning and checking the car stay here.
     local rs_ready, rs_last = false, 0
     local rs_open: { [number]: boolean } = {} -- job id -> not finished yet
 
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]shop%f[^%w_]") then
             rs_ready = true
-            vise.events.emit("lp.rs.shop.reset")
+            vise.events.emit("vcpdfr.core.shop.reset")
             log("shop: rust plugin ready")
         end
     end)
-    vise.events.on("lp.rs.shop.done", function(id: any)
+    vise.events.on("vcpdfr.core.shop.done", function(id: any)
         rs_open[tonumber(id) or 0] = nil
     end)
 
     function V.shop_dress_cancel(job: any?)
         if job ~= nil and job.rs ~= nil and rs_open[job.rs] then
             rs_open[job.rs] = nil
-            vise.events.emit("lp.rs.shop.cancel", tostring(job.rs))
+            vise.events.emit("vcpdfr.core.shop.cancel", tostring(job.rs))
         end
     end
 
@@ -420,7 +420,7 @@ return function(M: any)
             end
             rs_last += 1
             job.rs, rs_open[rs_last] = rs_last, true
-            vise.events.emit("lp.rs.shop.dress", string.format("%d %s %d %s", rs_last, V.hex(job.car), per_tick, table.concat(out, " ")))
+            vise.events.emit("vcpdfr.core.shop.dress", string.format("%d %s %d %s", rs_last, V.hex(job.car), per_tick, table.concat(out, " ")))
             return false
         end
         if rs_open[job.rs] then
@@ -1031,7 +1031,7 @@ return function(M: any)
     -- The panel (game font; the game draws at most ~360 sprites a frame)
     -- ---------------------------------------------------------------------
     local ICONS = { full = "check", push = "shield", cage = "shield", rims = "wheel", livery = "doc", paint = "brush", readers = "crosshair", aerials = "wrench" }
-    local SHOWN = 10 -- rows; the whole panel has to fit into one message to leonida_ui (4096 bytes)
+    local SHOWN = 10 -- rows; the whole panel has to fit into one message to vcpdfr_ui (4096 bytes)
     local function paint_shop(shop: any)
         local Draw = V.UI.draw
         local white = { 255, 255, 255, 1 }

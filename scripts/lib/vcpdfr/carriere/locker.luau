@@ -46,17 +46,16 @@ return function(M: any)
     -- Armour is vital 1. Its maximum stays 0 until the ped has an armour profile (learned from Kerosene, MIT).
     -- Called by hash: VISE has wrong names for these. User approved 2026-12-17; an error switches armour off.
     C.BOOSTS = { 0x11B52F05, 0x3ADCAB33 } -- Adrenaline, Painkillers
-    C.ITEM_GAP_S = 1.0 -- the plugin has one command slot
-    -- The Rust plugin (leonida_rs, "locker" in lp.rs.pong) makes the native calls of this module; without it
-    -- nothing is charged. Money, menus, the choice of car and the weapon hand-out stay here (leonida_native reads VISE
-    -- storage). Answers are queued and handled on the tick (natives only there).
+    C.ITEM_GAP_S = 1.0 -- one item after the other: each is a task of the game
+    -- The Rust plugin (vcpdfr_core, "locker" in vcpdfr.core.pong) makes the native calls of this module; without it
+    -- nothing is charged. Money, menus, the choice of car and the weapon hand-out stay here. Answers are queued and handled on the tick (natives only there).
     local rs_ready, rs_last = false, 0
     local rs_jobs: { [number]: any } = {} -- job id -> what to do with the answer
     local rs_answers: { () -> () } = {}
     local rs_pumped: boolean? = nil
 
     local function rs_send(what: string, text: string)
-        vise.events.emit("lp.rs.locker." .. what, text)
+        vise.events.emit("vcpdfr.core.locker." .. what, text)
     end
     local function rs_job(job: any): number
         rs_last += 1
@@ -73,20 +72,20 @@ return function(M: any)
             end)
         end
     end
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]locker%f[^%w_]") then
             rs_ready = true
-            vise.events.emit("lp.rs.locker.reset")
+            vise.events.emit("vcpdfr.core.locker.reset")
             log("locker: rust plugin ready")
         end
     end)
-    vise.events.on("lp.rs.locker.armour", function(text: any)
+    vise.events.on("vcpdfr.core.locker.armour", function(text: any)
         local max = tonumber(text) or 0
         table.insert(rs_answers, function()
             hint("VESTIAIRE", if max > 0 then string.format("Gilet pare-balles : %.0f.", max) else "Pas encore de gilet pare-balles.", 6)
         end)
     end)
-    vise.events.on("lp.rs.locker.pumped", function(text: any)
+    vise.events.on("vcpdfr.core.locker.pumped", function(text: any)
         rs_pumped = tostring(text) == "1"
         V.fuel_timer = 0 -- use the answer on the next tick
     end)
@@ -182,7 +181,7 @@ return function(M: any)
 
     function V.bring_car(me: string)
         if not rs_ready then
-            hint("GARAGE", "Plugin leonida_rs.asi indisponible. Relancez le jeu.", 6)
+            hint("GARAGE", "Plugin vcpdfr_core.asi indisponible. Relancez le jeu.", 6)
             return
         end
         local owned = false
@@ -222,7 +221,7 @@ return function(M: any)
         local id = rs_job({ me = me, car = car })
         rs_send("bring", string.format("%d %s %s", id, V.hex(car :: string), V.hex(me)))
     end
-    vise.events.on("lp.rs.locker.brought", function(text: any)
+    vise.events.on("vcpdfr.core.locker.brought", function(text: any)
         rs_answer(text, function(job, placed)
             if placed == "1" and valid(job.car) then
                 brought(job.me, job.car)
@@ -747,7 +746,7 @@ return function(M: any)
     function V.quick_repair(me: string)
         local veh = vehicle_of(me) or find_repair_car(me)
         if not rs_ready then
-            hint("GARAGE", "Plugin leonida_rs.asi indisponible. Relancez le jeu.", 6)
+            hint("GARAGE", "Plugin vcpdfr_core.asi indisponible. Relancez le jeu.", 6)
         elseif veh == nil then
             hint("GARAGE", "Aucun vehicule a reparer pres de vous.", 5)
         elseif charge(C.QUICK_REPAIR_PRICE, "Reparation rapide", "GARAGE") then
@@ -759,7 +758,7 @@ return function(M: any)
     -- runs on the tick after a pick
     function V.locker_buy(me: string, index: number)
         if not rs_ready then
-            hint("VESTIAIRE", "Plugin leonida_rs.asi indisponible. Relancez le jeu.", 6)
+            hint("VESTIAIRE", "Plugin vcpdfr_core.asi indisponible. Relancez le jeu.", 6)
             return -- before anything is charged
         end
         local item = C.LOCKER[index]
@@ -856,7 +855,7 @@ return function(M: any)
         rs_send("kit", string.format("%d %s %d %d %s", id, V.hex(me), if with_armour then 1 else 0,
             if with_heal then 1 else 0, if #carried > 0 then table.concat(carried, ",") else "-"))
     end
-    vise.events.on("lp.rs.locker.healed", function(text: any)
+    vise.events.on("vcpdfr.core.locker.healed", function(text: any)
         rs_answer(text, function(job, health)
             job.report("sante " .. string.gsub(health, " ", "/", 1))
         end)

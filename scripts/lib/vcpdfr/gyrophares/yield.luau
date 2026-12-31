@@ -6,7 +6,7 @@
 -- (h,f32,i32,b,b->, as the scene units), TASK_VEHICLE_DRIVE_WANDER (release). An error switches the group off for the session
 -- (V.ai "yield" / "yield_halt"). Never touches our own cars (suspect, backup, scene units, waiting suspect, shop cars) or police.
 -- Log prefix: "yield:". Untested in game.
--- With the Rust plugin (plugins/leonida_rs.asi) Luau only finds the cars and says which may get orders; the plugin
+-- With the Rust plugin (plugins/vcpdfr_core.asi) Luau only finds the cars and says which may get orders; the plugin
 -- orders them (LeonidaRust/src/yield.rs, with the distances and times) and reports the held ones into V.yielding.
 -- Without the plugin no car makes room.
 
@@ -111,7 +111,7 @@ return function(M: any)
         table.clear(V.yielding)
         table.clear(rs_drv)
         rs_had_src = false
-        vise.events.emit("lp.rs.yield.release", why .. "|" .. table.concat(list, " "))
+        vise.events.emit("vcpdfr.core.yield.release", why .. "|" .. table.concat(list, " "))
     end
 
     local function rs_update(me: string, step: number)
@@ -142,7 +142,7 @@ return function(M: any)
                 end
             end
         end
-        vise.events.emit("lp.rs.yield.step", string.format("%.3f %.3f %s %s %s %s", M.clock(), step, mode or "-",
+        vise.events.emit("vcpdfr.core.yield.step", string.format("%.3f %.3f %s %s %s %s", M.clock(), step, mode or "-",
             V.hex(me), if src ~= nil then V.hex(src) else "-", table.concat(list, " ")))
     end
 
@@ -153,16 +153,16 @@ return function(M: any)
     end
 
     -- the pong carries the names of the plugin's ready modules; the callback only remembers it
-    vise.events.on("lp.rs.pong", function(ready: any)
+    vise.events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_ready and string.find(tostring(ready), "%f[%w_]yield%f[^%w_]") then
             rs_ready = true
-            vise.events.emit("lp.rs.yield.reset")
+            vise.events.emit("vcpdfr.core.yield.reset")
             log("yield: rust plugin ready")
         end
     end)
 
     -- the cars the plugin holds, after each step (the main script reads V.yielding)
-    vise.events.on("lp.rs.yield.state", function(held: any)
+    vise.events.on("vcpdfr.core.yield.state", function(held: any)
         local now_held: { [string]: any } = {}
         for hex in string.gmatch(tostring(held), "%x+") do
             local veh = V.unhex(hex)
@@ -184,7 +184,7 @@ return function(M: any)
             rs_ping -= dt
             if rs_ping <= 0 then
                 rs_ping = 5.0
-                vise.events.emit("lp.rs.ping")
+                vise.events.emit("vcpdfr.core.ping")
             end
             return
         end

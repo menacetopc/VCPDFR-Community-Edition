@@ -1,0 +1,77 @@
+# Architecture
+
+VCPDFR has three layers. VISE is the ground it stands on: we use it as it is and never change it.
+
+```text
+GTA VI
+  └─ VISE                      runs the scripts, reaches the functions of the game, carries events
+       ├─ scripts/vcpdfr.luau  the conductor: loads every module, holds the state, one tick after the other
+       │    └─ scripts/lib/vcpdfr/...   one module per topic
+       ├─ plugins              three small programs for what a script cannot do
+       │    ├─ vcpdfr_core     Rust  driving of backup units, traffic, locker room, partner, teleport, radio voice
+       │    ├─ vcpdfr_gear     C++   uniform on the player's body, SWAT parts, inventory of Jason and Lucia
+       │    └─ vcpdfr_ui       Rust  draws the menus in a window of its own
+       └─ other mods           through the API (API.md)
+```
+
+The launcher (`installer/`) is a program of its own. It copies the files, installs VISE when needed and edits the settings in the save file.
+
+## Rules
+
+1. **Nothing talks through files.** Scripts and plugins exchange events. The save file is only for what must survive a restart.
+2. **One question, one answer.** Every request to `vcpdfr_gear` carries a number and gets exactly one answer with it. Answers to old questions are ignored.
+3. **The game is touched in the tick only.** Event handlers note what to do, the next tick does it. That holds for scripts and plugins.
+4. **Without a plugin the mod goes on.** A missing plugin switches off its part and is reported in `vise.log` (`health:`).
+5. **No program without its source.** The repository holds no compiled files. GitHub builds the plugins and the launcher from what you can read here.
+6. **VISE first.** What VISE can do itself is not built again. Weapons and items are given by `VISE::_GIVE_ITEM_TO_PED`.
+7. **The API stays stable.** Inside we may change anything. What stands in API.md keeps working within its version.
+
+## Start and tick
+
+VISE loads `vcpdfr.luau`. It creates `C` (settings) and `V` (state and functions) and hands both to each module: `require("vcpdfr/...")({ C = C, V = V, ... })`. A module adds its functions to `V`; the list is in [reference/MODULES.md](reference/MODULES.md).
+
+The work is split over several `vise.on_tick` handlers, because VISE gives each one its own time budget: the main loop, the military service, saving, the garage, the API and drawing. An error in one does not stop the others.
+
+## Headings
+
+The game measures angles in **radians**: 0 looks north and grows against the clock. `GET_ENTITY_HEADING`, `SET_ENTITY_HEADING` and creating peds or cars all use them. Road points of the mod keep degrees, so they are converted right where the game is called. Mixing both up was the cause of the wrong arrests and of units standing sideways.
+
+## The arrest
+
+`controles/command.luau`. The game's paired animation expects both people in one fixed layout, 23 cm apart. The order matters:
+
+1. The officer steps up to 1.8 m, the weapon goes away, controls that would cancel the animation are blocked.
+2. Both are placed on the layout and turned. The collision between the two is off from here on.
+3. One tick later the layout is read back. If it is off by more than 4 cm or 7 degrees, they are placed again, four times at most.
+4. Both animations start in the same tick and are watched. If one stops, both people go back to where they stood.
+5. Afterwards the collision stays off until the officer has stepped away.
+
+## Weapons and items
+
+`technique/native.luau` asks VISE. The game takes the request and hands the item over a few frames later, so the script looks until the weapon is there. VISE refuses while no script of the game runs yet; the request is then repeated for five seconds.
+
+The game refuses some weapons for Jason and Lucia this way, the Taser for example. These go through `vcpdfr_gear` into the inventory, and after 2.5 seconds without success through VISE after all.
+
+## Uniforms
+
+An officer's clothes are put on a copy of the player's outfit, then the copy is worn. This way the head, hair and skin stay the player's own. `vcpdfr_gear` reads the clothing lists of the game in a second thread, because that takes about 0.2 seconds, and changes the copy in the tick.
+
+## Calls
+
+`missions/calls.luau` holds the 39 calls as plain data. `missions/dispatch_rotation.luau` picks the next one and avoids repeats. Calls of other mods are added to the same lists and cannot be told apart from there on.
+
+## Where the plugins reach into the game
+
+`vcpdfr_gear/src/game.cpp` and `vcpdfr_core/src/gate.rs` read memory of the game directly. Both check the exact game version first and do nothing on any other. After a game update these are the places to look at.
+
+## History
+
+Leonida Patrol by Zockernext became Leonida Dispatch by Fritix, which became VCPDFR. In version 1.0.0:
+
+| Before | Now |
+| --- | --- |
+| `leonida_native.asi`, compiled, without its source | gone: VISE gives weapons and items, creates people |
+| `leonida_fr_swat.asi`, commands through the save file, looked at ten times a second | `vcpdfr_gear`, events, every request answered |
+| `leonida_rs.asi`, `leonida_ui.asi` | `vcpdfr_core`, `vcpdfr_ui` |
+| compiled plugins in the repository | built by GitHub from source |
+| no way in for other mods | API with calls, state and events |

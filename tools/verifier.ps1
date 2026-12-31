@@ -7,12 +7,12 @@
 # le lanceur de tests recopie tout le dossier a chaque fichier, et ces 3 600 petits fichiers prenaient
 # plusieurs minutes. Les fichiers de test sont independants : ils tournent en parallele.
 #
-# Outils cherches, dans l'ordre : -Sdk / -Vise, puis LEONIDA_VISE_SDK / LEONIDA_VISE,
+# Outils cherches, dans l'ordre : -Sdk / -Vise, puis VCPDFR_VISE_SDK / VCPDFR_VISE,
 # puis ..\outils\vise-sdk-0.9.0 a cote du depot et le runner du Bureau.
 param(
     [string]$Filtre = "",
-    [string]$Sdk = $env:LEONIDA_VISE_SDK,
-    [string]$Vise = $env:LEONIDA_VISE,
+    [string]$Sdk = $env:VCPDFR_VISE_SDK,
+    [string]$Vise = $env:VCPDFR_VISE,
     [int]$Paralleles = 6
 )
 $ErrorActionPreference = "Stop"
@@ -28,7 +28,7 @@ foreach ($f in $runner, $validator, $natives) {
 
 $started = Get-Date
 $tmpRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
-$tmp = Join-Path $tmpRoot ("leonida-check-" + [guid]::NewGuid().ToString("N"))
+$tmp = Join-Path $tmpRoot ("vcpdfr-check-" + [guid]::NewGuid().ToString("N"))
 $failed = @()
 try {
     # --- copie legere : le code seulement

@@ -1,0 +1,44 @@
+# Working on VCPDFR
+
+For everybody, human or AI, who continues this project. Read `docs/ARCHITECTURE.md` next.
+
+## Rules of the owner
+
+- **Do not change VISE.** It is the ground we build on. Everything from Leonida Dispatch may be rebuilt.
+- **Commits** run under `menacetopc` with the anonymous GitHub address. The message is a short changelog. An AI is named as co-author. No links to chat sessions, no other data of the AI.
+- **English** on GitHub. The comments in the code are partly French, from the original.
+- **Releases** only when the owner says so. A tag `v1.2.3` publishes at once.
+- **Say honestly** what has not been tested in the game.
+- **Credits** to Fritix, Zockernext and the others stay (GPL-3.0). Pictures are listed in `CREDITS.md`.
+
+## Before every commit
+
+```powershell
+.\tools\build-plugins.ps1 -Installer -Sdk <VISE developer SDK>
+.\tools\verifier.ps1 -Sdk <VISE developer SDK> -Vise <VISE runner bundle>
+python tools\build-reference.py
+```
+
+Without Windows: push to the branch `dev`. GitHub does all of it (`.github/workflows/build.yml`). Merge into `main` when it is green.
+
+## Where things are
+
+| I want to change | Look at |
+| --- | --- |
+| a call | `scripts/lib/vcpdfr/missions/calls.luau` |
+| arrests, orders with the weapon | `scripts/lib/vcpdfr/controles/command.luau` |
+| weapons, items, uniforms | `scripts/lib/vcpdfr/technique/native.luau`, `plugins-source/vcpdfr_gear` |
+| the radio | `scripts/lib/vcpdfr/radio/` |
+| the hint beside the weapon wheel | `scripts/lib/vcpdfr/affichage/roue.luau` |
+| the API for other mods | `scripts/lib/vcpdfr/technique/api.luau` and `docs/API.md`, always both |
+| texts | `locales/*.json`, then `python tools/build-locales.py` |
+| the launcher | `installer/Installer.cs` (C# 5, because Windows' own compiler builds it) |
+
+## Traps
+
+- Angles of the game are radians. See ARCHITECTURE.md, Headings.
+- A file may have at most 262144 bytes, so new systems get their own module.
+- Two mods at once do everything twice. The launcher removes the files of the former mods; keep that list complete.
+- VISE names the save file after the script. Renaming `vcpdfr.luau` loses the career unless the launcher moves it (`OldNames`).
+- The version stands in `mods.json` and as `C.MOD_VERSION` in `scripts/vcpdfr.luau`. Both must match.
+- Tests with `@sans-script-principal` run with the modules only and are much faster.

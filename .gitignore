@@ -11,10 +11,10 @@ tools/*
 !tools/build-plugins.ps1
 !tools/verifier.ps1
 !tools/noms-inconnus.py
-!tools/adapter-plugin-natif.py
 !tools/build-hud.mjs
 !tools/build-radio.py
 !tools/build-brand.py
+!tools/build-reference.py
 scripts/vcpdfr/voice/lengths.txt
 scripts/vcpdfr/voice/*/lengths.txt
 
@@ -34,5 +34,7 @@ design/
 CODEMAP.md
 checklisten/
 
-# compiled plugins (tools/build-plugins.ps1)
+# compiled plugins (tools/build-plugins.ps1), built from plugins-source/
 build/
+plugins/*.asi
+target/

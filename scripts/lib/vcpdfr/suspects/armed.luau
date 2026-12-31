@@ -4,7 +4,7 @@
 --   * get out and come at the officer with their fists (TASK_COMBAT_PED, research signature, the same
 --     experiment as the partner combat test; error switches group "combat" off), or
 --   * get out and run on foot (TASK_FLEE_PED, group "footflee").
--- With our own plugin (plugins/leonida_native.asi, see lib/vcpdfr/technique/native.luau) the suspect really gets a
+-- With our own plugin (plugins/vcpdfr_gear.asi, see lib/vcpdfr/technique/native.luau) the suspect really gets a
 -- pistol before the fight and shoots (C.ARMED_SHOOT). Without the plugin the fight is the old fist fight.
 -- A subdued suspect (health under 55 % of the start, or after 60 s) gives up and the stop goes on
 -- as a normal stop with the driver out. Stages: "armed_fight", "armed_run".

@@ -1,4 +1,4 @@
--- VCPDFR: menus drawn by our own renderer (plugins/leonida_ui.asi, source plugins-source/leonida_ui/).
+-- VCPDFR: menus drawn by our own renderer (plugins/vcpdfr_ui.asi, source plugins-source/vcpdfr_ui/).
 -- V.record(paint, ...) runs a panel's paint with a recording stand-in for the kit's Draw; V.ui_flush() sends what was
 -- recorded this tick. Without the plugin V.record just calls the paint, so the game draws as before.
 -- Part of vcpdfr.luau; the main script calls the returned function once with the helpers it needs.
@@ -15,19 +15,19 @@ return function(M: any)
     local too_long: { [any]: boolean } = {} -- the game draws these
     function V.own_ui_ready(): boolean return own end
 
-    vise.events.on("lp.ui.pong", function()
+    vise.events.on("vcpdfr.ui.pong", function()
         if not own then
             own = true
-            M.log("menus: drawn by leonida_ui")
+            M.log("menus: drawn by vcpdfr_ui")
         end
     end)
-    vise.events.on("lp.ui.hidden", function() -- a pong follows when our window can be seen again
+    vise.events.on("vcpdfr.ui.hidden", function() -- a pong follows when our window can be seen again
         own = false
-        M.log("menus: leonida_ui cannot be seen (exclusive full screen?), the game draws them")
+        M.log("menus: vcpdfr_ui cannot be seen (exclusive full screen?), the game draws them")
     end)
-    vise.events.on("lp.ui.gone", function()
+    vise.events.on("vcpdfr.ui.gone", function()
         own = false
-        M.log("menus: leonida_ui stopped, the game draws them again")
+        M.log("menus: vcpdfr_ui stopped, the game draws them again")
     end)
 
     local function colour(c: any): string
@@ -83,7 +83,7 @@ return function(M: any)
             return real.measure(s, real.cap_size(n, face), face)
         end,
         count = function() return #cmds end,
-        font_source = function() return "leonida_ui" end,
+        font_source = function() return "vcpdfr_ui" end,
         has_icon = function()
             return false -- pad buttons are written as key caps
         end,
@@ -121,16 +121,16 @@ return function(M: any)
         if #cmds > 0 and own then
             local frame = table.concat(cmds, "~")
             if #frame > MOST then
-                M.log("menus: too much for leonida_ui (" .. #frame .. "), the game draws this one")
+                M.log("menus: too much for vcpdfr_ui (" .. #frame .. "), the game draws this one")
                 too_long[last_paint] = true
             elseif frame ~= last_frame or resend >= 0.18 then
-                vise.events.emit("lp.ui.frame", frame)
+                vise.events.emit("vcpdfr.ui.frame", frame)
                 resend, last_frame = 0, frame
             end
             shown = true
         elseif shown then
             shown, last_frame = false, ""
-            vise.events.emit("lp.ui.frame", "")
+            vise.events.emit("vcpdfr.ui.frame", "")
         end
         table.clear(cmds)
     end

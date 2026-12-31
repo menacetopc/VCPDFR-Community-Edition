@@ -7,7 +7,6 @@ Ce guide indique où se trouve chaque partie de VCPDFR et quel fichier ouvrir po
 | Dossier | Ce qu'il contient |
 | --- | --- |
 | `scripts/` | Le mod lui-même : c'est ce qui est copié dans le jeu |
-| `plugins/` | Les quatre plugins `.asi` prêts à l'emploi, copiés aussi dans le jeu |
 | `plugins-source/` | Le code des plugins. Chaque dossier porte le nom du plugin qu'il produit |
 | `locales/` | Les textes du mod et du launcher, une langue par fichier |
 | `installer/` | Le launcher Windows |
@@ -162,7 +161,8 @@ Un service à part, avec sa propre boucle : une erreur ici n'arrête pas la poli
 
 | Fichier | Rôle |
 | --- | --- |
-| `native` | Lien avec les plugins : armes et tenues |
+| `native` | Armes, objets et tenues : par VISE, et par `vcpdfr_gear` pour ce que VISE ne fait pas |
+| `api` | Interface pour les autres mods et contrôle des plugins (`docs/API.md`) |
 | `resume` | Reprend l'intervention en cours si le script est rechargé |
 | `store` | Enregistre la carrière et les réglages petit à petit, sans figer le jeu |
 | `spawn` | Empêche les animaux d'apparaître pendant le service |
@@ -190,7 +190,7 @@ Après un changement, lancez `.\tools\verifier.ps1` : il contrôle tout le mod e
 
 ## Le nom `vcpdfr`
 
-Le script, son dossier, ses modules et la sauvegarde (`scripts/.data/vcpdfr.json`) portent le même nom, et deux plugins lisent cette sauvegarde. Si vous changez ce nom, changez-le partout : dans `scripts/`, dans `plugins-source/leonida_fr_swat/src/main.cpp`, dans `tools/adapter-plugin-natif.py` et dans `installer/`.
+Le script, son dossier, ses modules et la sauvegarde (`scripts/.data/vcpdfr.json`) portent le même nom. VISE nomme la sauvegarde d'après le script : si vous changez ce nom, adaptez aussi `installer/`.
 
 Jusqu'à la version 1.0.0 de VCPDFR, tout s'appelait `leonida_dispatch`, et avant la FR.3.37 `leonida_patrol`. Le launcher renomme la sauvegarde d'un joueur pendant la mise à jour et garde une copie de l'originale à côté.
 

@@ -13,14 +13,14 @@ T.test("voice: each language has its own files and measured queue durations", fu
         events = {
             on = function(name, callback) handlers[name] = callback end,
             emit = function(name, value)
-                if name == "lp.rs.voice.play" then table.insert(emitted, value) end
+                if name == "vcpdfr.core.voice.play" then table.insert(emitted, value) end
             end,
         },
     }
     new_voice({ C = C, V = V, vise = mock, log = function() end,
         player_ped = function() return nil end, pos = function() return nil end,
         hint = function() end })
-    handlers["lp.rs.pong"]("voice")
+    handlers["vcpdfr.core.pong"]("voice")
 
     for _, code in { "fr", "en", "es", "de", "zh-CN" } do
         language = code

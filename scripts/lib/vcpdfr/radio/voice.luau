@@ -670,17 +670,17 @@ return function(M: any)
         log("radio id: " .. (if r.warrant then "wanted" else "clear/license") .. ", clips " .. ask .. " + " .. reply)
     end
 
-    -- The Rust plugin ("voice" in lp.rs.pong) plays the clips on a worker thread: vise.audio.play stalled the tick
+    -- The Rust plugin ("voice" in vcpdfr.core.pong) plays the clips on a worker thread: vise.audio.play stalled the tick
     -- 4-20 ms per clip.
     local rs_voice, rs_ping = false, 0.0
     local events: any = (vise :: any).events
-    events.on("lp.rs.pong", function(ready: any)
+    events.on("vcpdfr.core.pong", function(ready: any)
         if not rs_voice and string.find(tostring(ready), "%f[%w_]voice%f[^%w_]") then
             rs_voice = true
             log("dispatch voice: rust plugin plays the clips")
         end
     end)
-    events.on("lp.rs.voice.failed", function(path: any)
+    events.on("vcpdfr.core.voice.failed", function(path: any)
         log("dispatch voice: plugin could not play " .. tostring(path))
     end)
 
@@ -690,7 +690,7 @@ return function(M: any)
             rs_ping -= dt
             if rs_ping <= 0 then
                 rs_ping = 5.0
-                events.emit("lp.rs.ping")
+                events.emit("vcpdfr.core.ping")
             end
         end
         watch_char(dt)
@@ -712,7 +712,7 @@ return function(M: any)
         local id = table.remove(V.voice_queue, 1)
         local path, len = resolve_clip(id)
         if path ~= nil and len ~= nil then
-            events.emit("lp.rs.voice.play", path)
+            events.emit("vcpdfr.core.voice.play", path)
             V.voice_wait = len + C.VOICE_GAP_S
         end
     end

@@ -50,7 +50,7 @@ try {
             Is "$($c.Name) : VISE" ((Test-Path "$d\vise_core.dll") -and (Test-Path "$d\plugins\vise-luau.asi") -and (Test-Path "$d\profiles\1.0.2.1.json") -and (Test-Path "$d\scripts\lib\ui_kit.luau")) $true
             Is "$($c.Name) : chargeur de VISE" ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$d\xinput1_4.dll")).Contains("vise_xinput_")) $true
             Is "$($c.Name) : version" (Get-Content "$d\scripts\vcpdfr\vcpdfr-version.txt" -ErrorAction SilentlyContinue) $version
-            Is "$($c.Name) : mod et plugins" ((Test-Path "$d\scripts\vcpdfr.luau") -and (Test-Path "$d\scripts\lib\vcpdfr\technique\store.luau") -and (Test-Path "$d\plugins\leonida_ui.asi")) $true
+            Is "$($c.Name) : mod et plugins" ((Test-Path "$d\scripts\vcpdfr.luau") -and (Test-Path "$d\scripts\lib\vcpdfr\technique\store.luau") -and (Test-Path "$d\plugins\vcpdfr_ui.asi")) $true
             Is "$($c.Name) : aucun reste de copie" (Test-Path "$d\scripts\.vcpdfr") $false
             if ($c.Kept) { Is "$($c.Name) : autre chargeur garde" ([IO.File]::ReadAllText("$d\$($c.Kept)")) "MZ" }
             if ($c.Says) { Is "$($c.Name) : message" ((Get-Content $c.Log -Raw -Encoding UTF8) -match $c.Says) $true }

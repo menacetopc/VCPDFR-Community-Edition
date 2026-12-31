@@ -1,76 +1,37 @@
-# Contribuer à VCPDFR Community Edition
+# Contributing
 
-Les retours de joueurs, les idées de missions et les contributions au code sont les bienvenus. VCPDFR Community Edition est basée sur Leonida Dispatch de Fritix. Les contributions et ressources utilisées sont présentées sur la [page des crédits](https://fritix8477.github.io/leonida-dispatch/credits/).
+Bug reports, ideas for calls and code are welcome.
 
-## Participer à la communauté
+- **Report a bug:** open an [issue](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) with your build, the version of the mod, the steps to reproduce it and your `vise.log`. The line with `health:` is the most helpful one. Remove personal details and paths first.
+- **Make your own calls:** you do not need to change VCPDFR for that. See [docs/API.md](docs/API.md).
+- **Change the code:** start with [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), then open a pull request. GitHub builds and tests it.
 
-- [Discussions](https://github.com/menacetopc/VCPDFR-Community-Edition/discussions) pour les questions, échanges entre joueurs et idées générales.
-- [Issues](https://github.com/menacetopc/VCPDFR-Community-Edition/issues) pour signaler un bug reproductible ou proposer une amélioration précise.
-- [Releases](https://github.com/menacetopc/VCPDFR-Community-Edition/releases/latest) pour télécharger la dernière version.
+## Building on your own computer
 
-## Signaler un problème
-
-Indiquez les versions de VCPDFR et de VISE, le runner utilisé, le mode de service, les commandes utilisées et les étapes pour reproduire le problème. Le fichier `vise.log`, accessible depuis le launcher, permet d'ajouter les messages utiles au diagnostic. Retirez les informations personnelles et les chemins privés de vos extraits.
-
-## Contribuer au code
-
-1. Créez un fork et une branche de travail.
-2. Présentez les changements et le comportement attendu dans votre pull request.
-3. Lancez `.\tools\verifier.ps1`, puis vérifiez le chargement du mod et les fonctionnalités concernées au clavier et à la manette lorsque vous avez accès au jeu.
-
-Les scripts sont écrits en Luau et les plugins comportent du code natif. Préservez les identifiants de commandes, les variables dynamiques des traductions et les licences des composants repris du projet d'origine.
-
-## Installation manuelle
-
-1. Installez VISE pour votre runner avec `Install-VISE.cmd` du [VISE Runner Bundle](https://github.com/letilav0/VISE/releases).
-2. Si vous aviez la FR.3.36 ou une version plus ancienne, supprimez `scripts/leonida_patrol.luau`, le dossier `scripts/leonida_patrol/` et les fichiers `scripts/lib/leonida_patrol_*.luau`, puis renommez `scripts/.data/leonida_patrol.json` en `vcpdfr.json` pour garder votre carrière.
-3. Copiez le contenu du dossier [scripts/](scripts) dans le dossier `scripts/` de VISE. Copiez également [leonida_native.asi](plugins/leonida_native.asi), [leonida_rs.asi](plugins/leonida_rs.asi), [leonida_fr_swat.asi](plugins/leonida_fr_swat.asi) et [leonida_ui.asi](plugins/leonida_ui.asi) dans `plugins/`.
-4. Dans la section `[vise]` de `vise.ini`, activez `enable_overlay = true` et utilisez au moins `max_source_bytes = 262144` et `tick_hz = 144`.
-5. Lancez le jeu. La ligne `vcpdfr: loaded` dans `vise.log` confirme le chargement du mod.
-
-## Code source
-
-Le [guide du mod](GUIDE-DU-MOD.md) décrit chaque dossier et chaque module.
-
-| Emplacement | Contenu |
-| --- | --- |
-| [scripts/vcpdfr.luau](scripts/vcpdfr.luau) | Entrée chargée par VISE, limitée à 262 144 octets : un nouveau système va dans son propre module |
-| [scripts/lib/vcpdfr/](scripts/lib/vcpdfr) | Modules Luau, rangés par thème : missions, renforts, garage, radio, etc. |
-| [scripts/vcpdfr/voice/](scripts/vcpdfr/voice) | Voix radio au format Opus |
-| [plugins-source/leonida_fr_swat/](plugins-source/leonida_fr_swat) | `leonida_fr_swat.asi` en C++ : armes SWAT et lecture des tenues |
-| [plugins-source/leonida_rs/](plugins-source/leonida_rs) | `leonida_rs.asi` en Rust : renforts, vestiaire, circulation, partenaire, téléportation et voix radio |
-| [plugins-source/leonida_ui/](plugins-source/leonida_ui) | `leonida_ui.asi` en Rust : affichage |
-| [tests/](tests) | Tests hors jeu, exécutés par le simulateur de VISE |
-| [tools/](tools) | Contrôle, compilation des plugins, traductions et voix |
-| [installer/](installer) | Lanceur Windows et script de compilation |
-
-`leonida_native.asi` est distribué en binaire (version 0.4.23). Il vient du projet d'origine, dont le dépôt n'est plus en ligne. La source la plus proche est la 0.4.6 : elle est conservée dans `plugins-source/leonida_fr_swat/`, y compris les parties que `LEONIDA_SWAT_ONLY` n'utilise pas. Ne supprimez pas ces parties et ne recompilez pas `leonida_native.asi` à partir de là. Le nom de la sauvegarde y a été adapté avec [tools/adapter-plugin-natif.py](tools/adapter-plugin-natif.py), qui décrit la modification.
-
-## Outils
-
-Le contrôle complet lance les tests, ceux du launcher s'il est compilé, la validation statique, la recherche de noms non déclarés, la vérification de la taille des scripts et celle de `mods.json`. Il dure moins d'une minute et travaille sur une copie temporaire.
+You need Windows, Visual Studio Build Tools (C++), Rust, Python 3 and from the [VISE releases](https://github.com/letilav0/VISE/releases) the Developer SDK and the Runner Bundle, both unpacked.
 
 ```powershell
-.\tools\verifier.ps1
+.\tools\build-plugins.ps1 -Installer -Sdk <SDK folder>
 ```
-
-Un test qui contient `@sans-script-principal` tourne avec les modules seuls : à réserver aux longues simulations, comme les missions militaires.
-
-Ajoutez `-Filtre radio` pour ne lancer que les tests dont le nom contient ce mot. Il faut Python 3 et :
-
-- un SDK VISE 0.9.0, cherché dans `..\outils\vise-sdk-0.9.0`, sinon à indiquer avec `-Sdk "<dossier>"` ;
-- une installation de VISE, cherchée dans `%USERPROFILE%\Desktop\VODKA`, sinon à indiquer avec `-Vise "<dossier>"`.
-
-Les plugins se compilent dans `build\plugins` avec Visual Studio Build Tools (C++) et Rust, cherché dans `..\outils\rust`. CMake n'est pas nécessaire. L'option `-Installer` copie le résultat dans `plugins/`.
 
 ```powershell
-.\tools\build-plugins.ps1 -Plugin tous
+.\tools\verifier.ps1 -Sdk <SDK folder> -Vise <Runner Bundle folder>
 ```
 
-Pour compiler l'installateur sous Windows, placez l'archive VISE Runner Bundle dans `installer/vise-bundle.zip`, puis exécutez la commande suivante depuis la racine du dépôt avec Windows PowerShell. Le script utilise le compilateur .NET Framework et produit `VCPDFR-Launcher.exe` à la racine.
+For the launcher, save the zipped Runner Bundle as `installer/vise-bundle.zip`, then:
 
 ```powershell
 .\installer\build-installer.ps1
 ```
 
-Le code est sous licence [GPL-3.0](LICENSE).
+`verifier.ps1 -Filtre radio` runs only the tests with that word in their name.
+
+## Installing by hand
+
+1. Install VISE for your build with `Install-VISE.cmd` from the Runner Bundle.
+2. Delete `leonida_dispatch.luau`, the folders `leonida_dispatch` and `lib/leonida_dispatch` in `scripts/` and all `leonida_*.asi` in `plugins/`. Rename `scripts/.data/leonida_dispatch.json` to `vcpdfr.json` to keep your career.
+3. Copy the contents of `scripts/` into the `scripts` folder of your build, and the three `vcpdfr_*.asi` files into `plugins`. You find them under Actions, in the last successful run, as `plugins`.
+4. Set `enable_overlay = true`, `max_source_bytes = 262144` and `tick_hz = 144` in the section `[vise]` of `vise.ini`.
+5. Start the game. `vcpdfr: loaded` and `health:` in `vise.log` show that everything runs.
+
+The code is licensed under [GPL-3.0](LICENSE).

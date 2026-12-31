@@ -103,7 +103,7 @@ local function world(opts)
         handle_buf = function(h) return h end, nearby_vehicles = cars,
         follow_blip = function() return 1 end, remove_blip = function() end, pick = function(l) return l[1] end,
         rand = function() w.rolls += 0.37; return w.rolls % 1 end })
-    vise.events.emit("lp.rs.pong", "backup")
+    vise.events.emit("vcpdfr.core.pong", "backup")
     function w.run(seconds, fn)
         for _ = 1, math.ceil(seconds / 0.25) do
             w.now += 0.25
@@ -403,7 +403,7 @@ scenario("renforts: chaque unite se gare a sa place derriere la voiture du joueu
     w.last_car = w.add("car", LOWLINE, 5, 0, 0)
     w.stop = { stage = "stopped" }
     local goals = {}
-    vise.events.on("lp.rs.backup.step", function(text)
+    vise.events.on("vcpdfr.core.backup.step", function(text)
         local task, x, y = string.match(tostring(text), "(%a+%d?) drive .* (%-?[%d.]+) (%-?[%d.]+) %-?[%d.]+$")
         if task ~= nil then goals[task] = { tonumber(x), tonumber(y) } end
     end)
