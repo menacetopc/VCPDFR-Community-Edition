@@ -1,6 +1,6 @@
 # VCPDFR Community Edition
 
-![VCPDFR Community Edition](installer/logo.png)
+![VCPDFR Community Edition](docs/banner.jpg)
 
 **The free police mod for GTA VI on PC.** Go on duty, patrol the streets, take calls over the radio, pull drivers over and chase suspects. SWAT operations and a separate military service are included.
 
@@ -132,7 +132,7 @@ Situations do not always play out the same way. Suspects may surrender, flee aga
 
 ## Launcher
 
-![Home page](docs/launcher.png)
+![Home page](docs/launcher-home.png)
 
 - Installs, updates and removes the mod, and keeps your career
 - Sets up VISE automatically when it is missing
